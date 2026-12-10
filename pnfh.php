@@ -14,21 +14,18 @@ class reportesModel{
 	public $db;
 
 	function __construct(){
-		$this->db = ADONewConnection('odbc_mssql');
-		$this->db->Connect('Driver={SQL Server};Server=WIN-S48BPHQLBM1\PAGINAWEB;Database=asohofrucol;', 'sa', 'As0h0fruc01');
-		$this->db->SetFetchMode(ADODB_FETCH_ASSOC);
-		$this->db->setCharset('utf8');
+		// Reutiliza la conexión de config.php (antes repetía servidor y credenciales de producción)
+		$this->db = $GLOBALS['db'];
 	}
 
-	function __destruct(){$this->db->close();}
 
 	public function reportearea($programa, $ano,$departamento, $linea, $intervalo, $tipor){
 		$where = "";
-		if(count($ano) > 0 && $ano != " "){$where .= " AND ano IN ('" . implode("','", $ano) . "')";}
-		if(count($intervalo) > 0 && $intervalo != " "){$where .= " AND intervalo IN ('" . implode("','", $intervalo) . "')";}
-		if(count($departamento) > 0 && $departamento != " "){$where .= " AND departamento IN ('" . implode("','", $departamento) . "')";}
-		if(count($linea) > 0 && $linea != " "){$where .= " AND linea IN ('" . implode("','", $linea) . "')";}
-		if(count($progr) > 0 && $progr != " "){$where .= " AND programa IN ('" . implode("','", $progr) . "')";}
+		if(is_array($ano) && count($ano) > 0){$where .= " AND ano IN ('" . implode("','", $ano) . "')";}
+		if(is_array($intervalo) && count($intervalo) > 0){$where .= " AND intervalo IN ('" . implode("','", $intervalo) . "')";}
+		if(is_array($departamento) && count($departamento) > 0){$where .= " AND departamento IN ('" . implode("','", $departamento) . "')";}
+		if(is_array($linea) && count($linea) > 0){$where .= " AND linea IN ('" . implode("','", $linea) . "')";}
+		if(is_array($progr) && count($progr) > 0){$where .= " AND programa IN ('" . implode("','", $progr) . "')";}
 		$sql = "SELECT SUM(area) as total FROM area WHERE " . $tipor . " = '" . $programa . "' " . $where;
 		return $this->db->Execute($sql);
 	}
@@ -36,36 +33,36 @@ class reportesModel{
 
 	public function reportecaract($programa,$ano, $genero,$departamento, $edad, $escolaridad,$etnia, $tipor){
 		$where = "";
-		if(count($ano) > 0 && $ano != " "){$where .= " AND col2 IN ('" . implode("','", $ano) . "')";}
-		if(count($genero) > 0 && $genero != " "){$where .= " AND col4 IN ('" . implode("','", $genero) . "')";}
-		if(count($edad) > 0 && $edad != " "){$where .= " AND col11 IN ('" . implode("','", $intervalo) . "')";}
-		if(count($departamento) > 0 && $departamento != " "){$where .= " AND col3 IN ('" . implode("','", $departamento) . "')";}
-		if(count($escolaridad) > 0 && $escolaridad != " "){$where .= " AND col15 IN ('" . implode("','", $linea) . "')";}
-		if(count($etnia) > 0 && $etnia != " "){$where .= " AND col8 IN ('" . implode("','", $progr) . "')";}
+		if(is_array($ano) && count($ano) > 0){$where .= " AND col2 IN ('" . implode("','", $ano) . "')";}
+		if(is_array($genero) && count($genero) > 0){$where .= " AND col4 IN ('" . implode("','", $genero) . "')";}
+		if(is_array($edad) && count($edad) > 0){$where .= " AND col11 IN ('" . implode("','", $intervalo) . "')";}
+		if(is_array($departamento) && count($departamento) > 0){$where .= " AND col3 IN ('" . implode("','", $departamento) . "')";}
+		if(is_array($escolaridad) && count($escolaridad) > 0){$where .= " AND col15 IN ('" . implode("','", $linea) . "')";}
+		if(is_array($etnia) && count($etnia) > 0){$where .= " AND col8 IN ('" . implode("','", $progr) . "')";}
 		$sql = "SELECT count(*) as total FROM caracterizacion WHERE " . $tipor . " = '" . $programa . "' " . $where;
 		return $this->db->Execute($sql);
 	}
 
 	public function reportevictima($programa,$ano, $genero,$departamento, $edad, $escolaridad,$etnia, $tipor){
 		$where = "";
-		if(count($ano) > 0 && $ano != " "){$where .= " AND col2 IN ('" . implode("','", $ano) . "')";}
-		if(count($genero) > 0 && $genero != " "){$where .= " AND col4 IN ('" . implode("','", $genero) . "')";}
-		if(count($edad) > 0 && $edad != " "){$where .= " AND col11 IN ('" . implode("','", $intervalo) . "')";}
-		if(count($departamento) > 0 && $departamento != " "){$where .= " AND col3 IN ('" . implode("','", $departamento) . "')";}
-		if(count($escolaridad) > 0 && $escolaridad != " "){$where .= " AND col15 IN ('" . implode("','", $linea) . "')";}
-		if(count($etnia) > 0 && $etnia != " "){$where .= " AND col8 IN ('" . implode("','", $progr) . "')";}
+		if(is_array($ano) && count($ano) > 0){$where .= " AND col2 IN ('" . implode("','", $ano) . "')";}
+		if(is_array($genero) && count($genero) > 0){$where .= " AND col4 IN ('" . implode("','", $genero) . "')";}
+		if(is_array($edad) && count($edad) > 0){$where .= " AND col11 IN ('" . implode("','", $intervalo) . "')";}
+		if(is_array($departamento) && count($departamento) > 0){$where .= " AND col3 IN ('" . implode("','", $departamento) . "')";}
+		if(is_array($escolaridad) && count($escolaridad) > 0){$where .= " AND col15 IN ('" . implode("','", $linea) . "')";}
+		if(is_array($etnia) && count($etnia) > 0){$where .= " AND col8 IN ('" . implode("','", $progr) . "')";}
 		$sql = "SELECT count(*) as total FROM caracterizacion WHERE col10='Si' AND " . $tipor . " = '" . $programa . "' " . $where;
 		return $this->db->Execute($sql);
 	}
 
 	public function reportedesplazado($programa,$ano, $genero,$departamento, $edad, $escolaridad,$etnia, $tipor){
 		$where = "";
-		if(count($ano) > 0 && $ano != " "){$where .= " AND col2 IN ('" . implode("','", $ano) . "')";}
-		if(count($genero) > 0 && $genero != " "){$where .= " AND col4 IN ('" . implode("','", $genero) . "')";}
-		if(count($edad) > 0 && $edad != " "){$where .= " AND col11 IN ('" . implode("','", $intervalo) . "')";}
-		if(count($departamento) > 0 && $departamento != " "){$where .= " AND col3 IN ('" . implode("','", $departamento) . "')";}
-		if(count($escolaridad) > 0 && $escolaridad != " "){$where .= " AND col15 IN ('" . implode("','", $linea) . "')";}
-		if(count($etnia) > 0 && $etnia != " "){$where .= " AND col8 IN ('" . implode("','", $progr) . "')";}
+		if(is_array($ano) && count($ano) > 0){$where .= " AND col2 IN ('" . implode("','", $ano) . "')";}
+		if(is_array($genero) && count($genero) > 0){$where .= " AND col4 IN ('" . implode("','", $genero) . "')";}
+		if(is_array($edad) && count($edad) > 0){$where .= " AND col11 IN ('" . implode("','", $intervalo) . "')";}
+		if(is_array($departamento) && count($departamento) > 0){$where .= " AND col3 IN ('" . implode("','", $departamento) . "')";}
+		if(is_array($escolaridad) && count($escolaridad) > 0){$where .= " AND col15 IN ('" . implode("','", $linea) . "')";}
+		if(is_array($etnia) && count($etnia) > 0){$where .= " AND col8 IN ('" . implode("','", $progr) . "')";}
 		$sql = "SELECT count(*) as total FROM caracterizacion WHERE col9='Si' AND " . $tipor . " = '" . $programa . "' " . $where;
 		return $this->db->Execute($sql);
 	}
