@@ -14,9 +14,16 @@ if (!function_exists('as_paginador')) {
 		if ($actual > 1) {
 			echo '<div class="arrow"><button type="button" aria-label="Página anterior" onclick="' . $url($actual - 1) . '"><i class="icon i-arrow-left"></i></button></div>';
 		}
+		// Cerca de los extremos se muestran las 4 primeras o las 4 últimas (1 2 3 4 … 61).
+		$desde = $actual - $rango;
+		$hasta = $actual + $rango;
+		if ($actual <= 3) { $desde = 1; $hasta = 4; }
+		if ($actual >= $totalPaginas - 2) { $desde = $totalPaginas - 3; $hasta = $totalPaginas; }
 		$prev = 0;
 		for ($i = 1; $i <= $totalPaginas; $i++) {
-			if ($i == 1 || $i == $totalPaginas || ($i >= $actual - $rango && $i <= $actual + $rango)) {
+			// Si solo faltaría una página entre dos números, se muestra en vez de "…"
+			$hueco = ($i == 2 && $desde == 3) || ($i == $totalPaginas - 1 && $hasta == $totalPaginas - 2);
+			if ($i == 1 || $i == $totalPaginas || ($i >= $desde && $i <= $hasta) || $hueco) {
 				if ($prev && $i != $prev + 1) {
 					echo '<span class="as-paginador-puntos" aria-hidden="true">&hellip;</span>';
 				}

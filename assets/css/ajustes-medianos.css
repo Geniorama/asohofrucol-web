@@ -233,8 +233,9 @@
 .as-visor-prev { left: 8px; top: 50%; transform: translateY(-50%); }
 .as-visor-next { right: 8px; top: 50%; transform: translateY(-50%); }
 @media screen and (max-width: 767px) {
-	.as-visor { padding: 56px 8px; }
-	.as-visor-prev, .as-visor-next { top: auto; bottom: 12px; transform: none; }
+	/* Los botones quedan por encima de la barra de accesibilidad fija inferior */
+	.as-visor { padding: 56px 8px 130px; }
+	.as-visor-prev, .as-visor-next { top: auto; bottom: 76px; transform: none; }
 	.as-visor-prev { left: calc(50% - 56px); }
 	.as-visor-next { right: calc(50% - 56px); }
 }
