@@ -134,19 +134,22 @@ $asPseAlt = 'PSE - Pago Seguro en Línea: pague aquí la Cuota de Fomento Hortif
 					$asHijos = $asItem['hijos'];
 					$asCols = array_chunk($asHijos, 4);
 					$asConGif = ($asItem['gif'] !== '');
+					$asGifHijos = false;
+					foreach ($asHijos as $asH) { if (isset($asH['gif']) && $asH['gif'] !== '') $asGifHijos = true; }
+					$asGifAlt = $asConGif ? ($asItem['gif_alt'] !== '' ? $asItem['gif_alt'] : html_entity_decode($asItem['titulo'], ENT_QUOTES, 'UTF-8') . ' en lengua de señas') : '';
 					?>
-					<div class="as-panel<?php echo $asConGif ? ' con-gif' : ' sin-gif'; ?> cols-<?php echo count($asCols); ?>" id="<?php echo $asIdPanel; ?>" hidden>
+					<div class="as-panel<?php echo ($asConGif || $asGifHijos) ? ' con-gif' : ' sin-gif'; ?> cols-<?php echo count($asCols); ?>" id="<?php echo $asIdPanel; ?>" hidden>
 						<div class="as-panel__lado">
 							<p class="as-panel__titulo"><?php echo as_nav_txt($asItem['titulo']); ?></p>
-							<?php if ($asConGif) { ?>
-							<img class="as-panel__gif" src="<?php echo htmlspecialchars($asItem['gif'], ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo as_nav_txt($asItem['gif_alt'] !== '' ? $asItem['gif_alt'] : html_entity_decode($asItem['titulo'], ENT_QUOTES, 'UTF-8') . ' en lengua de señas'); ?>" loading="lazy">
+							<?php if ($asConGif || $asGifHijos) { ?>
+							<img class="as-panel__gif" src="<?php echo htmlspecialchars($asConGif ? $asItem['gif'] : 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo as_nav_txt($asGifAlt); ?>" data-gif-base="<?php echo $asConGif ? htmlspecialchars($asItem['gif'], ENT_QUOTES, 'UTF-8') : ''; ?>" data-gif-base-alt="<?php echo as_nav_txt($asGifAlt); ?>"<?php echo $asConGif ? '' : ' hidden'; ?> loading="lazy">
 							<?php } ?>
 						</div>
 						<div class="as-panel__cols">
 						<?php foreach ($asCols as $asCol) { ?>
 							<ul class="as-panel__col">
 							<?php foreach ($asCol as $asH) { $asHActual = as_hdr_es_actual($asH['url'], $asNavPagina); ?>
-								<li><a class="as-panel__link<?php echo $asHActual ? ' is-actual' : ''; ?>" href="<?php echo htmlspecialchars(as_nav_href($asH['url']), ENT_QUOTES, 'UTF-8'); ?>"<?php echo $asHActual ? ' aria-current="page"' : ''; ?><?php echo $asH['nueva_ventana'] ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo $asIco['hoja']; ?><span class="as-panel__link-txt"><?php echo as_nav_txt($asH['titulo']); ?><?php echo $asH['nueva_ventana'] ? '<span class="as-sr"> (abre en una pestaña nueva)</span>' : ''; ?></span><?php echo $asIco['flecha']; ?></a></li>
+								<li><a class="as-panel__link<?php echo $asHActual ? ' is-actual' : ''; ?>" href="<?php echo htmlspecialchars(as_nav_href($asH['url']), ENT_QUOTES, 'UTF-8'); ?>"<?php if (!empty($asH['gif'])) { echo ' data-gif="' . htmlspecialchars($asH['gif'], ENT_QUOTES, 'UTF-8') . '" data-gif-alt="' . as_nav_txt($asH['gif_alt'] !== '' ? $asH['gif_alt'] : html_entity_decode($asH['titulo'], ENT_QUOTES, 'UTF-8') . ' en lengua de señas') . '"'; } ?><?php echo $asHActual ? ' aria-current="page"' : ''; ?><?php echo $asH['nueva_ventana'] ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo $asIco['hoja']; ?><span class="as-panel__link-txt"><?php echo as_nav_txt($asH['titulo']); ?><?php echo $asH['nueva_ventana'] ? '<span class="as-sr"> (abre en una pestaña nueva)</span>' : ''; ?></span><?php echo $asIco['flecha']; ?></a></li>
 							<?php } ?>
 							</ul>
 						<?php } ?>

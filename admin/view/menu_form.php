@@ -61,11 +61,13 @@ $padreActual = (int)$sale['padre_id'];
 	</div></div>
 </div>
 
+</div>
+
 <div class="form-group row">
 	<label for="gif" class="col-3"><?php echo __("GIF lengua de señas"); ?></label>
 	<div class="col-6">
 		<input type="file" id="gif" name="gif" accept=".gif,.png,.jpg,.jpeg,.webp">
-		<small class="form-text text-muted"><?php echo __("Opcional. Se muestra en el desplegable de escritorio (no en celular). Si no hay GIF, el desplegable se ajusta sin dejar espacio."); ?></small>
+		<small class="form-text text-muted"><?php echo __("Opcional. Se muestra en el desplegable de escritorio (no en celular). En una categoría es el GIF fijo del desplegable; en una opción aparece al pasar el mouse o el foco por ella. Si no hay GIF, el desplegable se ajusta sin dejar espacio."); ?></small>
 		<?php if(trim((string)$sale['gif']) !== ''){ ?>
 		<div class="custom-control custom-checkbox mt-2">
 			<input type="checkbox" class="custom-control-input" id="quitar_gif" name="quitar_gif" value="1">
@@ -79,7 +81,6 @@ $padreActual = (int)$sale['padre_id'];
 <div class="form-group row">
 	<label for="gif_alt" class="col-3"><?php echo __("Descripción del GIF"); ?></label>
 	<div class="col-7"><input id="gif_alt" name="gif_alt" type="text" maxlength="250" value="<?php echo mnu_v($sale['gif_alt']); ?>" class="form-control" placeholder="<?php echo __("Ej.: Recursos en lengua de señas"); ?>"></div>
-</div>
 </div>
 
 <div class="form-group row">

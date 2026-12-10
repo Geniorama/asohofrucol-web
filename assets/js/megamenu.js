@@ -36,7 +36,13 @@
 		if (!abierto) return;
 		var btn = abierto;
 		btn.setAttribute('aria-expanded', 'false');
-		panelDe(btn).hidden = true;
+		var pnl = panelDe(btn);
+		pnl.hidden = true;
+		var gi = pnl.querySelector('.as-panel__gif');
+		if (gi) {
+			var gb = gi.getAttribute('data-gif-base') || '';
+			if (gb) { gi.setAttribute('src', gb); gi.alt = gi.getAttribute('data-gif-base-alt') || ''; } else gi.hidden = true;
+		}
 		abierto = null;
 		fijado = false;
 		if (devolverFoco) btn.focus();
@@ -99,6 +105,26 @@
 		panel.addEventListener('click', function (e) {
 			if (e.target.closest && e.target.closest('a[href]')) cerrar(false);
 		});
+
+		// G12: GIF de lengua de señas por opción (al pasar el mouse o el foco)
+		var gifImg = panel.querySelector('.as-panel__gif');
+		if (gifImg) {
+			var gifBase = gifImg.getAttribute('data-gif-base') || '';
+			var gifBaseAlt = gifImg.getAttribute('data-gif-base-alt') || '';
+			var mostrarGif = function (src, alt) {
+				if (!src) { gifImg.hidden = true; return; }
+				if (gifImg.getAttribute('src') !== src) gifImg.setAttribute('src', src);
+				gifImg.alt = alt; gifImg.hidden = false;
+			};
+			var volverGif = function () { mostrarGif(gifBase, gifBaseAlt); };
+			[].slice.call(panel.querySelectorAll('.as-panel__link')).forEach(function (a) {
+				var g = a.getAttribute('data-gif');
+				var entrar = function () { if (g) mostrarGif(g, a.getAttribute('data-gif-alt') || ''); else volverGif(); };
+				a.addEventListener('mouseenter', entrar);
+				a.addEventListener('focus', entrar);
+			});
+			panel.addEventListener('mouseleave', volverGif);
+		}
 
 		// Al salir con Tab del bloque, se cierra
 		li.addEventListener('focusout', function (e) {

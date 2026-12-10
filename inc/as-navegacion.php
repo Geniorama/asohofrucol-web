@@ -44,8 +44,9 @@ function as_nav_predeterminado() {
 	$h = function ($titulo, $url = '', $hijos = array(), $extra = array()) {
 		return array_merge(array('id' => 0, 'titulo' => $titulo, 'url' => $url, 'gif' => '', 'gif_alt' => '', 'icono' => '', 'nueva_ventana' => 0, 'hijos' => $hijos), $extra);
 	};
-	$c = function ($titulo, $url) {
-		return array('id' => 0, 'titulo' => $titulo, 'url' => $url, 'nueva_ventana' => 0);
+	$c = function ($titulo, $url, $gif = '') {
+		// G12: GIF de lengua de señas que ya tenía el menú anterior al pasar el mouse
+		return array('id' => 0, 'titulo' => $titulo, 'url' => $url, 'nueva_ventana' => 0, 'gif' => $gif, 'gif_alt' => $gif !== '' ? $titulo . ' en lengua de señas' : '');
 	};
 	$gifLey = array('gif' => '/Ley-de-transparencia.gif', 'gif_alt' => 'Ley de transparencia en lengua de señas');
 	$comunidad = array($c('Mujeres', 'mujeres'), $c('Niños', 'ninos'), $c('Coma Sano Viva Sano', 'comasano'), $c('Amigos del Fondo', 'lamigos'));
@@ -54,8 +55,8 @@ function as_nav_predeterminado() {
 	return array(
 		'fnfh' => array(
 			$h('Inicio', 'home', array(), array('icono' => 'inicio')),
-			$h('Información del Fondo', '', array($c('Quiénes somos', 'fnfh'), $c('Recaudo', 'recaudo'), $c('Noticias y eventos', 'noticiasyeventos'), $c('Convocatorias', 'noticiasyeventos#convocatorias'))),
-			$h('Programas y proyectos', '', array($c('PNFH', 'pnfh'), $c('Proyectos', 'proyecto'), $c('Somos Agricultura Tropical', 'somos-agricultura-tropical'))),
+			$h('Información del Fondo', '', array($c('Quiénes somos', 'fnfh', '/FNFH.gif'), $c('Recaudo', 'recaudo', '/Recaudo.gif'), $c('Noticias y eventos', 'noticiasyeventos'), $c('Convocatorias', 'noticiasyeventos#convocatorias'))),
+			$h('Programas y proyectos', '', array($c('PNFH', 'pnfh', '/PNFH.gif'), $c('Proyectos', 'proyecto', '/Proyectos.gif'), $c('Somos Agricultura Tropical', 'somos-agricultura-tropical'))),
 			$h('Comunidad', '', $comunidad),
 			$h('Recursos', '', $recursos),
 			$h('Ley de transparencia', '', array($c('Organigrama FNFH', 'leyes#reporte'), $c('Archivos leyes', 'leyes#informacion'), $c('Manual de funciones FNFH', 'leyes#manual')), $gifLey),
@@ -63,7 +64,7 @@ function as_nav_predeterminado() {
 		),
 		'asohofrucol' => array(
 			$h('Inicio', 'home', array(), array('icono' => 'inicio')),
-			$h('Información institucional', '', array($c('Administrador del Fondo', 'quienes-somos'), $c('Noticias y eventos', 'noticiasyeventos'), $c('Convocatorias', 'noticiasyeventos#convocatorias'))),
+			$h('Información institucional', '', array($c('Administrador del Fondo', 'quienes-somos', '/Quienes-Somos.gif'), $c('Noticias y eventos', 'noticiasyeventos'), $c('Convocatorias', 'noticiasyeventos#convocatorias'))),
 			$h('Comunidad', '', $comunidad),
 			$h('Recursos', '', $recursos),
 			$h('Ley de transparencia', '', array($c('Archivos leyes', 'leyes#informacion')), $gifLey),

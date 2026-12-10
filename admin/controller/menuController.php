@@ -3,7 +3,7 @@
 // A·AS-6 · Menú del sitio (megamenú ASOHOFRUCOL / FNFH)
 // - Opciones de primer nivel: categoría desplegable (con opciones de 2.º nivel)
 //   o acceso directo a una página / ancla (campo URL).
-// - Máximo dos niveles. GIF de lengua de señas opcional por categoría.
+// - Máximo dos niveles. GIF de lengua de señas opcional por categoría y por opción (G12).
 // - Logos del encabezado por entidad.
 // Tablas: sql/2026-12-megamenu.sql
 // ============================================================================
@@ -117,7 +117,7 @@ class menuController extends baseControl {
 		$entra['orden'] = $this->obj->siguienteOrden($entra['entidad'], $padre);
 		$entra['creado'] = date("Y-m-d H:i:s");
 		$id = $this->obj->agregando($entra);
-		if($id && !$padre){
+		if($id){
 			$gif = $this->subir('gif', 'gif-' . $id, array('gif', 'png', 'jpg', 'jpeg', 'webp'));
 			if($gif === false) $_SESSION["alertas_gif"] = 1;
 			elseif($gif !== '') $this->obj->editando($id, array('gif' => $gif));
@@ -139,14 +139,11 @@ class menuController extends baseControl {
 		if($padre) $entra['padre_id'] = $padre;
 		$entra['editado'] = date("Y-m-d H:i:s");
 		$msgGif = '';
-		if($padre){
-			$entra['gif'] = '';     // las opciones de segundo nivel no llevan GIF
-		}else{
-			if(!empty($_POST['quitar_gif'])) $entra['gif'] = '';
-			$gif = $this->subir('gif', 'gif-' . $id, array('gif', 'png', 'jpg', 'jpeg', 'webp'));
-			if($gif === false) $msgGif = ' ' . __("(el GIF no se guardó: use GIF, PNG, JPG o WEBP de máximo 8 MB)");
-			elseif($gif !== '') $entra['gif'] = $gif;
-		}
+		// G12: categorías y opciones pueden tener GIF de lengua de señas
+		if(!empty($_POST['quitar_gif'])) $entra['gif'] = '';
+		$gif = $this->subir('gif', 'gif-' . $id, array('gif', 'png', 'jpg', 'jpeg', 'webp'));
+		if($gif === false) $msgGif = ' ' . __("(el GIF no se guardó: use GIF, PNG, JPG o WEBP de máximo 8 MB)");
+		elseif($gif !== '') $entra['gif'] = $gif;
 		$ret = $this->obj->editando($id, $entra);
 		if($ret && !$padre && !empty($actual['padre_id'])) $this->obj->db->Execute("UPDATE menu_items SET padre_id=NULL WHERE id=" . $id);
 		// Las opciones de una categoría cambian de entidad junto con ella
