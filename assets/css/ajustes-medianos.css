@@ -63,6 +63,11 @@
 	.as-evento-secundario .tarjetaEvento {
 		margin: 8px 0;
 	}
+	/* La fila interna tenía márgenes negativos y la tarjeta quedaba más ancha que la principal */
+	.as-evento-secundario .tarjetaEvento > .row {
+		margin-left: 0;
+		margin-right: 0;
+	}
 	.as-evento-secundario .fondoAzul .contenedor {
 		padding: 10px 6px;
 	}
