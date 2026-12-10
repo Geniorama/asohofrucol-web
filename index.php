@@ -2,6 +2,8 @@
 error_reporting(0);
 session_start();
 include("config.php");
+// A·AS-6: contexto ASOHOFRUCOL / FNFH y megamenú (puede redirigir: va antes de imprimir HTML)
+include("inc/as-navegacion.php");
 
 // Demo / pruebas: los enlaces guardados en la BD apuntan a producción
 // (https://www.asohofrucol.com.co/...). Fuera del dominio de producción se
@@ -1068,6 +1070,11 @@ a {text-decoration : none !important;}
 </style>
 <!-- Ajustes medianos 2026: va al final para ganar sobre Bootstrap 5 del CDN -->
 <link href="assets/css/ajustes-medianos.css?v=6" rel="stylesheet">
+<!-- A·AS-6: encabezado y megamenú diferenciado -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="assets/css/megamenu.css?v=1" rel="stylesheet">
 <?php
 // G08: colores editables desde el CMS (tabla "colores", ver sql/2026-12-colores-cms.sql).
 // Si la tabla aún no existe o un valor no es un color válido, se usan los colores originales del CSS.
@@ -1107,6 +1114,7 @@ if(CURRENT_FILE == 'menu.php'){
 <script src="assets/js/carruseles.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/new-main.js"></script>
+<script src="assets/js/megamenu.js?v=1"></script>
 <script>
 document.addEventListener("keyup", detectTabKey);
 
