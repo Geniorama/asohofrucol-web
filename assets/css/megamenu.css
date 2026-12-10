@@ -202,6 +202,7 @@
 	/* Menú abierto: encabezado fijo arriba y panel con scroll propio */
 	.as-hdr--menu-abierto { position: fixed; top: 0; left: 0; right: 0; z-index: 9990; }
 	body.as-menu-abierto { overflow: hidden; }
+	.as-hdr--menu-abierto #breadcrumb-container { display: none; }
 	.as-movil:not([hidden]) {
 		display: block; position: fixed; left: 0; right: 0; bottom: 0; top: var(--as-movil-top, 118px);
 		z-index: 9989; background: #fff; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;

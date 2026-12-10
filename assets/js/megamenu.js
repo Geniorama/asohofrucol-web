@@ -95,6 +95,11 @@
 			if (abierto === btn && !fijado) tHover = setTimeout(function () { if (!fijado) cerrar(false); }, 260);
 		});
 
+		// Al elegir una opción se cierra (importante en anclas de la misma página)
+		panel.addEventListener('click', function (e) {
+			if (e.target.closest && e.target.closest('a[href]')) cerrar(false);
+		});
+
 		// Al salir con Tab del bloque, se cierra
 		li.addEventListener('focusout', function (e) {
 			if (abierto === btn && e.relatedTarget && !li.contains(e.relatedTarget)) cerrar(false);
@@ -209,4 +214,13 @@
 	if (mqEsc.addEventListener) mqEsc.addEventListener('change', alCambiarTamano); else if (mqEsc.addListener) mqEsc.addListener(alCambiarTamano);
 	ubicarBuscador();
 	alDesplazar();
+
+	// Ancla al entrar desde otra página: las imágenes cargan después del salto y la
+	// sección queda corrida; al terminar de cargar se vuelve a ubicar (respeta el encabezado fijo).
+	window.addEventListener('load', function () {
+		if (!location.hash || location.hash.length < 2) return;
+		var destino = null;
+		try { destino = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (err) { destino = null; }
+		if (destino && destino.scrollIntoView) setTimeout(function () { destino.scrollIntoView({ block: 'start' }); }, 50);
+	});
 })();
