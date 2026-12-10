@@ -1,3 +1,8 @@
+<!-- Ajustes medianos 2026 (R07/R10): Chart.js 4 aislado como window.Chart4; window.Chart sigue siendo la v1 del sitio -->
+<script>window.__asChart1 = window.Chart;</script>
+<script src="assets/js/chart4/chart.umd.min.js"></script>
+<script>window.Chart4 = window.Chart; window.Chart = window.__asChart1;</script>
+<script src="assets/js/ajustes-graficas.js?v=1"></script>
 <?php
 $banners = $db->Execute("SELECT * FROM bannersHome WHERE seccion=4");
 $rssql = $db->Execute("SELECT * FROM contenidos WHERE seccion=4");
@@ -853,7 +858,7 @@ $(function(){
           $color = "#FF5733";
         }
         if($s == 2){
-          $nomb = "Victimas del Conflicto";
+          $nomb = "Víctimas del conflicto";
           $color = "#FFE633";
         }
         if($s == 3){
@@ -890,7 +895,7 @@ $(function(){
     ]
   }
   var barChartCanvas = $('#barChart').get(0).getContext('2d')
-  var barChart = new Chart(barChartCanvas)
+  // R07/R10: la gráfica se dibuja con Chart.js 4 (asBarChart), ver assets/js/ajustes-graficas.js
   var barChartData = areaChartData
   //  barChartData.datasets[1].fillColor = '#00a65a'
   //  barChartData.datasets[1].strokeColor = '#00a65a'
@@ -923,7 +928,7 @@ $(function(){
     maintainAspectRatio: true
   }
   barChartOptions.datasetFill = false
-  barChart.Bar(barChartData, barChartOptions)
+  asBarChart('barChart', barChartData)
 
      //barras
   //-------------
@@ -975,7 +980,7 @@ $(function(){
   }
 
   var barChartCanvas = $('#barChart2').get(0).getContext('2d')
-  var barChart = new Chart(barChartCanvas)
+  // R07/R10: la gráfica se dibuja con Chart.js 4 (asBarChart), ver assets/js/ajustes-graficas.js
   var barChartData = areaChartData
   //  barChartData.datasets[1].fillColor = '#00a65a'
   //  barChartData.datasets[1].strokeColor = '#00a65a'
@@ -1009,5 +1014,5 @@ $(function(){
   }
 
   barChartOptions.datasetFill = false
-  barChart.Bar(barChartData, barChartOptions)
+  asBarChart('barChart2', barChartData)
 </script>

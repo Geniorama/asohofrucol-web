@@ -1,3 +1,8 @@
+<!-- Ajustes medianos 2026 (R07/R10): Chart.js 4 aislado como window.Chart4; window.Chart sigue siendo la v1 del sitio -->
+<script>window.__asChart1 = window.Chart;</script>
+<script src="assets/js/chart4/chart.umd.min.js"></script>
+<script>window.Chart4 = window.Chart; window.Chart = window.__asChart1;</script>
+<script src="assets/js/ajustes-graficas.js?v=1"></script>
 <?php
 $banners = $db->Execute("SELECT * FROM bannersHome WHERE seccion=3");
 $rssql = $db->Execute("SELECT * FROM contenidos WHERE seccion=3");
@@ -777,14 +782,14 @@ window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(argumen
 		  <h2 class="titugrafi">Números de Beneficiarios</h2>
 		  <div class="b-height15"></div>
 		  <div class="row">
-			<div class="col-8"><canvas id="pieChart" height="193"></canvas></div>
-			<div class="col-4">
-			  <ul class="chart-legend clearfix">
+			<div class="col-12 as-dona"><canvas id="pieChart" height="193"></canvas></div>
+			<div class="col-12"><!-- R08: leyenda debajo de la gráfica -->
+			  <ul class="chart-legend clearfix as-leyenda">
 				<?php
 				$programa = $objreporte1->programa($_POST["tipor"]);
 				$color1=0;
 				while (!$programa->EOF){ ?>
-					<li><i class="fa fa-circle-o " style="color:<?php echo $arrprogcolor[] = $colores[$color1];  ?>"></i> <?php echo $arrprog[] = utf8_encode($programa->fields["" . $_POST["tipor"]]);  ?></li>
+					<li><span class="as-leyenda-color" style="background-color:<?php echo $arrprogcolor[] = $colores[$color1];  ?>"></span><?php echo $arrprog[] = utf8_encode($programa->fields["" . $_POST["tipor"]]);  ?></li>
 					<?php
 					$color1++;
 					$programa->MoveNext();
@@ -799,11 +804,11 @@ window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(argumen
 		  <h2 class="titugrafi">Aporte FNFH</h2>
 		  <div class="b-height15"></div>
 		  <div class="row">
-			<div class="col-8"><canvas id="pieChart3" height="193"></canvas></div>
-			<div class="col-4">
-			  <ul class="chart-legend clearfix">
+			<div class="col-12 as-dona"><canvas id="pieChart3" height="193"></canvas></div>
+			<div class="col-12"><!-- R08: leyenda debajo de la gráfica -->
+			  <ul class="chart-legend clearfix as-leyenda">
 				<?php $z = 0;foreach ($arrprog as $arr){ ?>
-				  <li><i class="fa fa-circle-o " style="color:<?php echo $arrprogcolor[$z];  ?>"></i> <?php echo $arr;  ?></li>
+				  <li><span class="as-leyenda-color" style="background-color:<?php echo $arrprogcolor[$z];  ?>"></span><?php echo $arr;  ?></li>
 				<?php $z++;} ?>
 			  </ul>
 			</div>
@@ -813,13 +818,13 @@ window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(argumen
 		  <h2 class="titugrafi">Valor Total</h2>
 		  <div class="b-height15"></div>
 		  <div class="row">
-			<div class="col-8"><canvas id="pieChart2" height="193"></canvas></div>
-			<div class="col-4">
-			  <ul class="chart-legend clearfix">
+			<div class="col-12 as-dona"><canvas id="pieChart2" height="193"></canvas></div>
+			<div class="col-12"><!-- R08: leyenda debajo de la gráfica -->
+			  <ul class="chart-legend clearfix as-leyenda">
 				<?php
 				$z = 0;
 				foreach ($arrprog as $arr){ ?>
-					<li><i class="fa fa-circle-o " style="color:<?php echo $arrprogcolor[$z];  ?>"></i> <?php echo $arr;  ?></li>
+					<li><span class="as-leyenda-color" style="background-color:<?php echo $arrprogcolor[$z];  ?>"></span><?php echo $arr;  ?></li>
 					<?php
 				  $z++;
 				}
@@ -1511,17 +1516,17 @@ $color1++;
 	  <?php for ($s = 1; $s <= 3; $s++){
 		if($s == 1){
 
-		  $nomb = "numero de beneficiarios";
+		  $nomb = "Número de Beneficiarios";
 		  $color = "#FF5733";
 		}
 		if($s == 2){
 
-		  $nomb = "valor total";
+		  $nomb = "Valor Total";
 		  $color = "#FFE633";
 		}
 		if($s == 3){
 		  $color = "#33FF46";
-		  $nomb = "aporte fnfh";
+		  $nomb = "Aporte FNFH";
 		}
 
 
@@ -1577,7 +1582,7 @@ $color1++;
   }
 
   var barChartCanvas = $('#barChart').get(0).getContext('2d')
-  var barChart = new Chart(barChartCanvas)
+  // R07/R10: la gráfica se dibuja con Chart.js 4 (asBarChart), ver assets/js/ajustes-graficas.js
   var barChartData = areaChartData
   //  barChartData.datasets[1].fillColor = '#00a65a'
   //  barChartData.datasets[1].strokeColor = '#00a65a'
@@ -1611,5 +1616,5 @@ $color1++;
   }
 
   barChartOptions.datasetFill = false
-  barChart.Bar(barChartData, barChartOptions)
+  asBarChart('barChart', barChartData)
 </script>
