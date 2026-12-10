@@ -378,6 +378,12 @@
 			<p><?php echo __("Eventos"); ?></p>
 		</a>
 	</li>
+	<li class="nav-item"><!-- A·AS-6 -->
+		<a class="nav-link<?php if(MODULO == "menu")echo ' active'; ?>" href="<?php echo PATO; ?>menu/">
+			<i class="fas fa-bars nav-icon"></i>
+			<p><?php echo __("Menú del sitio"); ?></p>
+		</a>
+	</li>
 	<li class="nav-item"><!-- G08 -->
 		<a class="nav-link<?php if(MODULO == "colores")echo ' active'; ?>" href="<?php echo PATO; ?>colores/">
 			<i class="fas fa-palette nav-icon"></i>

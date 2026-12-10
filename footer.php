@@ -174,21 +174,7 @@ while (!$vinculos->EOF){
 	  });
 	}
   });
-   window.addEventListener('scroll', function(){
-		var menuSup = document.querySelector('.menu-sup');
-		 var fixedmenu1 = document.querySelector('.fixed-menu');
-		var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-		if(!isResponsive() && scrollTop > 10){
-		  menuSup.style.display = 'none';
-		  fixedmenu1.style.position = 'fixed';
-		}else{
-		  menuSup.style.display = 'block';
-		  fixedmenu1.style.position = 'relative';
-		}
-	  });
-	  function isResponsive(){
-		return window.innerWidth <= 768; // Aquí puedes ajustar el punto de quiebre responsive según tus necesidades
-	  }
+	// A·AS-6: el comportamiento fijo del encabezado ahora está en assets/js/megamenu.js
 </script>
 
 <script>
