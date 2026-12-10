@@ -1067,7 +1067,7 @@ a {text-decoration : none !important;}
     }
 </style>
 <!-- Ajustes medianos 2026: va al final para ganar sobre Bootstrap 5 del CDN -->
-<link href="assets/css/ajustes-medianos.css?v=5" rel="stylesheet">
+<link href="assets/css/ajustes-medianos.css?v=6" rel="stylesheet">
 <?php
 // G08: colores editables desde el CMS (tabla "colores", ver sql/2026-12-colores-cms.sql).
 // Si la tabla aún no existe o un valor no es un color válido, se usan los colores originales del CSS.
