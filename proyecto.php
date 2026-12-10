@@ -2,7 +2,7 @@
 <script>window.__asChart1 = window.Chart;</script>
 <script src="assets/js/chart4/chart.umd.min.js"></script>
 <script>window.Chart4 = window.Chart; window.Chart = window.__asChart1;</script>
-<script src="assets/js/ajustes-graficas.js?v=1"></script>
+<script src="assets/js/ajustes-graficas.js?v=2"></script>
 <?php
 $banners = $db->Execute("SELECT * FROM bannersHome WHERE seccion=3");
 $rssql = $db->Execute("SELECT * FROM contenidos WHERE seccion=3");

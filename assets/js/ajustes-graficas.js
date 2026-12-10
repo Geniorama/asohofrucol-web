@@ -88,12 +88,38 @@
 			};
 		});
 
+		// R10: con muchas categorías (p. ej. 24 departamentos) las barras verticales no
+		// caben en celular; ahí la gráfica pasa a barras horizontales con alto según el número de filas.
+		var horizontal = function () { return esMovil() && etiquetas.length > 8; };
+
 		var opcionesChart = function () {
-			var movil = esMovil();
+			var movil = esMovil(), horiz = horizontal();
+			var ejeCategorias = {
+				grid: { display: false },
+				ticks: {
+					autoSkip: false,
+					maxRotation: 0,
+					minRotation: 0,
+					font: { size: movil ? 10 : 12 },
+					callback: function (valor, indice) {
+						return partirEtiqueta(etiquetas[indice], horiz ? 16 : (movil ? 11 : 18));
+					}
+				}
+			};
+			var ejeValores = {
+				beginAtZero: true,
+				ticks: {
+					// Menos etiquetas en celular; la escala no cambia.
+					maxTicksLimit: movil ? (horiz ? 4 : 5) : 9,
+					font: { size: movil ? 10 : 12 },
+					callback: function (v) { return movil ? formatoEje(v) : formatoCompleto(v); }
+				}
+			};
 			return {
+				indexAxis: horiz ? 'y' : 'x',
 				responsive: true,
 				maintainAspectRatio: false,
-				interaction: { mode: 'index', intersect: false },
+				interaction: { mode: 'index', axis: horiz ? 'y' : 'x', intersect: false },
 				plugins: {
 					legend: {
 						position: 'bottom',
@@ -107,41 +133,28 @@
 						}
 					}
 				},
-				scales: {
-					x: {
-						grid: { display: false },
-						ticks: {
-							autoSkip: false,
-							maxRotation: 0,
-							minRotation: 0,
-							font: { size: movil ? 10 : 12 },
-							callback: function (valor, indice) {
-								return partirEtiqueta(etiquetas[indice], movil ? 11 : 18);
-							}
-						}
-					},
-					y: {
-						beginAtZero: true,
-						ticks: {
-							// Menos etiquetas en celular; la escala no cambia.
-							maxTicksLimit: movil ? 5 : 9,
-							font: { size: movil ? 10 : 12 },
-							callback: function (v) { return movil ? formatoEje(v) : formatoCompleto(v); }
-						}
-					}
-				}
+				scales: horiz ? { y: ejeCategorias, x: ejeValores } : { x: ejeCategorias, y: ejeValores }
 			};
 		};
 
-		var grafica = new Chart4(canvas, { type: 'bar', data: { labels: etiquetas, datasets: series }, options: opcionesChart() });
+		var ajustarAlto = function () {
+			// Alto por fila en horizontal; si no, el alto fijo del CSS (.as-grafica-barras).
+			contenedor.style.height = horizontal() ? (etiquetas.length * 26 * Math.max(1, series.length * 0.7) + 90) + 'px' : '';
+		};
 
-		// Al cruzar el breakpoint, ajustar tamaños de letra y cortes de línea.
+		var crear = function () {
+			ajustarAlto();
+			return new Chart4(canvas, { type: 'bar', data: { labels: etiquetas, datasets: series }, options: opcionesChart() });
+		};
+		var grafica = crear();
+
+		// Al cruzar el breakpoint se vuelve a crear (cambian orientación, letra y cortes de línea).
 		var eraMovil = esMovil();
 		window.addEventListener('resize', function () {
 			if (esMovil() !== eraMovil) {
 				eraMovil = esMovil();
-				grafica.options = opcionesChart();
-				grafica.update('none');
+				grafica.destroy();
+				grafica = crear();
 			}
 		});
 		return grafica;
