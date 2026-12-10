@@ -3,6 +3,16 @@ error_reporting(0);
 session_start();
 include("config.php");
 
+// Demo / pruebas: los enlaces guardados en la BD apuntan a producción
+// (https://www.asohofrucol.com.co/...). Fuera del dominio de producción se
+// reescriben a rutas relativas para no saltar a producción al navegar.
+// En producción este bloque no hace nada.
+if (!preg_match('/(^|\.)asohofrucol\.com\.co$/i', $_SERVER['HTTP_HOST'] ?? '')) {
+	ob_start(function ($html) {
+		return preg_replace('#https?://(www\.)?asohofrucol\.com\.co/?#i', '/', $html);
+	});
+}
+
 if(isset($_GET['cto']) && $_GET['cto']=='ok'){
 	require_once('admin/inc/class.phpmailer.php');
 	require_once('admin/inc/class.smtp.php');
