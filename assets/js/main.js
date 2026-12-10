@@ -1,16 +1,12 @@
 $(document).ready(function(){
  // subir 
-$('.ir-arriba').click(function(){
-    $('body, html').animate({
-      scrollTop: '0px'
-    }, 300);
-  })
- $(window).scroll(function(){
-    if( $(this).scrollTop() > 0 ){
-      $('.ir-arriba').slideDown(300);
-    } else {
-      $('.ir-arriba').slideUp(300);
-    }
+// R04 · Volver arriba. Sin slideDown/animate: algunas páginas (contacto, pqrs)
+// cargan jQuery slim, que no trae efectos, y el botón nunca aparecía.
+$('.ir-arriba').on('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+ $(window).on('scroll', function(){
+    $('.ir-arriba').toggleClass('is-visible', $(this).scrollTop() > 200);
   });
 
 $('#displayNone').click(function(e) {
