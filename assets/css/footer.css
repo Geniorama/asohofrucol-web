@@ -1,0 +1,117 @@
+/* ============================================================================
+   A·AS-7 · Footer ASOHOFRUCOL / FNFH (G09, G10) · arte Zeplin "MENU - escritorio"
+   y "Footer - Celular". --as-entidad = color institucional activo (Admin > Colores).
+   ============================================================================ */
+.as-ftr {
+	--as-entidad: #006C00;
+	--as-ftr-titulo: #FFF9D6;
+	font-family: 'Roboto', 'Work Sans', Arial, sans-serif;
+	color: #fff;
+	margin-top: 40px;
+	-webkit-font-smoothing: antialiased;
+}
+.as-ftr *, .as-ftr *::before, .as-ftr *::after { box-sizing: border-box; }
+.as-ftr ul { list-style: none; margin: 0; padding: 0; }
+.as-ftr a { color: inherit !important; text-decoration: none; }
+.as-ftr a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.as-ftr a:focus-visible { outline: 3px solid #FFE200 !important; outline-offset: 2px; border-radius: 2px; }
+.as-ftr a:focus:not(:focus-visible) { outline: none !important; }
+.as-ftr__legal a:focus-visible { outline-color: #000 !important; }
+
+.as-ftr__franja { height: 16px; background: #FFE200; }
+.as-ftr__verde { background: var(--as-entidad); }
+.as-ftr__in { max-width: 1352px; margin: 0 auto; padding: 0 32px; }
+.as-ftr__verde > .as-ftr__in { padding-top: 56px; padding-bottom: 26px; }
+
+/* Logos */
+.as-ftr__logos {
+	display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap;
+	padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,.55);
+}
+.as-ftr__logos-inst, .as-ftr__logos-camp { display: flex; align-items: center; gap: 36px; }
+.as-ftr .as-logo__img { height: 84px; max-width: 260px; }
+.as-ftr .as-logo__recorte, .as-ftr .as-logo__recorte img { height: 84px; }
+.as-ftr .as-logo__recorte--asohofrucol { width: 159px; }
+.as-ftr .as-logo__recorte--fnfh { width: 180px; }
+.as-ftr .as-logo__recorte--fnfh img { margin-left: -181px; }
+.as-ftr__logos-camp img { display: block; height: 66px; width: auto; max-width: 180px; object-fit: contain; }
+.as-ftr__logos-camp img.is-blanco { filter: brightness(0) invert(1); }
+
+/* Columnas */
+.as-ftr__cols {
+	display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr) minmax(0,1.45fr) minmax(0,1.15fr);
+	gap: 32px; padding: 34px 0 44px;
+}
+.as-ftr__titulo {
+	margin: 0 0 22px !important; padding: 0; font-family: inherit !important;
+	font-size: 19px !important; line-height: 1.22 !important; font-weight: 600 !important;
+	color: var(--as-ftr-titulo) !important; text-transform: none; letter-spacing: 0;
+}
+.as-ftr__col--transparencia .as-ftr__titulo { max-width: 12em; }
+.as-ftr__lista li, .as-ftr__contacto span, .as-ftr__contacto a { font-size: 16px; font-weight: 500; line-height: 1.4; }
+.as-ftr__lista li { margin: 0 0 16px; }
+.as-ftr__contacto { font-style: normal; margin: 0; }
+.as-ftr__contacto span { display: block; margin-bottom: 8px; line-height: 1.75; }
+.as-ftr__notif { margin-top: 22px; }
+.as-ftr__redes a { display: inline-flex; align-items: center; gap: 14px; }
+.as-ftr__redes li { margin-bottom: 12px; }
+.as-ftr__ico { flex: none; width: 22px; height: 22px; object-fit: contain; }
+
+/* Plataformas */
+.as-ftr__plataformas {
+	display: flex; align-items: center; gap: 12px 40px; flex-wrap: wrap;
+	padding-top: 24px; border-top: 1px solid rgba(255,255,255,.55);
+}
+.as-ftr__titulo--linea { margin: 0 !important; }
+.as-ftr__plat-lista { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 40px; flex: 1; }
+.as-ftr__plat-lista li { font-size: 16px; font-weight: 500; text-transform: uppercase; line-height: 1.4; }
+
+/* Franja inferior */
+.as-ftr__legal { background: #fff; color: #676767; }
+.as-ftr__legal > .as-ftr__in { padding-top: 22px; padding-bottom: 26px; }
+.as-ftr__legal-lista {
+	display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px;
+	padding-bottom: 16px; border-bottom: 1px solid #E3E3E3;
+}
+.as-ftr__legal-lista li { font-size: 13px; font-weight: 700; text-transform: uppercase; line-height: 1.4; }
+.as-ftr__creditos { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; padding-top: 14px; }
+.as-ftr__creditos p { margin: 0; font-size: 13px; line-height: 1.4; color: #676767; }
+.as-ftr__creditos p:first-child { font-weight: 700; color: #4A4A4A; }
+
+/* Tablet */
+@media (max-width: 1199.98px) {
+	.as-ftr__cols { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 36px 32px; }
+}
+
+/* Celular (arte "Footer - Celular") */
+@media (max-width: 767.98px) {
+	.as-ftr { margin-top: 24px; }
+	.as-ftr__in { padding: 0 20px; }
+	.as-ftr__verde > .as-ftr__in { padding-top: 22px; padding-bottom: 32px; }
+	.as-ftr__logos { display: grid; grid-template-columns: 1fr; gap: 14px; padding-bottom: 20px; }
+	.as-ftr__logos-inst, .as-ftr__logos-camp { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; justify-items: center; }
+	.as-ftr .as-logo__img { height: 64px; max-width: 42vw; }
+	.as-ftr .as-logo__recorte, .as-ftr .as-logo__recorte img { height: 64px; }
+	.as-ftr .as-logo__recorte--asohofrucol { width: 121px; }
+	.as-ftr .as-logo__recorte--fnfh { width: 137px; }
+	.as-ftr .as-logo__recorte--fnfh img { margin-left: -138px; }
+	.as-ftr__logos-camp img { height: 52px; max-width: 40vw; }
+	.as-ftr__cols { grid-template-columns: 1fr; gap: 30px; padding: 26px 0 30px; }
+	.as-ftr__titulo { font-size: 17px !important; margin-bottom: 18px !important; }
+	.as-ftr__lista li, .as-ftr__contacto span, .as-ftr__contacto a { font-size: 15px; }
+	.as-ftr__lista li { margin-bottom: 14px; }
+	.as-ftr__col--redes { padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,.55); }
+	.as-ftr__plataformas { display: block; border-top: 0; padding-top: 0; }
+	.as-ftr__titulo--linea { margin-bottom: 18px !important; }
+	.as-ftr__plat-lista { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+	.as-ftr__plat-lista li { font-size: 14px; }
+	.as-ftr__legal-lista { display: block; }
+	.as-ftr__legal-lista li { font-size: 12px; margin-bottom: 10px; }
+	.as-ftr__creditos { display: block; }
+	.as-ftr__creditos p { font-size: 12px; margin-bottom: 12px; }
+}
+
+/* Áreas táctiles mínimas */
+@media (pointer: coarse) {
+	.as-ftr__lista a, .as-ftr__plat-lista a, .as-ftr__legal-lista a { display: inline-block; min-height: 24px; padding: 2px 0; }
+}

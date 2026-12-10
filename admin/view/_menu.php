@@ -384,6 +384,12 @@
 			<p><?php echo __("Menú del sitio"); ?></p>
 		</a>
 	</li>
+	<li class="nav-item"><!-- A·AS-7 -->
+		<a class="nav-link<?php if(MODULO == "footer")echo ' active'; ?>" href="<?php echo PATO; ?>footer/">
+			<i class="fas fa-shoe-prints nav-icon"></i>
+			<p><?php echo __("Footer del sitio"); ?></p>
+		</a>
+	</li>
 	<li class="nav-item"><!-- G08 -->
 		<a class="nav-link<?php if(MODULO == "colores")echo ' active'; ?>" href="<?php echo PATO; ?>colores/">
 			<i class="fas fa-palette nav-icon"></i>
