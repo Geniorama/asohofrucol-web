@@ -72,3 +72,170 @@
 		padding: 10px 6px;
 	}
 }
+
+/* --------------------------------------------------------------------------
+   Biblioteca · anclas
+   El encabezado es fijo: al saltar a una sección, el título quedaba debajo.
+   -------------------------------------------------------------------------- */
+#libros, #revistas, #videos, #galerias1 {
+	scroll-margin-top: 130px;
+}
+
+/* --------------------------------------------------------------------------
+   R19 · Biblioteca / paginadores (cartillas, revistas, videos y galería)
+   -------------------------------------------------------------------------- */
+.as-paginador {
+	flex-wrap: nowrap;
+	justify-content: center;
+	max-width: 100%;
+	gap: 2px;
+}
+.as-paginador .btn-circulo {
+	margin: 6px 4px;
+	flex: 0 0 auto;
+}
+.as-paginador .btn-circulo-rojo button.as-activo {
+	background-color: #FF0000;
+	color: #fff;
+}
+.as-paginador-puntos {
+	padding: 0 4px;
+	font-weight: 700;
+	color: #333;
+}
+@media screen and (max-width: 767px) {
+	.as-paginador .btn-circulo {
+		width: 32px;
+		height: 32px;
+		margin: 4px 2px;
+	}
+	.as-paginador .btn-circulo button {
+		min-width: 32px;
+		font-size: 0.75rem;
+	}
+	.as-paginador .arrow button {
+		font-size: 1.6rem;
+		padding: 0 4px;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   RA03 · Biblioteca / filtros de cartillas y revistas en móvil
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 767px) {
+	.as-filtros {
+		row-gap: 12px;
+	}
+	.as-filtros > [class*="col-"] {
+		margin-bottom: 0;
+	}
+	.as-filtros select,
+	.as-filtros input {
+		width: 100%;
+		margin: 0;
+	}
+	.as-filtros .as-btn-buscar {
+		position: static !important;
+		display: flex;
+		justify-content: center;
+		width: 100%;
+		margin-top: 8px;
+	}
+	.as-filtros .as-btn-buscar a {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		width: 100%;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   R22 · Biblioteca / galería fotográfica
+   Grilla uniforme y visor para ampliar las fotos.
+   -------------------------------------------------------------------------- */
+.as-galeria-titulo {
+	margin-top: 24px;
+}
+.as-galeria {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 12px;
+}
+.as-galeria-item {
+	display: block;
+	padding: 0;
+	border: 0;
+	background: #f2f2f2;
+	border-radius: 6px;
+	overflow: hidden;
+	aspect-ratio: 4 / 3;
+	cursor: zoom-in;
+}
+.as-galeria-item img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform .2s ease;
+}
+.as-galeria-item:hover img,
+.as-galeria-item:focus-visible img {
+	transform: scale(1.04);
+}
+@media screen and (max-width: 767px) {
+	.as-galeria {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 8px;
+	}
+}
+.as-visor {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(0, 0, 0, .85);
+	padding: 48px 56px;
+}
+.as-visor[hidden] {
+	display: none;
+}
+.as-visor-figura {
+	margin: 0;
+	text-align: center;
+	max-width: 100%;
+}
+.as-visor-figura img {
+	max-width: 100%;
+	max-height: 78vh;
+	object-fit: contain;
+	border-radius: 4px;
+}
+.as-visor-figura figcaption {
+	color: #fff;
+	margin-top: 10px;
+	font-size: 14px;
+}
+.as-visor button {
+	position: absolute;
+	border: 0;
+	border-radius: 50%;
+	width: 40px;
+	height: 40px;
+	background: #fff;
+	color: #333;
+	font-size: 28px;
+	line-height: 38px;
+	padding: 0;
+}
+.as-visor-cerrar { top: 12px; right: 12px; }
+.as-visor-prev { left: 8px; top: 50%; transform: translateY(-50%); }
+.as-visor-next { right: 8px; top: 50%; transform: translateY(-50%); }
+@media screen and (max-width: 767px) {
+	/* Los botones quedan por encima de la barra de accesibilidad fija inferior */
+	.as-visor { padding: 56px 8px 130px; }
+	.as-visor-prev, .as-visor-next { top: auto; bottom: 76px; transform: none; }
+	.as-visor-prev { left: calc(50% - 56px); }
+	.as-visor-next { right: calc(50% - 56px); }
+}

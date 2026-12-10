@@ -1,4 +1,50 @@
 <?php
+// R19: paginador con el comportamiento del de Convocatorias (flechas solo si aplican,
+// rango alrededor de la página actual, puntos suspensivos y última página).
+if (!function_exists('as_paginador')) {
+	function as_paginador($totalPaginas, $actual, $param, $ancla, $color = 'rojo', $rango = 1) {
+		$totalPaginas = (int)$totalPaginas;
+		$actual = max(1, min((int)$actual, $totalPaginas));
+		if ($totalPaginas <= 1) return;
+		$url = function ($n) use ($param, $ancla) {
+			return "window.location.href='biblioteca?" . $param . "=" . $n . "#" . $ancla . "'";
+		};
+		echo '<div class="row justify-content-center"><div>';
+		echo '<nav class="c-paginador c-paginador-' . $color . ' as-paginador d-flex align-items-center" aria-label="Paginación">';
+		if ($actual > 1) {
+			echo '<div class="arrow"><button type="button" aria-label="Página anterior" onclick="' . $url($actual - 1) . '"><i class="icon i-arrow-left"></i></button></div>';
+		}
+		// Cerca de los extremos se muestran las 4 primeras o las 4 últimas (1 2 3 4 … 61).
+		$desde = $actual - $rango;
+		$hasta = $actual + $rango;
+		if ($actual <= 3) { $desde = 1; $hasta = 4; }
+		if ($actual >= $totalPaginas - 2) { $desde = $totalPaginas - 3; $hasta = $totalPaginas; }
+		$prev = 0;
+		for ($i = 1; $i <= $totalPaginas; $i++) {
+			// Si solo faltaría una página entre dos números, se muestra en vez de "…"
+			$hueco = ($i == 2 && $desde == 3) || ($i == $totalPaginas - 1 && $hasta == $totalPaginas - 2);
+			if ($i == 1 || $i == $totalPaginas || ($i >= $desde && $i <= $hasta) || $hueco) {
+				if ($prev && $i != $prev + 1) {
+					echo '<span class="as-paginador-puntos" aria-hidden="true">&hellip;</span>';
+				}
+				echo '<div class="btn-circulo btn-circulo-' . $color . '">';
+				if ($i == $actual) {
+					echo '<button type="button" class="as-activo" aria-current="page">' . $i . '</button>';
+				} else {
+					echo '<button type="button" aria-label="Página ' . $i . '" onclick="' . $url($i) . '">' . $i . '</button>';
+				}
+				echo '</div>';
+				$prev = $i;
+			}
+		}
+		if ($actual < $totalPaginas) {
+			echo '<div class="arrow"><button type="button" aria-label="Página siguiente" onclick="' . $url($actual + 1) . '"><i class="icon i-arrow-right"></i></button></div>';
+		}
+		echo '</nav></div></div>';
+	}
+}
+?>
+<?php
 $banners = $db->Execute("SELECT * FROM bannersHome WHERE seccion=9");
 $rssql = $db->Execute("SELECT * FROM contenidos WHERE seccion=9");
 $archivosgenerales = $db->Execute("SELECT * FROM archivosGenerales WHERE seccion=9");
@@ -116,7 +162,7 @@ $total_paginasgal = ceil($totalgalerias->fields["total"] / 9);
         </div-->
   </div>
   <div class="b-height15"></div>
-  <div class="row">
+  <div class="row as-filtros"><!-- RA03 -->
     <div class="col-sm-3">
       <select name="ano" id="ano" class="selec-report">
         <option value="">Todos los Años</option>
@@ -150,7 +196,7 @@ $total_paginasgal = ceil($totalgalerias->fields["total"] / 9);
       <input type="text" name="producto" id="producto" class="input-text" value="<?php if(isset($_POST["producto"]) && $_POST["producto"] != ""){echo $_POST["producto"];} ?>" placeholder="Producto" />
     </div>
     <div class="col-sm-3">
-      <div class="btn-rectangulo btn-rectangulo-rojo" style="position: absolute; right: 0; top:-9px;">
+      <div class="btn-rectangulo btn-rectangulo-rojo as-btn-buscar" style="position: absolute; right: 0; top:-9px;">
         <a href="javascript:{}" onclick="document.getElementById('formulariolibros').submit();" style="color: white; text-decoration: none;">
           <span>Buscar</span>
           <i class="icon i-arrow-large-right"></i>
@@ -224,31 +270,7 @@ $total_paginasgal = ceil($totalgalerias->fields["total"] / 9);
 	} ?>
     <div class="b-height30"></div>
     <?php if($total_paginaslib > 1){ ?>
-			<div class="row justify-content-center">
-				<div class="">
-					<div class="c-paginador c-paginador-rojo d-flex align-items-center">
-						<div class="arrow">
-							<button role="button" onclick="window.location.href='biblioteca?paginalib=<?php echo $paginalib - 1; ?>#libros'">
-								<i class="icon i-arrow-left"></i>
-							</button>
-						</div>
-						<?php for($i=1;$i<=$total_paginaslib;$i++){if($paginalib == $i){ ?>
-							<div class="btn-circulo btn-circulo-rojo">
-								<button role="button" style="background-color: #FF0000;color: #ffffff;" value="<?php echo $i; ?>"><?php echo $i; ?></button>
-							</div>
-						<?php }else{ ?>
-							<div class="btn-circulo btn-circulo-rojo">
-								<button role="button" value="<?php echo $i; ?>" onclick="window.location.href='biblioteca?paginalib=<?php echo $i; ?>#libros'"><?php echo $i; ?></button>
-							</div>
-						<?php }} ?>
-						<div class="arrow">
-							<button role="button" onclick="window.location.href='biblioteca?paginalib=<?php echo $paginalib + 1; ?>#libros'">
-								<i class="icon i-arrow-right"></i>
-							</button>
-						</div>
-					</div>
-				</div>
-			</div>
+			<?php as_paginador($total_paginaslib, $paginalib, 'paginalib', 'libros'); ?>
       <!--nav aria-label="Page navigation example">
         <ul class="pagination justify-content-center pbiblio">
           <li class="pagt">
@@ -292,7 +314,7 @@ $total_paginasgal = ceil($totalgalerias->fields["total"] / 9);
       <div class="col-sm-6"><p class="textparrafo"><?php echo $rssql->fields["texto1"]; ?></p></div>
   </div>
   <div class="b-height15"></div>
-  <div class="row">
+  <div class="row as-filtros"><!-- RA03 -->
     <div class="col-sm-3">
       <select name="anor" id="anor">
         <option value="">Todos los Años</option>
@@ -326,7 +348,7 @@ $total_paginasgal = ceil($totalgalerias->fields["total"] / 9);
       <input type="text" name="productor" id="productor" value="<?php if(isset($_POST['productor']) && $_POST['productor'] != ''){echo $_POST['productor'];} ?>" placeholder="Producto" />
     </div>
     <div class="col-sm-3">
-      <div class="btn-rectangulo btn-rectangulo-rojo" style="position: absolute; right: 0; top:-9px;">
+      <div class="btn-rectangulo btn-rectangulo-rojo as-btn-buscar" style="position: absolute; right: 0; top:-9px;">
         <a href="javascript:{}" onclick="document.getElementById('formulariorevista').submit();" style="color: white; text-decoration: none;">
           <span>Buscar</span>
           <i class="icon i-arrow-large-right"></i>
@@ -430,32 +452,8 @@ $total_paginasgal = ceil($totalgalerias->fields["total"] / 9);
   } ?>
   <div class="b-height30"></div>
   <?php if($total_paginasrev > 1){ ?>
-			<div class="row justify-content-center">
-				<div class="">
-					<div class="c-paginador c-paginador-rojo d-flex align-items-center">
-						<div class="arrow">
-							<button role="button" onclick="window.location.href='biblioteca?revistalib=<?php echo $revistalib - 1; ?>#revistas'">
-								<i class="icon i-arrow-left"></i>
-							</button>
-						</div>
-						<?php for($i=1;$i<=$total_paginasrev;$i++){if($revistalib == $i){ ?>
-							<div class="btn-circulo btn-circulo-rojo">
-								<button role="button" style="background-color: #FF0000;color: #ffffff;" value="<?php echo $i; ?>"><?php echo $i; ?></button>
-							</div>
-						<?php }else{ ?>
-							<div class="btn-circulo btn-circulo-rojo">
-								<button role="button" value="<?php echo $i; ?>" onclick="window.location.href='biblioteca?revistalib=<?php echo $i; ?>#revistas'"><?php echo $i; ?></button>
-							</div>
-						<?php }} ?>
-						<div class="arrow">
-							<button role="button" onclick="window.location.href='biblioteca?revistalib=<?php echo $revistalib + 1; ?>#revistas'">
-								<i class="icon i-arrow-right"></i>
-							</button>
-						</div>
-					</div>
-				</div>
-			</div>
-    <!--nav aria-label="Page navigation example">
+			<?php as_paginador($total_paginasrev, $revistalib, 'revistalib', 'revistas'); ?>
+      <!--nav aria-label="Page navigation example">
       <ul class="pagination justify-content-center pbiblio">
         <li class="pagt">
           <a class="" href="biblioteca?paginalib=<?php echo $revistalib - 1; ?>#revistas" aria-label="Previous">
@@ -781,31 +779,7 @@ $total_paginasgal = ceil($totalgalerias->fields["total"] / 9);
     } ?>
     <div class="b-height30"></div>
     <?php if($total_paginasvid > 1){ ?>
-			<div class="row justify-content-center">
-				<div class="">
-					<div class="c-paginador c-paginador-rojo d-flex align-items-center">
-						<div class="arrow">
-							<button role="button" onclick="window.location.href='biblioteca?paginasvid=<?php echo $paginasvid - 1; ?>#videos'">
-								<i class="icon i-arrow-left"></i>
-							</button>
-						</div>
-						<?php for($i=1;$i<=$total_paginasvid;$i++){if($paginasvid == $i){ ?>
-							<div class="btn-circulo btn-circulo-rojo">
-								<button role="button" style="background-color: #FF0000;color: #ffffff;" value="<?php echo $i; ?>"><?php echo $i; ?></button>
-							</div>
-						<?php }else{ ?>
-							<div class="btn-circulo btn-circulo-rojo">
-								<button role="button" value="<?php echo $i; ?>" onclick="window.location.href='biblioteca?paginasvid=<?php echo $i; ?>#videos'"><?php echo $i; ?></button>
-							</div>
-						<?php }} ?>
-						<div class="arrow">
-							<button role="button" onclick="window.location.href='biblioteca?paginasvid=<?php echo $paginasvid + 1; ?>#videos'">
-								<i class="icon i-arrow-right"></i>
-							</button>
-						</div>
-					</div>
-				</div>
-			</div>
+			<?php as_paginador($total_paginasvid, $paginasvid, 'paginasvid', 'videos'); ?>
       <!--nav aria-label="Page navigation example">
         <ul class="pagination justify-content-center pbiblio">
           <li class="pagt">
@@ -875,127 +849,77 @@ $total_paginasgal = ceil($totalgalerias->fields["total"] / 9);
       </div>
     </div>
     <div class="b-height60"></div>
-    <div class="row align-items-center">
+    <div class="row align-items-center as-galeria-titulo" id="galerias1"><!-- R22: el ancla va antes del título para que el encabezado fijo no lo tape -->
       <div class="col-sm-8">
         <div class="intitulo middle">
           <img src="assets/img/biblioteca/iconblio2.png" class="img-fluid" />
           <h2 class="rojo">Galería fotográfica</h2>
         </div>
-        <div class="b-height15" id="galerias1"></div>
+        <div class="b-height15"></div>
       </div>
     </div>
     <div class="b-height30"></div>
-    <?php while(!$galerias->EOF){ ?>
-      <div class="row">
-        <?php if(!$galerias->EOF){ ?>
-          <div class="col-sm-4">
-            <div class="box-galeria">
-              <img src="<?php echo $galerias->fields["img"];  ?>" title="<?php echo $galerias->fields["alt1"]; ?>" alt="<?php echo $galerias->fields["alt1"]; ?>" class="objetfit" />
-            </div>
-          </div>
-        <?php }
-        $galerias->MoveNext(); ?>
-        <?php if(!$galerias->EOF){ ?>
-          <div class="col-sm-4">
-            <div class="box-galeria">
-              <img src="<?php echo $galerias->fields["img"];  ?>" title="<?php echo $galerias->fields["alt1"]; ?>" alt="<?php echo $galerias->fields["alt1"]; ?>" class="objetfit" />
-            </div>
-          </div>
-        <?php }
-        $galerias->MoveNext(); ?>
-        <?php if(!$galerias->EOF){ ?>
-          <div class="col-sm-4">
-            <div class="box-galeria">
-              <img src="<?php echo $galerias->fields["img"];  ?>" title="<?php echo $galerias->fields["alt1"]; ?>" alt="<?php echo $galerias->fields["alt1"]; ?>" class="objetfit" />
-            </div>
-          </div>
-        <?php }
-        $galerias->MoveNext(); ?>
-      </div>
-      <div class="b-height10"></div>
-      <div class="row">
-        <?php if(!$galerias->EOF){ ?>
-          <div class="col-sm-4">
-            <div class="box-galeria">
-              <img src="<?php echo $galerias->fields["img"];  ?>" title="<?php echo $galerias->fields["alt1"]; ?>" alt="<?php echo $galerias->fields["alt1"]; ?>" class="objetfit" />
-            </div>
-          </div>
-        <?php }
-        $galerias->MoveNext(); ?>
-        <?php if(!$galerias->EOF){ ?>
-          <div class="col-sm-4">
-            <div class="box-galeria">
-              <img src="<?php echo $galerias->fields["img"];  ?>" title="<?php echo $galerias->fields["alt1"]; ?>" alt="<?php echo $galerias->fields["alt1"]; ?>" class="objetfit" />
-            </div>
-          </div>
-        <?php }
-        $galerias->MoveNext(); ?>
-        <?php if(!$galerias->EOF){ ?>
-          <div class="col-sm-4">
-            <div class="box-galeria">
-              <img src="<?php echo $galerias->fields["img"];  ?>" title="<?php echo $galerias->fields["alt1"]; ?>" alt="<?php echo $galerias->fields["alt1"]; ?>" class="objetfit" />
-            </div>
-          </div>
-        <?php }
-        $galerias->MoveNext(); ?>
-      </div>
-      <div class="b-height10"></div>
-      <div class="row">
-        <?php if(!$galerias->EOF){ ?>
-          <div class="col-sm-4">
-            <div class="box-galeria">
-              <img src="<?php echo $galerias->fields["img"];  ?>" title="<?php echo $galerias->fields["alt1"]; ?>" alt="<?php echo $galerias->fields["alt1"]; ?>" class="img-fluid" />
-            </div>
-          </div>
-        <?php }
-        $galerias->MoveNext(); ?>
-        <?php if(!$galerias->EOF){ ?>
-          <div class="col-sm-4">
-            <div class="box-galeria">
-              <img src="<?php echo $galerias->fields["img"];  ?>" title="<?php echo $galerias->fields["alt1"]; ?>" alt="<?php echo $galerias->fields["alt1"]; ?>" class="img-fluid" />
-            </div>
-          </div>
-        <?php }
-        $galerias->MoveNext(); ?>
-        <?php if(!$galerias->EOF){ ?>
-          <div class="col-sm-4">
-            <div class="box-galeria">
-              <img src="<?php echo $galerias->fields["img"];  ?>" title="<?php echo $galerias->fields["alt1"]; ?>" alt="<?php echo $galerias->fields["alt1"]; ?>" class="img-fluid" />
-            </div>
-          </div>
-        <?php }
-        ?>
-      </div>
-    <?php $galerias->MoveNext();
-    } ?>
+    <!-- R22: galería en grilla uniforme (3 columnas escritorio, 2 móvil) con visor ampliado -->
+    <div class="as-galeria" id="asGaleria">
+      <?php $gi = 0;
+      while(!$galerias->EOF){ ?>
+        <button type="button" class="as-galeria-item" data-index="<?php echo $gi; ?>" data-src="<?php echo $galerias->fields["img"]; ?>" aria-label="Ampliar foto: <?php echo htmlspecialchars($galerias->fields["alt1"]); ?>">
+          <img src="<?php echo $galerias->fields["img"]; ?>" title="<?php echo $galerias->fields["alt1"]; ?>" alt="<?php echo $galerias->fields["alt1"]; ?>" loading="lazy" />
+        </button>
+      <?php $gi++;
+        $galerias->MoveNext();
+      } ?>
+    </div>
+    <div class="as-visor" id="asVisor" role="dialog" aria-modal="true" aria-label="Galería fotográfica" hidden>
+      <button type="button" class="as-visor-cerrar" aria-label="Cerrar">&times;</button>
+      <button type="button" class="as-visor-prev" aria-label="Foto anterior">&#8249;</button>
+      <figure class="as-visor-figura">
+        <img src="" alt="" id="asVisorImg" />
+        <figcaption id="asVisorContador"></figcaption>
+      </figure>
+      <button type="button" class="as-visor-next" aria-label="Foto siguiente">&#8250;</button>
+    </div>
+    <script>
+    (function () {
+      var items = Array.prototype.slice.call(document.querySelectorAll('#asGaleria .as-galeria-item'));
+      var visor = document.getElementById('asVisor');
+      if (!items.length || !visor) return;
+      var img = document.getElementById('asVisorImg');
+      var contador = document.getElementById('asVisorContador');
+      var actual = 0, xInicio = null;
+      function mostrar(i) {
+        actual = (i + items.length) % items.length;
+        var it = items[actual], fuente = it.querySelector('img');
+        img.src = it.getAttribute('data-src');
+        img.alt = fuente ? fuente.alt : '';
+        contador.textContent = (actual + 1) + ' de ' + items.length;
+      }
+      function abrir(i) { mostrar(i); visor.hidden = false; document.body.style.overflow = 'hidden'; visor.querySelector('.as-visor-cerrar').focus(); }
+      function cerrar() { visor.hidden = true; document.body.style.overflow = ''; items[actual].focus(); }
+      items.forEach(function (it, i) { it.addEventListener('click', function () { abrir(i); }); });
+      visor.querySelector('.as-visor-cerrar').addEventListener('click', cerrar);
+      visor.querySelector('.as-visor-prev').addEventListener('click', function () { mostrar(actual - 1); });
+      visor.querySelector('.as-visor-next').addEventListener('click', function () { mostrar(actual + 1); });
+      visor.addEventListener('click', function (e) { if (e.target === visor) cerrar(); });
+      document.addEventListener('keydown', function (e) {
+        if (visor.hidden) return;
+        if (e.key === 'Escape') cerrar();
+        if (e.key === 'ArrowLeft') mostrar(actual - 1);
+        if (e.key === 'ArrowRight') mostrar(actual + 1);
+      });
+      visor.addEventListener('touchstart', function (e) { xInicio = e.touches[0].clientX; }, { passive: true });
+      visor.addEventListener('touchend', function (e) {
+        if (xInicio === null) return;
+        var dx = e.changedTouches[0].clientX - xInicio;
+        if (Math.abs(dx) > 40) mostrar(actual + (dx < 0 ? 1 : -1));
+        xInicio = null;
+      });
+    })();
+    </script>
     <br>
     <div class="b-height40"></div>
     <?php if($total_paginasgal > 1){ ?>
-			<div class="row justify-content-center">
-				<div class="">
-					<div class="c-paginador c-paginador-rojo d-flex align-items-center">
-						<div class="arrow">
-							<button role="button" onclick="window.location.href='biblioteca?paginagal=<?php echo $paginagal - 1; ?>#galerias1'">
-								<i class="icon i-arrow-left"></i>
-							</button>
-						</div>
-						<?php for($i=1;$i<=$total_paginasgal;$i++){if($paginagal == $i){ ?>
-							<div class="btn-circulo btn-circulo-rojo">
-								<button role="button" style="background-color: #FF0000;color: #ffffff;" value="<?php echo $i; ?>"><?php echo $i; ?></button>
-							</div>
-						<?php }else{ ?>
-							<div class="btn-circulo btn-circulo-rojo">
-								<button role="button" value="<?php echo $i; ?>" onclick="window.location.href='biblioteca?paginagal=<?php echo $i; ?>#galerias1'"><?php echo $i; ?></button>
-							</div>
-						<?php }} ?>
-						<div class="arrow">
-							<button role="button" onclick="window.location.href='biblioteca?paginagal=<?php echo $paginagal + 1; ?>#galerias1'">
-								<i class="icon i-arrow-right"></i>
-							</button>
-						</div>
-					</div>
-				</div>
-			</div>
+			<?php as_paginador($total_paginasgal, $paginagal, 'paginagal', 'galerias1'); ?>
       <!--nav aria-label="Page navigation example">
         <ul class="pagination justify-content-center pbiblio">
           <li class="pagt">
