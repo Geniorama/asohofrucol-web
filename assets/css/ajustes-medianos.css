@@ -425,3 +425,32 @@
 .box-bnnr.as-bloque-home-1 { background-color: var(--as-color-home-bloque-1, #00B300); }
 .box-bnnr.as-bloque-home-2 { background-color: var(--as-color-home-bloque-2, #FFE200); }
 .box-bnnr.as-bloque-home-3 { background-color: var(--as-color-home-bloque-3, #FFB000); }
+
+/* --------------------------------------------------------------------------
+   G06 · Colores de Proyectos editables desde el CMS
+   proyectos-principal: turquesa (submenú, franjas, títulos, líneas).
+   proyectos-destacado: caja amarilla de texto destacado.
+   Sin valor en la tabla se conservan los colores originales.
+   -------------------------------------------------------------------------- */
+.pagina-proyecto .menumenta:not(:hover):not(:focus):not(.activeMenumenta),
+.pagina-proyecto .backmentaint,
+.pagina-proyecto .menta1,
+.pagina-proyecto .proycidioma li a:hover .box-idio,
+.pagina-proyecto .proycidioma li a:focus .box-idio,
+.pagina-proyecto .proycidioma li .active .box-idio {
+	background-color: var(--as-color-proyectos-principal, #01D9BE);
+}
+.pagina-proyecto .menumenta:hover,
+.pagina-proyecto .menumenta:focus,
+.pagina-proyecto .activeMenumenta,
+.pagina-proyecto .intMenta,
+.pagina-proyecto .verazul,
+.pagina-proyecto .pyt:hover {
+	color: var(--as-color-proyectos-principal, #01D9BE);
+}
+.pagina-proyecto .hrblue {
+	border-color: var(--as-color-proyectos-principal, #01D9BE);
+}
+.pagina-proyecto .box-yellow {
+	background-color: var(--as-color-proyectos-destacado, #FFE200);
+}

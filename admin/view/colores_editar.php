@@ -26,7 +26,7 @@
 	<div id="previa" style="display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:4px;color:#fff;background:<?php echo htmlspecialchars($sale->fields["valor"]); ?>">
 		<?php if ($sale->fields["clave"] == 'eventos') { ?><i class="fas fa-calendar"></i> <em style="font-family:'Noto Serif',serif;">II Seminario de Plátano</em><?php } else { ?><strong><?php echo htmlspecialchars($sale->fields["nombre"]); ?></strong><?php } ?>
 	</div>
-	<?php $asOriginal = array('eventos' => '#6C60EA', 'home-bloque-1' => '#00B300', 'home-bloque-2' => '#FFE200', 'home-bloque-3' => '#FFB000');
+	<?php $asOriginal = array('eventos' => '#6C60EA', 'home-bloque-1' => '#00B300', 'home-bloque-2' => '#FFE200', 'home-bloque-3' => '#FFB000', 'proyectos-principal' => '#01D9BE', 'proyectos-destacado' => '#FFE200');
 	if (isset($asOriginal[$sale->fields["clave"]])) { ?><small class="form-text text-muted"><?php echo __("Valor original:") . ' ' . $asOriginal[$sale->fields["clave"]]; ?></small><?php } ?>
 </div>
 </div>
