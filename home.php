@@ -133,7 +133,7 @@ while (!$rssql->EOF) {
 	<div></div>
 	<ul class="row nav pillsHome" style="--bs-gutter-x: 0rem !important;" id="pills-tab" role="tablist">
 		<li class="nav-item col-sm-4 sinespa">
-			<span class="box-bnnr verde1 act1" id="pills-Invest-tab">
+			<span class="box-bnnr verde1 act1 as-bloque-home-1" id="pills-Invest-tab">
 				<img src="assets/img/iconHoja.svg" class="hoja img-fluid">
 				<h2><?php $rssql->Move(1);
 					echo $arrsn[0]; ?></h2>
@@ -142,7 +142,7 @@ while (!$rssql->EOF) {
 			</span>
 		</li>
 		<li class="nav-item col-sm-4 sinespa" role="presentation">
-			<span class="box-bnnr mg act2 amarillo1" id="pills-asist-tab">
+			<span class="box-bnnr mg act2 amarillo1 as-bloque-home-2" id="pills-asist-tab">
 				<img src="assets/img/iconHoja.svg" class="hoja img-fluid">
 				<h2><?php $rssql->move(2);
 					echo $arrsn[1]; ?></h2>
@@ -151,7 +151,7 @@ while (!$rssql->EOF) {
 			</span>
 		</li>
 		<li class="nav-item col-sm-4 sinespa" role="presentation">
-			<span class="box-bnnr act3 naranja1" id="pills-transf-tab">
+			<span class="box-bnnr act3 naranja1 as-bloque-home-3" id="pills-transf-tab">
 				<img src="assets/img/iconHoja.svg" class="hoja img-fluid">
 				<h2><?php $rssql->move(3);
 					echo $arrsn[2]; ?></h2>
@@ -179,7 +179,7 @@ while (!$rssql->EOF) {
 		<?php
 		// R02: un slide por cada imagen móvil cargada en el CMS (antes eran 6 fijos y quedaban slides vacíos).
 		// Las cajas de texto repiten los 3 primeros sliders, como en la versión anterior.
-		$clasesCaja = array('verde1', 'mg amarillo1', 'naranja1');
+		$clasesCaja = array('verde1 as-bloque-home-1', 'mg amarillo1 as-bloque-home-2', 'naranja1 as-bloque-home-3');
 		foreach ($arrsmob as $k => $imgMob) {
 			if (empty($imgMob)) continue;
 			$c = $k % 3;
