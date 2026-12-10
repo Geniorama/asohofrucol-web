@@ -75,8 +75,8 @@ while (!$vinculos->EOF){
 					<li><a href="#"><img title="Símbolo de la Asociación Hortifrutícola de Colombia en color verde." alt="Símbolo de la Asociación Hortifrutícola de Colombia en color verde." src="assets/img/logoF1.png" class="img-fluid"></a></li>
 					<li><a href="#"><img title="Símbolo del Fondo Nacional de Fomento Hortifrutícola en color verde." alt="Símbolo del Fondo Nacional de Fomento Hortifrutícola en color verde." src="assets/img/logoF2.png" class="img-fluid"></a></li>
 					<br>
-					<li><a href="http://asohofrucol.com.co/comasano"><img title="Logo de la campaña: Coma sano, viva sano. En color verde." alt="Logo de la campaña: Coma sano, viva sano. En color verde." src="assets/img/logoF3.png" class="img-fluid"></a></li>
-					<li><a href="http://asohofrucol.com.co/lamigos"><img title="Aparece el logo de 'Los Amigos', en letras de color verde." alt="Aparece el logo de 'Los Amigos', en letras de color verde. " src="assets/img/logoF4.png" class="img-fluid"></a></li>
+					<li><a href="/comasano"><img title="Logo de la campaña: Coma sano, viva sano. En color verde." alt="Logo de la campaña: Coma sano, viva sano. En color verde." src="assets/img/logoF3.png" class="img-fluid"></a></li>
+					<li><a href="/lamigos"><img title="Aparece el logo de 'Los Amigos', en letras de color verde." alt="Aparece el logo de 'Los Amigos', en letras de color verde. " src="assets/img/logoF4.png" class="img-fluid"></a></li>
 				</ul>
 			</div>
 		</div>
