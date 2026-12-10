@@ -258,24 +258,24 @@ $(function(){
 			</div>
 			<!--Descargas para niños-->
 			<div class="col-12 col-md-4 h4 text-white fw-bold">
-				<a href="https://www.asohofrucol.com.co/lamigos" target="_blank"><img src="img/amigosdelfondo.svg" class="img-fluid w-50 mb-3" alt="" /></a><br>
+				<a href="/lamigos" target="_blank"><img src="img/amigosdelfondo.svg" class="img-fluid w-50 mb-3" alt="" /></a><br>
 				<p>Conoce los amigos del fondo</p>
 				<p class="card-text btn-arrow btn-arrow-right btn-arrow-amarillo">
-					<a href="https://www.asohofrucol.com.co/lamigos" target="_blank"><i class="icon i-arrow-large-right"></i></a>
+					<a href="/lamigos" target="_blank"><i class="icon i-arrow-large-right"></i></a>
 				</p>
 			</div>
 			<div class="col-12 col-md-4 h4 text-white fw-bold">
-				<a href="https://asohofrucol.com.co/img/archivosGeneralesFiles/3329Amigos_del_fondo_para_colorear.pdf" target="_blank"><img src="img/colorealos.svg" class="img-fluid w-50 mb-3" alt="" /></a><br>
+				<a href="/img/archivosGeneralesFiles/3329Amigos_del_fondo_para_colorear.pdf" target="_blank"><img src="img/colorealos.svg" class="img-fluid w-50 mb-3" alt="" /></a><br>
 				<p>Coloréalos</p>
 				<p class="card-text btn-arrow btn-arrow-right btn-arrow-amarillo">
-					<a href="https://asohofrucol.com.co/img/archivosGeneralesFiles/3329Amigos_del_fondo_para_colorear.pdf" target="_blank"><i class="icon i-arrow-large-right"></i></a>
+					<a href="/img/archivosGeneralesFiles/3329Amigos_del_fondo_para_colorear.pdf" target="_blank"><i class="icon i-arrow-large-right"></i></a>
 				</p>
 			</div>
 			<div class="col-12 col-md-4 h4 text-white fw-bold">
-				<a href="https://asohofrucol.com.co/img/archivosGeneralesFiles/3330Los_amigos_del_FNFH_Poster.pdf" target="_blank"><img src="img/descargaafiche.svg" class="img-fluid w-50 mb-3" alt="" /></a><br>
+				<a href="/img/archivosGeneralesFiles/3330Los_amigos_del_FNFH_Poster.pdf" target="_blank"><img src="img/descargaafiche.svg" class="img-fluid w-50 mb-3" alt="" /></a><br>
 				<p>Descarga el afiche</p>
 				<p class="card-text btn-arrow btn-arrow-right btn-arrow-amarillo">
-					<a href="https://asohofrucol.com.co/img/archivosGeneralesFiles/3330Los_amigos_del_FNFH_Poster.pdf" target="_blank"><i class="icon i-arrow-large-right"></i></a>
+					<a href="/img/archivosGeneralesFiles/3330Los_amigos_del_FNFH_Poster.pdf" target="_blank"><i class="icon i-arrow-large-right"></i></a>
 				</p>
 			</div>
 		</div>

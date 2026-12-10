@@ -3,6 +3,16 @@ error_reporting(0);
 session_start();
 include("config.php");
 
+// Demo / pruebas: los enlaces guardados en la BD apuntan a producción
+// (https://www.asohofrucol.com.co/...). Fuera del dominio de producción se
+// reescriben a rutas relativas para no saltar a producción al navegar.
+// En producción este bloque no hace nada.
+if (!preg_match('/(^|\.)asohofrucol\.com\.co$/i', $_SERVER['HTTP_HOST'] ?? '')) {
+	ob_start(function ($html) {
+		return preg_replace('#https?://(www\.)?asohofrucol\.com\.co/?#i', '/', $html);
+	});
+}
+
 if(isset($_GET['cto']) && $_GET['cto']=='ok'){
 	require_once('admin/inc/class.phpmailer.php');
 	require_once('admin/inc/class.smtp.php');
@@ -59,7 +69,7 @@ if(CURRENT_FILE == 'mas_rurales.php'){include(CURRENT_FILE);exit;}
 <head>
   <!-- Required meta tags -->
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- Bootstrap CSS -->
   <link href="assets/css/slick.css" rel="stylesheet">
@@ -82,6 +92,8 @@ if(CURRENT_FILE == 'mas_rurales.php'){include(CURRENT_FILE);exit;}
   <!-- Bootstrap CSS Acordeon politicas -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://getbootstrap.com/docs/5.2/assets/css/docs.css" rel="stylesheet">
+  <!-- Ajustes 2026 (va después de Bootstrap 5 para que no lo pise) -->
+  <link href="assets/css/ajustes-2026.css?v=3" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
 
   <script src="assets/js/jquery-3.4.1.min.js"></script>
