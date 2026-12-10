@@ -271,3 +271,11 @@
 
 /* Migas de pan: se desplazan con el contenido (no quedan fijas) */
 .as-hdr #breadcrumb-container { margin: 0; padding: 6px 16px; font-size: 13px; background: #F4F6F8; }
+
+/* Migas de pan jerárquicas (reemplazan el historial en sesión) */
+.as-migas ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 .4em; white-space: normal; }
+.as-migas li { color: #6c757d; }
+.as-migas li + li::before { content: "/"; margin-right: .4em; color: #6c757d; }
+.as-migas a { color: #6c757d; text-decoration: none; }
+.as-migas a:hover, .as-migas a:focus-visible { text-decoration: underline; }
+.as-migas [aria-current="page"] { color: var(--as-entidad, #008a00); }
