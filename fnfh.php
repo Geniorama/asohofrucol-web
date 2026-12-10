@@ -571,6 +571,55 @@ $inversionesf = $db->Execute("SELECT id,ano FROM inversiones ORDER BY ano DESC")
             </a>
           </li>
         </ul>
+        <!-- R11: selector tipo carrusel para celulares (usa las mismas pestañas de arriba) -->
+        <div class="as-tab-selector" id="asTabSelector" aria-label="Categorías de proyectos">
+          <button type="button" class="as-tab-prev" aria-label="Categoría anterior">&#8249;</button>
+          <div class="as-tab-actual" aria-live="polite"></div>
+          <button type="button" class="as-tab-next" aria-label="Categoría siguiente">&#8250;</button>
+          <div class="as-tab-dots" role="tablist"></div>
+        </div>
+        <script>
+        (function () {
+          var selector = document.getElementById('asTabSelector');
+          var tabs = Array.prototype.slice.call(document.querySelectorAll('#myTab a[role="tab"]'));
+          if (!selector || !tabs.length) return;
+          var actual = 0;
+          tabs.forEach(function (t, i) { if (t.classList.contains('active')) actual = i; });
+          var caja = selector.querySelector('.as-tab-actual');
+          var dots = selector.querySelector('.as-tab-dots');
+          tabs.forEach(function (t, i) {
+            var d = document.createElement('button');
+            d.type = 'button';
+            d.setAttribute('role', 'tab');
+            d.setAttribute('aria-label', t.textContent.trim());
+            d.className = t.className.replace(/\bactive\b/, '').trim();
+            d.addEventListener('click', function () { ir(i); });
+            dots.appendChild(d);
+          });
+          function pintar() {
+            var t = tabs[actual], img = t.querySelector('img');
+            caja.className = 'as-tab-actual ' + t.className.replace(/\bactive\b/, '').trim();
+            caja.innerHTML = '';
+            if (img) { var copia = img.cloneNode(); copia.alt = ''; caja.appendChild(copia); }
+            var nombre = document.createElement('strong');
+            nombre.textContent = t.textContent.trim();
+            caja.appendChild(nombre);
+            Array.prototype.forEach.call(dots.children, function (d, i) {
+              d.classList.toggle('activo', i === actual);
+              d.setAttribute('aria-selected', i === actual ? 'true' : 'false');
+            });
+          }
+          function ir(i) {
+            actual = (i + tabs.length) % tabs.length;
+            tabs[actual].click(); // reutiliza el cambio de pestaña existente
+            pintar();
+          }
+          selector.querySelector('.as-tab-prev').addEventListener('click', function () { ir(actual - 1); });
+          selector.querySelector('.as-tab-next').addEventListener('click', function () { ir(actual + 1); });
+          tabs.forEach(function (t, i) { t.addEventListener('click', function () { actual = i; pintar(); }); });
+          pintar();
+        })();
+        </script>
       </div>
       <div class="tab-content bg-light-blue" id="myTabContent">
         <!-- Resultados de Ejecución FNFH -->

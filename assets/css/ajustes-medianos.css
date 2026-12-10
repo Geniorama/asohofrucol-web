@@ -239,3 +239,117 @@
 	.as-visor-prev { left: calc(50% - 56px); }
 	.as-visor-next { right: calc(50% - 56px); }
 }
+
+/* --------------------------------------------------------------------------
+   R07 · R10 · Gráficas de barras (Proyectos y PNFH, Chart.js 4)
+   Alto fijo para que la gráfica no se aplaste en celular; la leyenda va dentro.
+   -------------------------------------------------------------------------- */
+.as-grafica-barras {
+	position: relative;
+	width: 100%;
+	height: 440px;
+}
+@media screen and (max-width: 767px) {
+	.as-grafica-barras {
+		height: 400px;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   R08 · Proyectos / gráficas circulares
+   Leyenda debajo de cada gráfica, con su color. En escritorio siguen en
+   3 columnas; en celular quedan una debajo de otra.
+   -------------------------------------------------------------------------- */
+.as-dona {
+	display: flex;
+	justify-content: center;
+}
+.as-dona canvas {
+	max-width: 260px;
+}
+.as-leyenda {
+	list-style: none;
+	padding: 0;
+	margin: 16px auto 24px;
+	max-width: 300px;
+}
+.as-leyenda li {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin-bottom: 8px;
+	font-size: 14px;
+	line-height: 1.3;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+.as-leyenda-color {
+	flex: 0 0 14px;
+	width: 14px;
+	height: 14px;
+	margin-top: 2px;
+	border-radius: 50%;
+}
+
+/* --------------------------------------------------------------------------
+   R11 · FNFH / pestañas de Proyectos en celular
+   Selector horizontal: flechas, ícono + nombre de la categoría y dots.
+   -------------------------------------------------------------------------- */
+.as-tab-selector {
+	display: none;
+}
+@media screen and (max-width: 767px) {
+	.l-tap #myTab {
+		display: none !important;
+	}
+	.as-tab-selector {
+		display: grid;
+		grid-template-columns: 40px 1fr 40px;
+		align-items: center;
+		padding: 8px 0 16px;
+	}
+	.as-tab-selector > button {
+		border: 0;
+		background: transparent;
+		font-size: 36px;
+		line-height: 1;
+		color: #333;
+		padding: 0;
+	}
+	.as-tab-actual {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 12px;
+		padding-bottom: 10px;
+		border-bottom: 4px solid currentColor;
+		text-align: left;
+	}
+	.as-tab-actual img {
+		width: 56px;
+		height: auto;
+	}
+	.as-tab-actual strong {
+		font-size: 17px;
+		line-height: 1.2;
+	}
+	.as-tab-dots {
+		grid-column: 1 / -1;
+		display: flex;
+		justify-content: center;
+		gap: 10px;
+		margin-top: 14px;
+	}
+	.as-tab-dots button {
+		width: 12px;
+		height: 12px;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: #ccc;
+	}
+	.as-tab-dots button.activo.txt-red { background: #FF0000; }
+	.as-tab-dots button.activo.txt-green { background: #7ED320; }
+	.as-tab-dots button.activo.txt-amarillo { background: #FFCC00; }
+	.as-tab-dots button.activo.txt-mostaza { background: #FFB000; }
+}
