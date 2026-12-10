@@ -23,12 +23,14 @@ $asDatos = $asNavDatosEntidades[$asEnt];
 $asColorEnt = ($asEnt === 'fnfh') ? '#008A00' : '#006C00';
 $asColorVar = '--as-color-entidad-' . $asEnt;
 
-// Selector "Estás en:": en páginas compartidas se queda en la misma página;
-// si la página es exclusiva de la entidad actual, lleva al inicio de la otra.
+// Selector "Estás en:": FNFH lleva a /fnfh. ASOHOFRUCOL: en páginas compartidas se queda
+// en la misma página; si la página es exclusiva de FNFH, lleva al inicio.
 $asRutaActual = strtok($_SERVER['REQUEST_URI'], '?');
 $asQsActual = $_GET;
 unset($asQsActual['entidad']);
 function as_hdr_selector_url($clave, $asRutaActual, $asQsActual, $asNavExclusivas, $asNavPagina) {
+	// FNFH lleva a su página /fnfh (Angel, 10 dic) mientras se define con Ekon 7 la estructura de URL /fnfh/
+	if ($clave === 'fnfh') return '/fnfh?entidad=fnfh';
 	if (isset($asNavExclusivas[$asNavPagina]) && $asNavExclusivas[$asNavPagina] !== $clave) {
 		return '/home?entidad=' . $clave;
 	}
