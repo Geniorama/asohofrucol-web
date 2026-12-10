@@ -264,8 +264,17 @@
 	display: flex;
 	justify-content: center;
 }
-.as-dona canvas {
+/* R08 (QA Diego): el ancho se limita en el contenedor y no en el canvas; Chart.js 1 (responsive)
+   dibuja al ancho del contenedor y así la dona no se deforma */
+.as-dona {
 	max-width: 260px;
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: 0;
+	padding-right: 0;
+}
+.as-dona canvas {
+	max-width: 100%;
 }
 .as-leyenda {
 	list-style: none;

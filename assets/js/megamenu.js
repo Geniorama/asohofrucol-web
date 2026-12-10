@@ -250,3 +250,35 @@
 		if (destino && destino.scrollIntoView) setTimeout(function () { destino.scrollIntoView({ block: 'start' }); }, 50);
 	});
 })();
+
+/* G07 (QA Diego): botón "compartir" de noticias y eventos. Usa el menú nativo del dispositivo
+   o, si no existe, copia el enlace y lo anuncia. */
+(function () {
+	document.addEventListener('click', function (e) {
+		var a = e.target.closest ? e.target.closest('a.as-compartir') : null;
+		if (!a) return;
+		e.preventDefault();
+		var url = a.href, titulo = a.getAttribute('data-titulo') || document.title;
+		var avisar = function (txt) {
+			var v = document.getElementById('as-compartir-aviso');
+			if (!v) {
+				v = document.createElement('div');
+				v.id = 'as-compartir-aviso';
+				v.className = 'as-compartir-aviso';
+				v.setAttribute('role', 'status');
+				document.body.appendChild(v);
+			}
+			v.textContent = txt;
+			v.classList.add('is-visible');
+			clearTimeout(v._t);
+			v._t = setTimeout(function () { v.classList.remove('is-visible'); }, 2500);
+		};
+		if (navigator.share) {
+			navigator.share({ title: titulo, url: url }).catch(function () {});
+		} else if (navigator.clipboard && window.isSecureContext) {
+			navigator.clipboard.writeText(url).then(function () { avisar('Enlace copiado'); }, function () { window.prompt('Copie el enlace:', url); });
+		} else {
+			window.prompt('Copie el enlace:', url);
+		}
+	});
+})();

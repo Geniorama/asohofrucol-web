@@ -37,47 +37,43 @@ $url = $_SERVER["REQUEST_URI"];
           </div>
         </div>
         <div class="redesNoticia ">
+<?php // G07 (QA Diego): botones de compartir funcionales e independientes de Font Awesome; sin icono duplicado ni etiqueta vacía
+$asCompUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https://' : 'http://') . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+$asCompTit = trim(strip_tags(html_entity_decode((string)$eventos->fields["titulo"], ENT_QUOTES, 'UTF-8')));
+?>
           <div class="share">
-            <!-- boton twitter -->
             <div class="red btn-circulo btn-circulo-negro">
-              <a href="#">
-                <i class="men fa fa-share-alt" aria-hidden="true"></i>
+              <a href="<?php echo htmlspecialchars($asCompUrl, ENT_QUOTES, 'UTF-8'); ?>" class="as-compartir" data-titulo="<?php echo htmlspecialchars($asCompTit, ENT_QUOTES, 'UTF-8'); ?>" aria-label="Compartir o copiar enlace">
+                <svg class="as-compartir__ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.1c.1-.3.1-.5.1-.8s0-.5-.1-.8L16 7.1c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .3 0 .5.1.8L8 9.8C7.5 9.3 6.8 9 6 9c-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.5-.3 2-.8l7.1 4.2c-.1.2-.1.5-.1.7 0 1.6 1.3 2.9 2.9 2.9s2.9-1.3 2.9-2.9-1.2-3-2.8-3z"/></svg>
               </a>
             </div>
-            <div class="contador"><span></span></div>
           </div>
           <div class="twitter">
-            <!-- boton twitter -->
             <div class="btn-circulo btn-circulo-negro">
-              <a href="#">
-                <i class="icon i-twitter"></i>
+              <a href="https://twitter.com/intent/tweet?url=<?php echo urlencode($asCompUrl); ?>&amp;text=<?php echo urlencode($asCompTit); ?>" target="_blank" rel="noopener" aria-label="Compartir en X (abre en una pestaña nueva)">
+                <i class="icon i-twitter" aria-hidden="true"></i>
               </a>
             </div>
           </div>
           <div class="instagram">
-            <!-- boton instagram -->
             <div class="btn-circulo btn-circulo-negro">
-              <a href="#">
-                <i class="icon i-instagram"></i>
+              <a href="https://www.instagram.com/asohofrucol/" target="_blank" rel="noopener" aria-label="Instagram de Asohofrucol (abre en una pestaña nueva)">
+                <i class="icon i-instagram" aria-hidden="true"></i>
               </a>
             </div>
           </div>
-
           <div class="facebook">
-            <!-- boton facebook -->
             <div class="btn-circulo btn-circulo-negro">
-              <a onclick="javascript:window.open(this.href, '', 'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=300,width=600');return false;" target="_blank" title="Share on Facebook" href="https://www.facebook.com/sharer/sharer.php?u=<?php echo urlencode($_SERVER["HTTP_HOST"] . $_SERVER["REQUEST_URI"]); ?>&t= <?php echo $eventos->fields["titulo"]; ?>">
-                <i class="icon i-facebook"></i>
-              </a>
-              <i class="icon i-facebook"></i>
+              <a href="https://www.facebook.com/sharer/sharer.php?u=<?php echo urlencode($asCompUrl); ?>" target="_blank" rel="noopener" onclick="window.open(this.href, '', 'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=300,width=600');return false;" aria-label="Compartir en Facebook (abre en una pestaña nueva)">
+                <i class="icon i-facebook" aria-hidden="true"></i>
               </a>
             </div>
           </div>
-
+<?php if (trim(strip_tags((string)$eventos->fields["etiqueta"])) !== '') { ?>
           <div class="etiquetasE">
             <span><?php echo $eventos->fields["etiqueta"]; ?></span>
           </div>
-
+<?php } ?>
         </div>
         <div class="textoNoticia">
           <?php echo $eventos->fields["texto"]; ?>

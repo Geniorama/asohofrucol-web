@@ -21,6 +21,8 @@
     .collTnt.collTnt-naranja2:has(> .row > div:first-child > img + span) > .row {
         flex-wrap: nowrap;
         align-items: center;
+        margin-left: 0;   /* QA Diego: el botón tocaba el borde de la pantalla */
+        margin-right: 0;
     }
     .collTnt.collTnt-naranja2:has(> .row > div:first-child > img + span) > .row > div:last-child {
         order: -1;

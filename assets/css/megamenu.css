@@ -279,3 +279,8 @@
 .as-migas a { color: #6c757d; text-decoration: none; }
 .as-migas a:hover, .as-migas a:focus-visible { text-decoration: underline; }
 .as-migas [aria-current="page"] { color: var(--as-entidad, #008a00); }
+
+/* G07: botón compartir de noticias/eventos (sin Font Awesome) */
+.redesNoticia .as-compartir { display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: inherit; }
+.as-compartir-aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #222; color: #fff; padding: 8px 16px; border-radius: 6px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 10000; }
+.as-compartir-aviso.is-visible { opacity: 1; }
