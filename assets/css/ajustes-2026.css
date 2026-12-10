@@ -14,47 +14,81 @@
     padding: 0;
 }
 
+/* R15 · Recaudo / listado de leyes y decretos (móvil).
+   El botón circular con la flecha pasa a la izquierda del número y se
+   quita la flecha PNG (se pixelaba y no quedaba centrada). */
 @media (max-width: 767px) {
-
-    /* R15 · Recaudo / listado de leyes y decretos.
-       Flecha a la izquierda del número, en la misma línea. */
-    .collTnt.collTnt-naranja2 > .row > div:first-child:has(> img + span) {
+    .collTnt.collTnt-naranja2:has(> .row > div:first-child > img + span) > .row {
+        flex-wrap: nowrap;
+        align-items: center;
+    }
+    .collTnt.collTnt-naranja2:has(> .row > div:first-child > img + span) > .row > div:last-child {
+        order: -1;
+        flex: 0 0 auto;
+        width: auto;
+        max-width: none;
+        padding: 0;
+    }
+    .collTnt.collTnt-naranja2:has(> .row > div:first-child > img + span) > .row > div:last-child .btn-circulo {
+        margin: 0 8px 0 0;
+    }
+    .collTnt.collTnt-naranja2:has(> .row > div:first-child > img + span) > .row > div:first-child {
+        flex: 0 0 auto;
+        width: auto;
+        max-width: none;
+        padding: 0 10px 0 0;
         display: flex;
         align-items: center;
-        gap: 4px;
-        white-space: nowrap;
-        padding-right: 8px;
     }
-    .collTnt.collTnt-naranja2 > .row > div:first-child:has(> img + span) img {
-        flex: 0 0 auto;
-        width: 14px;
+    .collTnt.collTnt-naranja2:has(> .row > div:first-child > img + span) > .row > div:first-child > img {
+        display: none;
     }
-    .collTnt.collTnt-naranja2 > .row > div:first-child:has(> img + span) span {
+    .collTnt.collTnt-naranja2:has(> .row > div:first-child > img + span) > .row > div:first-child > span {
         font-size: 24px;
         line-height: 1;
     }
+    .collTnt.collTnt-naranja2:has(> .row > div:first-child > img + span) > .row > div:nth-child(2) {
+        flex: 1 1 auto;
+        width: auto;
+        max-width: none;
+    }
+    .collTnt.collTnt-naranja2:has(> .row > div:first-child > img + span) > .row > div:nth-child(2) p {
+        margin: 0;
+    }
+}
 
-    /* R14 · Recaudo / banner "Recuerde que" en móvil.
-       El texto ya no flota sobre la caja de la imagen: va en su propia
-       caja roja que crece con el texto. */
+/* R14 · Recaudo / banner "Importante" en móvil y tablet (hasta 991px).
+   La imagen solo pinta la parte de arriba (personaje + título) y el texto
+   va en su propia caja roja, que crece con el texto. */
+@media (max-width: 991px) {
+    .slide-avisoimportante {
+        max-width: 420px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .slide-avisoimportante .first-slide,
     .slide-avisoimportante .second-slide {
         height: auto !important;
-        background-size: 100% auto;
-        background-position: top center;
-        padding-top: 116%;
+        padding-top: 0 !important;
+        background: none !important;
+    }
+    .slide-avisoimportante .second-slide::before {
+        content: "";
+        display: block;
+        aspect-ratio: 330 / 384;
+        background: url('../img/recaudo/avisoimportantemobile.png') top center / 100% auto no-repeat;
     }
     .slide-avisoimportante .second-slide p {
-        position: static;
-        width: 100%;
-        min-height: 50vw;
-        margin: 0;
-        padding: 20px 24px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        position: static !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 24px 20px !important;
+        display: block;
+        text-align: center;
         background-color: #ff0000;
         border-radius: 24px;
-        font-size: 19px;
+        font-size: 19px !important;
         line-height: 1.35;
     }
 }
@@ -161,14 +195,23 @@
     display: none !important;
 }
 @media (max-width: 767px) {
-    #ejecutores .col-sm-7 > p:empty {
-        display: none;
+    /* Restos del traductor en el texto del CMS: un <p> con un <audio>
+       oculto y un <p>&nbsp;</p> final. Lo ideal es limpiarlos en el CMS. */
+    #ejecutores .col-sm-7 > p:has(> audio:only-child),
+    #ejecutores .col-sm-7 > .translate-tooltip-mtz + p:last-child {
+        display: none !important;
     }
     #ejecutores .col-sm-7 > .b-height30 {
-        height: 15px;
+        height: 15px !important;
+    }
+    #ejecutores .col-sm-5 {
+        margin-top: 15px;
     }
     .b-height60:has(+ .row .intitulo h2.rojo) {
-        height: 30px;
+        height: 30px !important;
+    }
+    .row:has(.intitulo h2.rojo) + .b-height30 {
+        height: 10px !important;
     }
 }
 
