@@ -23,9 +23,9 @@ $clave = strtolower(trim($sale['clave']));
 		<?php if($img !== ''){ ?>
 		<div class="custom-control custom-checkbox mt-2">
 			<input type="checkbox" class="custom-control-input" id="quitar_<?php echo $campo; ?>" name="quitar_<?php echo $campo; ?>" value="1">
-			<label class="custom-control-label" for="quitar_<?php echo $campo; ?>"><?php echo __("Quitar (vuelve al logo actual del sitio)"); ?></label>
+			<label class="custom-control-label" for="quitar_<?php echo $campo; ?>"><?php echo __("Quitar (vuelve al logo institucional por defecto)"); ?></label>
 		</div>
-		<?php }else{ ?><small class="form-text text-muted"><?php echo __("Sin imagen: se usa el logo actual del sitio."); ?></small><?php } ?>
+		<?php }else{ ?><small class="form-text text-muted"><?php echo __("Sin imagen: se usa el logo institucional por defecto (SVG de Ekon 7)."); ?></small><?php } ?>
 	</div>
 	<div class="col-4"><?php if($img !== ''){ ?><div style="background:#006C00;padding:10px;border-radius:6px;display:inline-block;"><img src="<?php echo mnu_e($img); ?>" alt="" style="height:48px;max-width:260px;"></div><?php } ?></div>
 </div>
