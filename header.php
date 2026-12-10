@@ -168,42 +168,39 @@ $asPseAlt = 'PSE - Pago Seguro en Línea: pague aquí la Cuota de Fomento Hortif
 		</div>
 	</div>
 <?php
-session_start();
-if(isset($_SESSION['breadcrumbs']) && count($_SESSION['breadcrumbs'])>10){
-	$elimina_la_primera = array_shift($_SESSION['breadcrumbs']);
-	//session_unset();session_destroy();$_SESSION = array();exit;
-	// Sale del script d
-}
-// Verifica si existe un array en $_SESSION para almacenar las páginas visitadas
-if(!isset($_SESSION['breadcrumbs'])){$_SESSION['breadcrumbs'] = array();}
-// Obtén la URL actual
-$current_page = $_SERVER['REQUEST_URI'];
-// Elimina el carácter "/" al comienzo de la URL
-$current_page = ltrim($current_page, '/');
-// Ignora las URLs que contienen estas extensiones de archivo
-$ignored_extensions = array('.js', '.css', '.png', '.jpg', '.jpeg', '.gif', '.ico', '.svg', '.pdf', '.doc', '.docx','ttf','woff','map');
-$ignored = false;
-foreach($ignored_extensions as $extension){if(strpos($current_page, $extension) !== false){$ignored = true;break;}}
-// Agrega la página actual al array de breadcrumbs si no se ignora
-if(!$ignored){array_push($_SESSION['breadcrumbs'], $current_page);}
-// Si hay más de una página en el recorrido, muestra las migas de pan
-if(count($_SESSION['breadcrumbs']) > 1){
-	echo '<div class="breadcrumb" id="breadcrumb-container">';
-	// Itera sobre las páginas visitadas
-	foreach($_SESSION['breadcrumbs'] as $index => $page){
-		// Comprueba si es la página actual
-		$is_current = ($index === count($_SESSION['breadcrumbs']) - 1);
-		// Muestra el enlace de la página
-		if($is_current){
-			echo '<span style="color: green;">' . $page . '</span>';
-		}else{
-			echo '<a href="' . $page . '" style="color: gray; text-decoration: none;">' . $page . '</a>';
+// Migas de pan jerárquicas (Inicio / Categoría / Página), según el menú del sitio.
+// Antes eran un historial de navegación en sesión que se acumulaba ("home / fnfh / home / ...")
+// y escribía la URL sin escapar.
+$asMigas = array();
+if ($asNavPagina !== 'home' && $asNavPagina !== '') {
+	$asMigaHallada = null;
+	$asMenusBusqueda = array($asEnt => $asMenu) + $asNavMenus;
+	foreach ($asMenusBusqueda as $asMk => $asMItems) {
+		foreach ($asMItems as $asMI) {
+			if (!empty($asMI['hijos'])) {
+				foreach ($asMI['hijos'] as $asMH) {
+					if (as_hdr_es_actual($asMH['url'], $asNavPagina)) { $asMigaHallada = array($asMI, $asMH); break 3; }
+				}
+			} elseif (as_hdr_es_actual($asMI['url'], $asNavPagina)) { $asMigaHallada = array(null, $asMI); break 2; }
 		}
-		// Agrega el separador "/" si no es la última página
-		if(!$is_current){echo '<span style="color: gray;">&nbsp;/&nbsp;</span>';}
 	}
-	echo '</div>';
+	$asMigas[] = array('titulo' => 'Inicio', 'url' => '/home');
+	if ($asMigaHallada) {
+		if ($asMigaHallada[0]) $asMigas[] = array('titulo' => html_entity_decode($asMigaHallada[0]['titulo'], ENT_QUOTES, 'UTF-8'), 'url' => '');
+		$asMigas[] = array('titulo' => html_entity_decode($asMigaHallada[1]['titulo'], ENT_QUOTES, 'UTF-8'), 'url' => '');
+	} else {
+		$asMigas[] = array('titulo' => ucfirst(str_replace(array('-', '_'), ' ', $asNavPagina)), 'url' => '');
+	}
 }
+if ($asMigas) { ?>
+<nav class="breadcrumb as-migas" id="breadcrumb-container" aria-label="Ruta de navegación">
+	<ol>
+	<?php foreach ($asMigas as $asMi => $asMiga) { $asMigaUltima = ($asMi === count($asMigas) - 1); ?>
+		<li><?php if ($asMigaUltima) { ?><span aria-current="page"><?php echo htmlspecialchars($asMiga['titulo'], ENT_QUOTES, 'UTF-8'); ?></span><?php } elseif ($asMiga['url'] !== '') { ?><a href="<?php echo htmlspecialchars($asMiga['url'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($asMiga['titulo'], ENT_QUOTES, 'UTF-8'); ?></a><?php } else { ?><span><?php echo htmlspecialchars($asMiga['titulo'], ENT_QUOTES, 'UTF-8'); ?></span><?php } ?></li>
+	<?php } ?>
+	</ol>
+</nav>
+<?php }
 ?>
 </div>
 

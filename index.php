@@ -1074,7 +1074,7 @@ a {text-decoration : none !important;}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link href="assets/css/megamenu.css?v=4" rel="stylesheet">
+<link href="assets/css/megamenu.css?v=5" rel="stylesheet">
 <link href="assets/css/footer.css?v=1" rel="stylesheet">
 <?php
 // G08: colores editables desde el CMS (tabla "colores", ver sql/2026-12-colores-cms.sql).

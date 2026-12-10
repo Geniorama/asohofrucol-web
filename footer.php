@@ -102,39 +102,7 @@ $asTieneTxt = function ($k) use ($asFd) { return trim((string)$asFd[$k]) !== '';
 		</div>
 	</div>
 </div>
-<script>
-  document.addEventListener('DOMContentLoaded', function(){
-	// Obtén todos los enlaces internos dentro de la página
-	var internalLinks = document.querySelectorAll('a[href^="#"]');
-	// Elemento HTML donde se mostrarán las migas de pan
-	var breadcrumbContainer = document.getElementById('breadcrumb-container');
-	// Itera sobre los enlaces y agrega un controlador de eventos para capturar los clics
-	for (var i = 0; i < internalLinks.length; i++){
-	  internalLinks[i].addEventListener('click', function(e){
-		var targetId = this.getAttribute('href').substring(1); // Obtiene el ID del destino del enlace
-		// Crea una solicitud AJAX para obtener el HTML de las migas de pan actualizadas
-		var xhr = new XMLHttpRequest();
-		xhr.open('POST', 'guardar_migas_de_pan.php', true);
-		xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-		xhr.onreadystatechange = function(){
-		  if(xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200){
-			var breadcrumbs = JSON.parse(xhr.responseText);
-			// Actualiza el contenido del contenedor de migas de pan con el HTML recibido
-			breadcrumbContainer.innerHTML = breadcrumbs.join('');
-			// Desplázate al destino después de actualizar las migas de pan
-			var targetElement = document.getElementById(targetId);
-			if(targetElement){
-			  targetElement.scrollIntoView({ behavior: 'smooth' });
-			}
-		  }
-		};
-		xhr.send('target=' + encodeURIComponent(targetId));
-		e.preventDefault(); // Evita el comportamiento predeterminado del enlace después de enviar la solicitud AJAX
-	  });
-	}
-  });
-	// A·AS-6: el comportamiento fijo del encabezado ahora está en assets/js/megamenu.js
-</script>
+<?php // Migas de pan: ya no se interceptan los enlaces internos (#) para guardar historial en sesión; ahora son jerárquicas en header.php ?>
 
 <script>
     jQuery(function ($) {
