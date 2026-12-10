@@ -320,7 +320,7 @@ window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(argumen
 </section>
 
 <!-- Eventos -->
-<section>
+<section class="as-eventos"><!-- G08: colores editables desde el CMS -->
 	<a id="eventos"></a>
 	<div class="container">
 		<div class="b-width80 box-center">

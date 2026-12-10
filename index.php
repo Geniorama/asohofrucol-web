@@ -1055,9 +1055,26 @@ a {text-decoration : none !important;}
     }
 </style>
 <!-- Ajustes medianos 2026: va al final para ganar sobre Bootstrap 5 del CDN -->
-<link href="assets/css/ajustes-medianos.css?v=3" rel="stylesheet">
+<link href="assets/css/ajustes-medianos.css?v=4" rel="stylesheet">
+<?php
+// G08: colores editables desde el CMS (tabla "colores", ver sql/2026-12-colores-cms.sql).
+// Si la tabla aún no existe o un valor no es un color válido, se usan los colores originales del CSS.
+$asColores = @$db->Execute("SELECT clave, valor FROM colores WHERE estado=1");
+if ($asColores && !$asColores->EOF) {
+	$asVars = '';
+	while (!$asColores->EOF) {
+		$asClave = preg_replace('/[^a-z0-9\-]/', '', strtolower($asColores->fields['clave']));
+		$asValor = trim($asColores->fields['valor']);
+		if ($asClave !== '' && preg_match('/^#[0-9a-fA-F]{6}$/', $asValor)) {
+			$asVars .= '--as-color-' . $asClave . ':' . $asValor . ';';
+		}
+		$asColores->MoveNext();
+	}
+	if ($asVars !== '') echo '<style>:root{' . $asVars . '}</style>' . "\n";
+}
+?>
 </head>
-<body>
+<body class="pagina-<?php echo htmlspecialchars(basename(CURRENT_FILE, '.php')); ?><?php if (isset($asVars) && strpos($asVars, '--as-color-eventos:') !== false) echo ' as-color-eventos-activo'; ?>">
 <div class="barra-accesibilidad-govco" id="barrarxid">
 	<button id="botoncontraste" class="icon-contraste" onclick="cambiarContexto()"><span id="titlecontraste">Contraste</span></button>
 	<button id="botonaumentar" class="icon-aumentar" onclick="aumentarTamanio('aumentar')"><span id="titleaumentar">Aumentar letra</span></button>
