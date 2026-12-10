@@ -52,7 +52,13 @@ function as_hdr_logo($clave, $img, $alt, $url) {
 	if ($img !== '') {
 		$cont = '<img src="' . htmlspecialchars($img, ENT_QUOTES, 'UTF-8') . '" alt="' . $alt . '" class="as-logo__img">';
 	} else {
-		$cont = '<span class="as-logo__recorte as-logo__recorte--' . $clave . '"><img src="/assets/img/LOGOS - Blanco.png" alt="' . $alt . '"></span>';
+		// G05: logos definitivos de Ekon 7 (SVG blanco, 10 dic). Se pueden reemplazar desde Admin > Menú del sitio.
+		$asLogoSvg = array('fnfh' => '/assets/logos/logo-Fondo-vertical.svg', 'asohofrucol' => '/assets/logos/logo-asohofrucol-vertical.svg');
+		if (isset($asLogoSvg[$clave])) {
+			$cont = '<img src="' . $asLogoSvg[$clave] . '" alt="' . $alt . '" class="as-logo__img as-logo__img--' . $clave . '">';
+		} else {
+			$cont = '<span class="as-logo__recorte as-logo__recorte--' . $clave . '"><img src="/assets/img/LOGOS - Blanco.png" alt="' . $alt . '"></span>';
+		}
 	}
 	return '<a class="as-logo" href="' . $href . '">' . $cont . '</a>';
 }
