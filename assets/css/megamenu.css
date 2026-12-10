@@ -152,6 +152,7 @@
 	display: block; width: 104px; height: 104px; border-radius: 50%; object-fit: cover;
 	border: 1.5px solid var(--as-entidad); background: #fff;
 }
+.as-panel__gif[hidden] { display: block; visibility: hidden; } /* G12: reserva el espacio para que el panel no salte */
 .as-panel__cols { display: flex; border-left: 1px solid var(--as-linea); }
 .as-panel__col { flex: 0 1 300px; width: 300px; min-width: 210px; padding: 0 22px !important; }
 .as-panel__col + .as-panel__col { border-left: 1px solid var(--as-linea); }

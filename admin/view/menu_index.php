@@ -57,7 +57,7 @@ function mnu_t($t){ return htmlspecialchars(html_entity_decode((string)$t, ENT_Q
 		<div style="padding-left:1.6rem;">&#8627; <?php echo mnu_t($h['titulo']); ?></div>
 		<div><span class="badge badge-light"><?php echo __("Opción"); ?></span></div>
 		<div><code><?php echo mnu_t($h['url']); ?></code><?php if($h['nueva_ventana']) echo ' <small class="text-muted">('.__("pestaña nueva").')</small>'; ?></div>
-		<div></div>
+		<div><?php if(trim((string)$h['gif']) !== ''){ ?><img src="<?php echo mnu_t($h['gif']); ?>" alt="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;"><?php } ?></div>
 		<div><?php echo $h['estado'] ? __("Activo") : '<span class="text-danger">'.__("Inactivo").'</span>'; ?></div>
 		<div class="mnu-acc">
 			<a class="btn btn-default btn-sm<?php if($ih == 0) echo ' disabled'; ?>" title="<?php echo __("Subir"); ?>" href="<?php echo PATO; ?>menu/subir_orden/<?php echo (int)$h['id']; ?>/"><i class="fas fa-arrow-up"></i></a>
