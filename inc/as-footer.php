@@ -36,8 +36,8 @@ function as_ftr_predeterminado() {
 	$items[] = $i($t, 'plataformas', 'SIGPRO', 'https://sigpropre.asohofrucol.com.co/login', 1);
 	$items[] = $i($t, 'plataformas', 'RECAUDONET', 'https://recaudonet.asohofrucol.com.co', 1);
 	$items[] = $i($t, 'plataformas', 'RECAUDADORES WEB', 'https://recaudonet.asohofrucol.com.co:8181/Account/Logon.aspx', 1);
-	$items[] = $i($t, 'logos', 'Coma sano, viva sano 7x7', 'comasano', 0, 'blanco', '/assets/img/logoF3.png');
-	$items[] = $i($t, 'logos', 'Los Amigos', 'lamigos', 0, 'blanco', '/assets/img/logoF4.png');
+	$items[] = $i($t, 'logos', 'Coma sano, viva sano 7x7', 'comasano', 0, '', '/assets/img/logoF3.png');
+	$items[] = $i($t, 'logos', 'Los Amigos', 'lamigos', 0, '', '/assets/img/logoF4.png');
 	$items[] = $i($t, 'legal', 'Mapa del sitio', 'mapadelsitio');
 	$items[] = $i($t, 'legal', 'Política de protección de datos', '/img/configuracionesFiles/8POLÍTICA_DE_PROTECCIÓN_DE_DATOS.pdf', 1);
 	$items[] = $i($t, 'legal', 'Términos de uso del sitio web', '/img/configuracionesFiles/9TÉRMINOS DE USO DEL SITIO WEB.pdf', 1);
@@ -50,7 +50,7 @@ function as_ftr_datos_predeterminados() {
 	return array(
 		'titulo_info' => 'Información Institucional',
 		'titulo_transparencia' => 'Transparencia y Atención al ciudadano',
-		'titulo_contacto' => 'Contácto',
+		'titulo_contacto' => 'Contacto',
 		'titulo_redes' => 'Síganos en',
 		'titulo_plataformas' => 'Plataformas:',
 		'correo' => 'contactenos@asohofrucol.com.co',
