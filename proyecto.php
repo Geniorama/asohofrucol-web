@@ -15,13 +15,10 @@ class reportesModel{
 	public $db;
 
 	function __construct(){
-		$this->db = ADONewConnection('odbc_mssql');
-		$this->db->Connect('Driver={SQL Server};Server=WIN-S48BPHQLBM1\PAGINAWEB;Database=asohofrucol;', 'sa', 'As0h0fruc01');
-		$this->db->SetFetchMode(ADODB_FETCH_ASSOC);
-		$this->db->setCharset('utf8');
+		// Reutiliza la conexión de config.php (antes repetía servidor y credenciales de producción)
+		$this->db = $GLOBALS['db'];
 	}
 
-	function __destruct(){$this->db->close();}
 
 	public function cantidad(){
 		$sql = "SELECT count(reportes.id) as son FROM reportes";
@@ -31,33 +28,33 @@ class reportesModel{
 
 	public function reportebeneficiarios($programa, $ano, $ejecutor, $departamento, $linea, $progr, $tipor){
 		$where = "";
-		if(count($ano) > 0 && $ano != " "){$where .= " AND ano IN ('" . implode("','", $ano) . "')";}
-		if(count($ejecutor) > 0 && $ejecutor != " "){$where .= " AND ejecutor IN ('" . implode("','", $ejecutor) . "')";}
-		if(count($departamento) > 0 && $departamento != " "){$where .= " AND departamento IN ('" . implode("','", $departamento) . "')";}
-		if(count($linea) > 0 && $linea != " "){$where .= " AND linea IN ('" . implode("','", $linea) . "')";}
-		if(count($progr) > 0 && $progr != " "){$where .= " AND programa IN ('" . implode("','", $progr) . "')";}
+		if(is_array($ano) && count($ano) > 0){$where .= " AND ano IN ('" . implode("','", $ano) . "')";}
+		if(is_array($ejecutor) && count($ejecutor) > 0){$where .= " AND ejecutor IN ('" . implode("','", $ejecutor) . "')";}
+		if(is_array($departamento) && count($departamento) > 0){$where .= " AND departamento IN ('" . implode("','", $departamento) . "')";}
+		if(is_array($linea) && count($linea) > 0){$where .= " AND linea IN ('" . implode("','", $linea) . "')";}
+		if(is_array($progr) && count($progr) > 0){$where .= " AND programa IN ('" . implode("','", $progr) . "')";}
 		$sql = "SELECT SUM( TRY_PARSE(n_familias as bigint)) as total FROM proyectos WHERE " . $tipor . " LIKE '" . $programa . "' " . $where;
 		return $this->db->Execute($sql);
 	}
 
 	public function reportevalor($programa, $ano, $ejecutor, $departamento, $linea, $progr, $tipor){
 		$where = "";
-		if(count($ano) > 0 && $ano != " "){$where .= " AND ano IN ('" . implode("','", $ano) . "')";}
-		if(count($ejecutor) > 0 && $ejecutor != " "){$where .= " AND ejecutor IN ('" . implode("','", $ejecutor) . "')";}
-		if(count($departamento) > 0 && $departamento != " "){$where .= " AND departamento IN ('" . implode("','", $departamento) . "')";}
-		if(count($linea) > 0 && $linea != " "){$where .= " AND linea IN ('" . implode("','", $linea) . "')";}
-		if(count($progr) > 0 && $progr != " "){$where .= " AND programa IN ('" . implode("','", $progr) . "')";}
+		if(is_array($ano) && count($ano) > 0){$where .= " AND ano IN ('" . implode("','", $ano) . "')";}
+		if(is_array($ejecutor) && count($ejecutor) > 0){$where .= " AND ejecutor IN ('" . implode("','", $ejecutor) . "')";}
+		if(is_array($departamento) && count($departamento) > 0){$where .= " AND departamento IN ('" . implode("','", $departamento) . "')";}
+		if(is_array($linea) && count($linea) > 0){$where .= " AND linea IN ('" . implode("','", $linea) . "')";}
+		if(is_array($progr) && count($progr) > 0){$where .= " AND programa IN ('" . implode("','", $progr) . "')";}
 		$sql = "SELECT SUM(TRY_PARSE(valor as bigint)) as total FROM proyectos WHERE " . $tipor . " LIKE '" . $programa . "' " . $where;
 		return $this->db->Execute($sql);
 	}
 
 	public function reporteaporte($programa, $ano, $ejecutor, $departamento, $linea, $progr, $tipor){
 		$where = "";
-		if(count($ano) > 0 && $ano != " "){$where .= " AND ano IN ('" . implode("','", $ano) . "')";}
-		if(count($ejecutor) > 0 && $ejecutor != " "){$where .= " AND ejecutor IN ('" . implode("','", $ejecutor) . "')";}
-		if(count($departamento) > 0 && $departamento != " "){$where .= " AND departamento IN ('" . implode("','", $departamento) . "')";}
-		if(count($linea) > 0 && $linea != " "){$where .= " AND linea IN ('" . implode("','", $linea) . "')";}
-		if(count($progr) > 0 && $progr != " "){$where .= " AND programa IN ('" . implode("','", $progr) . "')";}
+		if(is_array($ano) && count($ano) > 0){$where .= " AND ano IN ('" . implode("','", $ano) . "')";}
+		if(is_array($ejecutor) && count($ejecutor) > 0){$where .= " AND ejecutor IN ('" . implode("','", $ejecutor) . "')";}
+		if(is_array($departamento) && count($departamento) > 0){$where .= " AND departamento IN ('" . implode("','", $departamento) . "')";}
+		if(is_array($linea) && count($linea) > 0){$where .= " AND linea IN ('" . implode("','", $linea) . "')";}
+		if(is_array($progr) && count($progr) > 0){$where .= " AND programa IN ('" . implode("','", $progr) . "')";}
 		$sql = "SELECT SUM(TRY_PARSE(aporte as bigint)) as total FROM proyectos WHERE " . $tipor . " LIKE '" . $programa . "' " . $where;
 		return $this->db->Execute($sql);
 	}
