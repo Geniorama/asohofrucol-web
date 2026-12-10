@@ -1,0 +1,203 @@
+/* =========================================================
+   Ajustes 2026 (Ekon 7 / Geniorama)
+   Cargar al final, después de todas las hojas del sitio.
+   Cada bloque lleva el ID del ajuste en la hoja de seguimiento.
+   ========================================================= */
+
+/* R16 · Recaudo / círculos "+" de preguntas frecuentes.
+   En móvil la columna col-2 encoge el botón y se ve ovalado. */
+.btn-circulo {
+    flex-shrink: 0;
+}
+.btn-circulo-masmenos button {
+    aspect-ratio: 1 / 1;
+    padding: 0;
+}
+
+@media (max-width: 767px) {
+
+    /* R15 · Recaudo / listado de leyes y decretos.
+       Flecha a la izquierda del número, en la misma línea. */
+    .collTnt.collTnt-naranja2 > .row > div:first-child:has(> img + span) {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+        padding-right: 8px;
+    }
+    .collTnt.collTnt-naranja2 > .row > div:first-child:has(> img + span) img {
+        flex: 0 0 auto;
+        width: 14px;
+    }
+    .collTnt.collTnt-naranja2 > .row > div:first-child:has(> img + span) span {
+        font-size: 24px;
+        line-height: 1;
+    }
+
+    /* R14 · Recaudo / banner "Recuerde que" en móvil.
+       El texto ya no flota sobre la caja de la imagen: va en su propia
+       caja roja que crece con el texto. */
+    .slide-avisoimportante .second-slide {
+        height: auto !important;
+        background-size: 100% auto;
+        background-position: top center;
+        padding-top: 116%;
+    }
+    .slide-avisoimportante .second-slide p {
+        position: static;
+        width: 100%;
+        min-height: 50vw;
+        margin: 0;
+        padding: 20px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #ff0000;
+        border-radius: 24px;
+        font-size: 19px;
+        line-height: 1.35;
+    }
+}
+
+/* R12 · Menús internos (Transparencia y demás páginas internas).
+   Texto centrado horizontal y vertical, también en varias líneas,
+   sin recortes. Referencia: Somos Agricultura Tropical. */
+@media (max-width: 991px) {
+    .menuInt .submenuint {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        height: 100% !important;
+        min-height: 80px;
+        padding: 12px 10px !important;
+        overflow: visible !important;
+        line-height: 1.25;
+    }
+}
+
+/* R06 · Quiénes somos / organigrama en móvil.
+   La imagen se ajusta al ancho, sin recortes. El zoom con dos dedos
+   queda habilitado al quitar user-scalable=no del viewport (index.php). */
+@media (max-width: 767px) {
+    .dbcont {
+        height: auto !important;
+    }
+    .dbcont img {
+        display: block;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        margin: 0 auto;
+    }
+    #mapa1 > img.mobil {
+        display: none !important; /* icono de "deslizar": ya no hace falta */
+    }
+}
+
+/* R09 · Proyectos / espaciado en móvil.
+   Separa imágenes, títulos, subtítulos y filtros que quedaban pegados
+   (el título tenía margin-top negativo y se montaba sobre el ícono). */
+@media (max-width: 767px) {
+    .sliderProyectos .box-listpy img {
+        margin-bottom: 12px;
+    }
+    .sliderProyectos .box-listpy p {
+        margin-top: 0 !important;
+        margin-bottom: 4px;
+        line-height: 1.3;
+    }
+    .sliderProyectos .box-listpy span {
+        display: block;
+        line-height: 1.3;
+    }
+    .cont-int .subtInt h2 {
+        margin-top: 16px;
+    }
+    .cont-int .subtInt h3 {
+        margin-top: 4px;
+    }
+    .form-int .row > [class*="col-"] {
+        margin-bottom: 10px;
+    }
+    .form-int .select2-container {
+        display: block;
+    }
+}
+
+/* R18 · Biblioteca / portadas repetidas en móvil.
+   Cada libro pinta la portada dos veces: un div con fondo (escritorio)
+   y un <img class="mobil"> (móvil). En móvil se oculta el div. */
+@media (max-width: 767px) {
+    .box-libro .box-img-biblio {
+        display: none !important;
+    }
+    .box-libro img.mobil {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* R20 · Biblioteca / textos pegados a imágenes en móvil. */
+@media (max-width: 767px) {
+    .bakrojo .texbiblio {
+        padding: 20px 16px 0;
+    }
+    .bakrojo .tbton {
+        padding-bottom: 20px;
+    }
+    .datosboletines,
+    .datoslibro {
+        margin-bottom: 20px;
+    }
+}
+
+/* R21 · Biblioteca / espacios verticales excesivos.
+   - "Documentos para ejecutores": el texto del CMS trae un bloque vacío
+     de un traductor del navegador (translate-tooltip-mtz) y párrafos vacíos.
+   - Galería fotográfica: menos aire entre la sección anterior y el título. */
+.translate-tooltip-mtz {
+    display: none !important;
+}
+@media (max-width: 767px) {
+    #ejecutores .col-sm-7 > p:empty {
+        display: none;
+    }
+    #ejecutores .col-sm-7 > .b-height30 {
+        height: 15px;
+    }
+    .b-height60:has(+ .row .intitulo h2.rojo) {
+        height: 30px;
+    }
+}
+
+/* R04 · Botón "volver arriba" en móvil.
+   Existía pero quedaba detrás de la barra de accesibilidad (fija abajo,
+   60px, z-index 9999). Se sube por encima de la barra. La visibilidad
+   ahora la controla la clase .is-visible (assets/js/main.js).
+   Supuesto: si se agrega un botón flotante de PSE en móvil, subir
+   "bottom" para que este botón quede encima de él. */
+.ir-arriba.is-visible {
+    display: block !important;
+}
+@media (max-width: 767px) {
+    .ir-arriba {
+        bottom: 80px !important;
+        right: 12px !important;
+        z-index: 9998;
+    }
+    .ir-arriba img {
+        width: 44px !important;
+    }
+}
+
+/* R25 · Banner institucional de cierre ("Trabajamos para fortalecer el
+   sector hortifrutícola"). El texto sube 60px (top negativo) y se montaba
+   sobre el último bloque de contenido. Aplica en todas las páginas que
+   usan el componente .imgfoot. */
+@media (max-width: 991px) {
+    .imgfoot {
+        margin-top: 72px;
+    }
+}
