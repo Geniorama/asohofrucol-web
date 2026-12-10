@@ -242,7 +242,7 @@
 	}
 	body.as-menu-abierto .as-pse-flotante { display: none; }
 	.as-pse-flotante .as-pse-ico { width: 52px; height: 52px; border: 2px solid var(--as-amarillo); }
-	.as-pse-flotante .as-pse-ico img { height: 64px; margin: -6px 0 0 -1px; }
+	.as-pse-flotante .as-pse-ico img { height: 58px; max-width: none; margin: -5px 0 0 -4px; } /* pse.png 276x109: círculo de 86px centrado en (53,54); a 58px queda de 46px y centrado en el aro de 48px */
 }
 @media (max-width: 800px) {
 	body { padding-top: 0 !important; }       /* el encabezado anterior era fijo en celular y empujaba el contenido */
