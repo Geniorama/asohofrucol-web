@@ -176,81 +176,30 @@ while (!$rssql->EOF) {
 	<!-- Top content -->
 
 	<div class="sliderbanner">
-
-		<div class="sinespa">
-			<img src="<?php $rssql->move(1);
-						echo $arrsmob[0]; ?>" alt="<?php echo $arrsmobalt[0]; ?>" class="img-fluid jcajustama1" />
-			<div class="box-bnnr verde1">
-				<img src="assets/img/iconHoja.svg" class="hoja img-fluid" />
-				<h2><?php echo $arrsn[0]; ?></h2>
-				<p><?php echo $arrsd[0]; ?> <span class="line"></span></p>
-				<div class="btn-arrow btn-arrow-right btn-arrow-blanco"><a href="<?php echo $arrsv[0]; ?>"><i class="icon i-arrow-large-right"></i></a></div>
+		<?php
+		// R02: un slide por cada imagen móvil cargada en el CMS (antes eran 6 fijos y quedaban slides vacíos).
+		// Las cajas de texto repiten los 3 primeros sliders, como en la versión anterior.
+		$clasesCaja = array('verde1', 'mg amarillo1', 'naranja1');
+		foreach ($arrsmob as $k => $imgMob) {
+			if (empty($imgMob)) continue;
+			$c = $k % 3;
+		?>
+			<div class="sinespa">
+				<div class="as-banner-mob">
+					<img src="<?php echo $imgMob; ?>" alt="<?php echo $arrsmobalt[$k]; ?>" class="img-fluid jcajustama1" />
+				</div>
+				<div class="box-bnnr <?php echo $clasesCaja[$c]; ?>">
+					<img src="assets/img/iconHoja.svg" class="hoja img-fluid" />
+					<h2><?php echo $arrsn[$c]; ?></h2>
+					<p><?php echo $arrsd[$c]; ?> <span class="line"></span></p>
+					<div class="btn-arrow btn-arrow-right btn-arrow-blanco"><a href="<?php echo $arrsv[$c]; ?>"><i class="icon i-arrow-large-right"></i></a></div>
+				</div>
 			</div>
-		</div>
-		<div class="sinespa">
-			<img src="<?php $rssql->move(2);
-						echo $arrsmob[1]; ?>" alt="<?php echo $arrsmobalt[1]; ?>" class="img-fluid jcajustama1" />
-			<div class="box-bnnr mg amarillo1">
-				<img src="assets/img/iconHoja.svg" class="hoja img-fluid" />
-				<h2><?php echo $arrsn[1]; ?></h2>
-				<p><?php echo $arrsd[1]; ?><span class="line"></span></p>
-				<div class="btn-arrow btn-arrow-right btn-arrow-blanco"><a href="<?php echo $arrsv[1]; ?>"><i class="icon i-arrow-large-right"></i></a></div>
-			</div>
-		</div>
-		<div class="sinespa">
-			<img src="<?php $rssql->move(3);
-						echo $arrsmob[2]; ?>" alt="<?php echo $arrsmobalt[2]; ?>" class="img-fluid jcajustama1" />
-			<div class="box-bnnr naranja1">
-				<img src="assets/img/iconHoja.svg" class="hoja img-fluid" />
-				<h2><?php echo $arrsn[2]; ?></h2>
-				<p><?php echo $arrsd[2]; ?> <span class="line"></span></p>
-				<div class="btn-arrow btn-arrow-right btn-arrow-blanco"><a href="<?php echo $arrsv[2]; ?>"><i class="icon i-arrow-large-right"></i></a></div>
-			</div>
-		</div>
-		<!--new-->
-		<div class="sinespa">
-			<img src="<?php $rssql->move(4);
-						echo $arrsmob[3]; ?>" alt="<?php echo $arrsmobalt[3]; ?>" class="img-fluid jcajustama1" />
-			<div class="box-bnnr verde1">
-				<img src="assets/img/iconHoja.svg" class="hoja img-fluid" />
-				<h2><?php echo $arrsn[0]; ?></h2>
-				<p><?php echo $arrsd[0]; ?> <span class="line"></span></p>
-				<div class="btn-arrow btn-arrow-right btn-arrow-blanco"><a href="<?php echo $arrsv[0]; ?>"><i class="icon i-arrow-large-right"></i></a></div>
-			</div>
-		</div>
-		<div class="sinespa">
-			<img src="<?php $rssql->move(5);
-						echo $arrsmob[4]; ?>" alt="<?php echo $arrsmobalt[4]; ?>" class="img-fluid jcajustama1" />
-			<div class="box-bnnr mg amarillo1">
-				<img src="assets/img/iconHoja.svg" class="hoja img-fluid" />
-				<h2><?php echo $arrsn[1]; ?></h2>
-				<p><?php echo $arrsd[1]; ?><span class="line"></span></p>
-				<div class="btn-arrow btn-arrow-right btn-arrow-blanco"><a href="<?php echo $arrsv[1]; ?>"><i class="icon i-arrow-large-right"></i></a></div>
-			</div>
-		</div>
-		<div class="sinespa">
-			<img src="<?php $rssql->move(3);
-						echo $arrsmob[5]; ?>" alt="<?php echo $arrsmobalt[2]; ?>" class="img-fluid jcajustama1" />
-			<div class="box-bnnr naranja1">
-				<img src="assets/img/iconHoja.svg" class="hoja img-fluid" />
-				<h2><?php echo $arrsn[2]; ?></h2>
-				<p><?php echo $arrsd[2]; ?> <span class="line"></span></p>
-				<div class="btn-arrow btn-arrow-right btn-arrow-blanco"><a href="<?php echo $arrsv[2]; ?>"><i class="icon i-arrow-large-right"></i></a></div>
-			</div>
-		</div>
-		<!--fin-->
+		<?php } ?>
 	</div>
 </section>
 
-<script>
-	var aj1 = 0;
-	$(function() {
-		$('.jcajustama1').map(function() {
-			if ($(this).height() > aj1) aj1 = $(this).height();
-		});
-		$('.jcajustama1').height(aj1);
-	});
-</script>
+<!-- R02: se quitó el script que igualaba la altura de las imágenes del banner móvil (las deformaba). Ver ajustes-medianos.css -->
 <!-- FIN productos==================================-->
 
 <div class="b-height30"></div>
@@ -1079,7 +1028,7 @@ if ($bannershome->fields["estado"] == 1) { ?>
 	<br>
 	<div class="container">
 		<div class="b-width85 box-center">
-			<div class="row pc">
+			<div class="row pc as-frutas-pc">
 				<div class="col-sm-4">
 					<div class="box-ciurc2"><img src="<?php echo $frutasfaltantes->fields["img"]; ?>" class="img-fluid"></div>
 				</div>
@@ -1094,17 +1043,16 @@ if ($bannershome->fields["estado"] == 1) { ?>
 			</div>
 		</div>
 	</div>
-	<!-- slider --frutas-->
+	<!-- slider --frutas (R03: carrusel móvil con las mismas imágenes del CMS que escritorio) -->
 	<div class="sliderfrutas">
-		<div class="frut">
-			<div class="box-ciurc2"><img src="assets/img/Grupo 4602.png" class="img-fluid" /></div>
-		</div>
-		<div class="frut">
-			<div class="box-ciurc2"><img src="assets/img/Grupo 4604.png" class="img-fluid" /></div>
-		</div>
-		<div class="frut">
-			<div class="box-ciurc2"><img src="assets/img/Grupo 5754.png" class="img-fluid" /></div>
-		</div>
+		<?php
+		$frutasfaltantes->MoveFirst();
+		while (!$frutasfaltantes->EOF) { ?>
+			<div class="frut">
+				<div class="box-ciurc2"><img src="<?php echo $frutasfaltantes->fields["img"]; ?>" alt="<?php echo $frutasfaltantes->fields["alt1"]; ?>" class="img-fluid" /></div>
+			</div>
+		<?php $frutasfaltantes->MoveNext();
+		} ?>
 	</div>
 	<div class="b-height30"></div>
 </section>

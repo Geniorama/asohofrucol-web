@@ -1054,6 +1054,8 @@ a {text-decoration : none !important;}
       overflow-x: hidden;
     }
 </style>
+<!-- Ajustes medianos 2026: va al final para ganar sobre Bootstrap 5 del CDN -->
+<link href="assets/css/ajustes-medianos.css?v=1" rel="stylesheet">
 </head>
 <body>
 <div class="barra-accesibilidad-govco" id="barrarxid">
