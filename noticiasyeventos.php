@@ -368,7 +368,7 @@ window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(argumen
 							<?php $eventos->MoveNext();
 							while(!$eventos->EOF){ ?>
 								<!-- tarjetica eventos -->
-								<div class=" menosLeft col-12 d-none d-md-block">
+								<div class=" menosLeft col-12 as-evento-secundario"><!-- R17: antes d-none en móvil -->
 									<div class="tarjetaEvento">
 										<div class="row">
 											<div class="col-4 gris">
