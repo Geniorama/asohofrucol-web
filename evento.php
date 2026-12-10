@@ -1,6 +1,8 @@
 <?php
-$eventos = $db->Execute("SELECT * FROM eventos WHERE id=" . $_GET["id"]);
-$eventosmas = $db->Execute("SELECT top 2* FROM eventos WHERE id!=" . $_GET["id"]);
+$idevento = (int) $_GET["id"]; // entero: evita inyección SQL por el parámetro id
+$eventos = $db->Execute("SELECT * FROM eventos WHERE id=" . $idevento);
+// G07 · Eventos relacionados: los 2 más recientes publicados, sin el evento actual.
+$eventosmas = $db->Execute("SELECT TOP 2 * FROM eventos WHERE estado=1 AND id<>" . $idevento . " ORDER BY fecha DESC, id DESC");
 $host = $_SERVER["HTTP_HOST"];
 $url = $_SERVER["REQUEST_URI"];
 ?>
