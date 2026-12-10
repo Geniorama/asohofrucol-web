@@ -1,0 +1,29 @@
+section
+  a id=inversiona
+  div class=container
+    div class=b-width80 box-center
+      div class=row align-items-center
+        div class=col-sm-7
+          div class=intitulo middle
+            img src=assetsimgrecaudotitulo07.png class=img-fluid
+            h2 class=txt-naranjaphp $rssql-MoveNext();
+                                    echo $rssql-fields[titulo]; h2
+          div
+          div class=prebox
+            h4 class=txt-naranjastrongphp echo $rssql-fields[subtitulo]; strongh4
+            !-- --
+            div class=btn-arrow btn-arrow-right btn-arrow-naranja
+              a href=httpscheckout.wompi.colkPbz5l target=_blank
+                i class=icon i-arrow-large-righti
+              a
+            div
+          div
+        div
+        div class=col-sm-5
+          img src=php echo $rssql-fields[img];  class=img-fluid
+        div
+      div
+    div
+  div
+  div class=b-height30div
+section 

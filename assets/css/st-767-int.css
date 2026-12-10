@@ -1,0 +1,184 @@
+@media screen and (max-width: 991px) {
+	body{
+		padding-top:50px;
+	}
+	.menu-sup {
+		top: 0;
+		position: fixed;
+		margin-top: 0;
+		z-index: 9;
+		width: 100%;
+	}
+	.lisup{
+		display: none;
+	}
+	.icon-menu {
+		margin-top: 20px;
+	}
+	.icon-menu span{
+		display: none;
+	}
+	.logo {
+		width: 230px;
+	}
+	.menuprin {
+		display: none;
+	}
+}
+@media (max-width:767px){
+	/* general-bloque titulo superior ======================== */
+	.pc{
+		display: none;
+	}
+	.mobil{
+		display: block;
+	}
+	.b-height30{
+		padding: 10px;
+	}
+	.b-width85{
+		width: 100%;
+	}
+	.b-width80{
+		width: 100%;
+	}
+	.b-width90{
+		width: 100%;
+	}
+	.b-height45{
+		padding: 20px;
+	}
+	.b-height60{
+		padding: 30px;
+	}
+	/* Titulo interna */
+	.box-titulo {
+		background: none;
+		padding: 0;
+	}
+	.ttGrand h2 {
+		font-size: 35px;
+		font-weight: 700;
+	}
+	.ttGrand p {
+		font-size: 18px;
+		font-weight: 500;
+		margin: 20px 0;
+		text-align: left;
+	}
+	/* Fin Titulo interna */
+	/* PROYECTOS ===============*/
+	.cabproy {
+		content: url(../img/proyectos/slidermobil.jpg);
+	}
+	.boxmenuqs {
+		padding:24px 0;
+		font-size: 14px;
+	}
+	.intitulo img{
+		width: 50px;
+	}
+	.intitulo h2 {
+		font-size: 30px;
+		margin: 0 0 0 10px;
+		padding: 0;
+		line-height: 1.2;
+	}
+	.subtInt h2 {
+		font-size: 25px;
+	}
+	.subtInt h3 {
+		font-size: 18px;
+	}
+	/* imagenes -back ====== */
+	.img1py{
+		display: none;
+	}
+	.imgfull{
+		width: 100%;
+	}
+	.sinmgMobil{
+		padding: 0;
+		margin: 20px 0;
+	}
+	/* pills - iconos colores */
+	.box-listpy {
+		text-align: center;
+		padding: 5px 0 30px;
+		margin-bottom: 4px;
+		border-bottom: 1px solid #83929B;
+	}
+	.boxtext-slider{
+		padding: 0 20px;
+		height: 680px;
+		overflow: auto;
+	}
+	.box-listpy {
+		text-align: center;
+		padding: 5px 0 30px;
+		margin-bottom: 4px;
+		border-bottom: 1px solid #83929B;
+	}
+	.box-listpy img{
+		display: block;
+		margin: 0 auto;
+		border: 1px solid #fff;
+	}
+	.box-listpy p {
+		padding: 2px;
+		margin: -15px 0 -10px;
+		font-size: 21px;
+	}
+	.intborder {
+		width: 90%;
+		display: block;
+		margin: 0 auto;
+	}
+	.espacio-azul{
+		margin: 15px;
+	}
+	.b-width60 {
+		width: 90%;
+	}
+	.frit{
+		display: block;
+		margin: 0 auto;
+		float: none;
+	}
+	.intitulo span{
+	display: block;
+}
+.btonIntcp2 {
+    float: right;
+}
+.content {
+    width: 100%;
+}
+.content2 {
+    margin-top: 20px;
+    margin-left: 0%;
+    padding: 0;
+}
+/* QUIENES SOMOS */
+.siderqs {
+	content: url(../img/quieneSomos/bslidermobil.jpg);
+}
+.btonIntcp {
+	float: right;
+}
+.imgqsback, .imgqsback2 {
+	display: none;
+}
+.tablejunta thead th {
+    font-size: 20px;
+}
+.box-grisprueba {
+    background-color: #E4E4E4;
+    width: 100%;
+    height:auto;
+    padding: 25px 20px;
+}
+.btonIntes{
+	float: right;
+}
+}

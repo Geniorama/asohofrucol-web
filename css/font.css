@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Cardo&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+@font-face {
+	font-family: 'Droid Sans Regular';
+	font-style: normal;
+	font-weight: normal;
+	src: local('Droid Sans Regular'), url('../fonts/DroidSans.woff') format('woff'), 
+	url('../fonts/DroidSans.ttf') format('truetype');
+
+}
+@font-face {
+	font-family: 'Droid Sans Bold';
+	font-style: normal;
+	font-weight: normal;
+	src: local('Droid Sans Bold'), url('../fonts/DroidSans-Bold.woff') format('woff'), 
+	url('../fonts/DroidSans-Bold.ttf') format('truetype');
+}
+/* Droid Serif ======================================================*/
+@font-face {
+	font-family: 'Droid Serif Regular';
+	font-style: normal;
+	font-weight: normal;
+	src: local('Droid Serif Regular'), url('../fonts/DroidSerif-Regular.woff') format('woff'), 
+	url('../fonts/DroidSerif-Regular.ttf') format('truetype');
+}
+
+@font-face {
+	font-family: 'Droid Serif Italic';
+	font-style: normal;
+	font-weight: normal;
+	src: local('Droid Serif Italic'), url('../fonts/DroidSerif-Italic.woff') format('woff'), 
+	url('../fonts/DroidSerif-Italic.ttf') format('truetype');
+}
+
+@font-face {
+	font-family: 'Droid Serif Bold';
+	font-style: normal;
+	font-weight: normal;
+	src: local('Droid Serif Bold'), url('../fonts/DroidSerif-Bold.woff') format('woff'), 
+	url('../fonts/DroidSerif-Bold.ttf') format('truetype');
+}
+
+@font-face {
+	font-family: 'Droid Serif Bold Italic';
+	font-style: normal;
+	font-weight: normal;
+	src: local('Droid Serif Bold Italic'), url('../fonts/DroidSerif-BoldItalic.woff') format('woff'), 
+	url('../fonts/DroidSerif-BoldItalic.ttf') format('truetype');
+}
+/* Fin Fuentes======================================================*/

@@ -1,0 +1,21 @@
+# Contenido del CMS
+img/
+pdf/
+doc/
+visores/        # (?) parecen visores de revistas/PDF
+SGC_SP/         # (?) parecen documentos del SGC
+test2/
+assets/cssback/
+
+# Pesados y backups
+*.pdf
+*.7z
+*.zip
+*.rar
+*.mp4
+*.bak
+*.sql
+
+# Credenciales
+web.config
+.env

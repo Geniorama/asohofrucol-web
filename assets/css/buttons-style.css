@@ -1,0 +1,757 @@
+*, *:hover, *:focus {
+    outline: none !important;
+    transition: all ease 0.2s;
+}
+::-moz-selection {
+    background-color: #13CD34;
+    color: #ffffff;
+}
+::selection {
+    background-color: #13CD34;
+    color: #ffffff;
+}
+::-moz-selection {
+    background-color: #13CD34;
+    color: #ffffff;
+}
+/* icon font */
+@font-face {
+    font-family: 'icon-asohofrucol';
+    src:  url('../fonts/icon-asohofrucol.eot?6vja50');
+    src:  url('../fonts/icon-asohofrucol.eot?6vja50#iefix') format('embedded-opentype'),
+      url('../fonts/icon-asohofrucol.ttf?6vja50') format('truetype'),
+      url('../fonts/icon-asohofrucol.woff?6vja50') format('woff'),
+      url('../fonts/icon-asohofrucol.svg?6vja50#icon-asohofrucol') format('svg');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+}
+i.icon {
+    /* use !important to prevent issues with browser extensions that change fonts */
+    font-family: 'icon-asohofrucol' !important;
+    speak: never;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    /* Better Font Rendering =========== */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+.i-ver-mas:before {
+    content: "\e900";
+}
+.i-ver-menos:before {
+    content: "\e901";
+}
+.i-like:before {
+    content: "\e902";
+}
+.i-youtube:before {
+    content: "\e903";
+}
+.i-facebook:before {
+    content: "\e904";
+}
+.i-twitter:before {
+    content: "\e905";
+}
+.i-e-mail:before {
+    content: "\e906";
+}
+.i-instagram:before {
+    content: "\e907";
+}
+.i-esp:before {
+    content: "\e908";
+}
+.i-eng:before {
+    content: "\e909";
+}
+.i-arrow-large-right:before {
+    content: "\e90a";
+}
+.i-arrow-large-left:before {
+   content: "\e901";
+}
+.i-arrow-right:before {
+    content: "\e90d";
+}
+.i-arrow-short-right:before {
+    content: "\e90c";
+}
+.i-arrow-left:before {
+    content: "\e90b";
+}
+.i-arrow-short-down:before {
+    content: "\e90e";
+}
+/* lineas */
+.bg-azul {
+    background-color: #01011a;
+}
+.bg-mostaza {
+    background-color: #FFB000;
+}
+.txt-blanco {
+    color: #ffffff;
+}
+.txt-verde {
+    color: #13CD34;
+}
+.txt-rojo {
+    color: #E81E4C;
+}
+.txt-morado {
+    color: #8C6DFF;
+}
+.txt-azulcielo {
+    color: #2FA5D9;
+}
+.txt-cian {
+    color: #00CE7B;
+}
+.c-linea-vert {
+    display: inline-block;
+    height: 15px;
+    width: 4px;
+}
+.c-linea-horz {
+    display: inline-block;
+    height: 4px;
+    width: 15px;
+}
+/*buttons*/
+.btn-circulo {
+    height: 40px;
+    margin: 10px;
+    width: 40px;
+}
+.btn-circulo a,
+.btn-circulo button {
+    border-radius: 50%;
+    display: inline-block;
+    height: 100%;
+    transition: all ease 0.2s;
+    width: 100%;
+	min-width:35px;
+}
+.btn-circulo a:hover {
+    text-decoration: none;
+}
+.btn-circulo a i {
+    font-size: 2.3rem;
+    font-weight: 700;
+}
+.btn-circulo-masmenos button {
+    position: relative;
+}
+.btn-circulo-masmenos button:before,
+.btn-circulo-masmenos button:after {
+    content: "";
+    display: inline-block;
+    position: absolute;
+    transition: all ease 0.2s;
+}
+.btn-circulo-masmenos button:before {
+    height: 8px;
+    left: calc(50% - 1px);
+    top: calc(50% - 4px);
+    width: 2px;
+}
+.btn-circulo-masmenos button:after {
+    height: 2px;
+    left: calc(50% - 4px);
+    top: calc(50% - 1px);
+    width: 8px;
+}
+.btn-circulo-masmenos button:hover:before,
+.btn-circulo-masmenos button:hover:after {
+    background-color: #ffffff;
+    transition: all ease 0.2s;
+}
+.btn-circulo-masmenos button.open:before {
+    background-color: #ffffff;
+    transform: rotate(270deg);
+}
+.btn-circulo-masmenos button.open:after {
+    background-color: #ffffff;
+    transform: rotate(360deg);
+}
+.btn-circulo-verde a,
+.btn-circulo-verde button {
+    background-color: transparent;
+    border: 2px solid #13CD34;
+    color: #13CD34;
+}
+.btn-circulo-verde button:before,
+.btn-circulo-verde button:after {
+    background-color: #13CD34;
+}
+.btn-circulo-verde a:hover,
+.btn-circulo-verde button:hover,
+.btn-circulo-verde button.open {
+    background-color: #13CD34;
+    color: #ffffff;
+}
+.btn-circulo-azul a,
+.btn-circulo-azul button {
+    background-color: transparent;
+    border: 2px solid #01D9BE;
+    color: #01D9BE;
+}
+.btn-circulo-azul button:before,
+.btn-circulo-azul button:after {
+    background-color: #01D9BE;
+}
+.btn-circulo-azul a:hover,
+.btn-circulo-azul button:hover,
+.btn-circulo-azul button.open {
+    background-color: #01D9BE;
+    color: #ffffff;
+}
+.btn-circulo-azulcielo a,
+.btn-circulo-azulcielo button {
+    background-color: transparent;
+    border: 2px solid #2FA5D9;
+    color: #2FA5D9;
+}
+.btn-circulo-azulcielo button:before,
+.btn-circulo-azulcielo button:after {
+    background-color: #2FA5D9;
+}
+.btn-circulo-azulcielo a:hover,
+.btn-circulo-azulcielo button:hover,
+.btn-circulo-azulcielo button.open {
+    background-color: #2FA5D9;
+    color: #ffffff;
+}
+.btn-circulo-mostaza a,
+.btn-circulo-mostaza button {
+    background-color: transparent;
+    border: 2px solid #FFB000;
+    color: #FFB000;
+}
+.btn-circulo-mostaza button:before,
+.btn-circulo-mostaza button:after {
+    background-color: #FFB000;
+}
+.btn-circulo-mostaza a:hover,
+.btn-circulo-mostaza button:hover,
+.btn-circulo-mostaza button.open {
+    background-color: #FFB000;
+    color: #ffffff;
+}
+.btn-circulo-amarillo a,
+.btn-circulo-amarillo button {
+    background-color: transparent;
+    border: 2px solid #FFCE00;
+    color: #FFCE00;
+}
+.btn-circulo-amarillo button:before,
+.btn-circulo-amarillo button:after {
+    background-color: #FFCE00;
+}
+.btn-circulo-amarillo a:hover,
+.btn-circulo-amarillo button:hover,
+.btn-circulo-amarillo button.open {
+    background-color: #FFCE00;
+    color: #ffffff;
+}
+.btn-circulo-morado a,
+.btn-circulo-morado button {
+    background-color: transparent;
+    border: 2px solid #8C6DFF;
+    color: #8C6DFF;
+}
+.btn-circulo-morado button:before,
+.btn-circulo-morado button:after {
+    background-color: #8C6DFF;
+}
+.btn-circulo-morado a:hover,
+.btn-circulo-morado button:hover,
+.btn-circulo-morado button.open  {
+    background-color: #8C6DFF;
+    color: #ffffff;
+}
+.btn-circulo-naranja a,
+.btn-circulo-naranja button {
+    background-color: transparent;
+    border: 2px solid #FF7C00;
+    color: #FF7C00;
+}
+.btn-circulo-naranja button:before,
+.btn-circulo-naranja button:after {
+    background-color: #FF7C00;
+}
+.btn-circulo-naranja a:hover,
+.btn-circulo-naranja button:hover,
+.btn-circulo-naranja button.open  {
+    background-color: #FF7C00;
+    color: #ffffff;
+}
+.btn-circulo-rojo a,
+.btn-circulo-rojo button {
+    background-color: transparent;
+    border: 2px solid #FF0000;
+    color: #FF0000;
+}
+.btn-circulo-rojo button:before,
+.btn-circulo-rojo button:after {
+    background-color: #FF0000;
+}
+.btn-circulo-rojo a:hover,
+.btn-circulo-rojo button:hover,
+.btn-circulo-rojo button.open {
+    background-color: #FF0000;
+    color: #ffffff;
+}
+.btn-circulo-cian a,
+.btn-circulo-cian button {
+    background-color: transparent;
+    border: 2px solid #00CE7B;
+    color: #00CE7B;
+}
+.btn-circulo-cian button:before,
+.btn-circulo-cian button:after {
+    background-color: #00CE7B;
+}
+.btn-circulo-cian a:hover,
+.btn-circulo-cian button:hover,
+.btn-circulo-cian button.open  {
+    background-color: #00CE7B;
+    color: #ffffff;
+}
+.btn-circulo-rosado a,
+.btn-circulo-rosado button {
+    background-color: transparent;
+    border: 2px solid #E81F4C;
+    color: #E81F4C;
+}
+.btn-circulo-rosado button:before,
+.btn-circulo-rosado button:after {
+    background-color: #E81F4C;
+}
+.btn-circulo-rosado a:hover,
+.btn-circulo-rosado button:hover,
+.btn-circulo-rosado button.open {
+    background-color: #E81F4C;
+    color: #ffffff;
+}
+.btn-circulo-negro a,
+.btn-circulo-negro button {
+    background-color: transparent;
+    border: 2px solid #000000;
+    color: #000000;
+}
+.btn-circulo-negro button:before,
+.btn-circulo-negro button:after {
+    background-color: #000000;
+}
+.btn-circulo-negro a:hover,
+.btn-circulo-negro button:hover,
+.btn-circulo-negro button.open {
+    background-color: #000000;
+    color: #ffffff;
+}
+.btn-rectangulo {
+    margin: 10px;
+}
+.btn-rectangulo a {
+    border-radius: 24px;
+    display: inline-block;
+    padding: 4px 80px;
+    position: relative;
+}
+.btn-rectangulo a:hover {
+    padding: 4px 60px;
+    text-decoration: none;
+}
+.btn-rectangulo a span {
+    font-size: 1.5rem;
+    font-weight: 500;
+    padding-right: 0;
+}
+.btn-rectangulo a:hover span {
+    padding-right: 40px;
+}
+.btn-rectangulo a i {
+    font-size: 2rem;
+    font-weight: 700;
+    position: absolute !important;
+    /*top: 23px !important;*/
+	bottom: 5px !important;
+    right: 30px !important;
+    transform: translateX(-40px);
+    opacity: 0;
+}
+.btn-rectangulo a:hover i {
+    transform: translateX(0);
+    opacity: 1;
+}
+.btn-rectangulo-azuloscuro a {
+    background-color: #0E0D5D;
+    color: #ffffff;
+}
+.btn-rectangulo-azul a {
+    background-color: #01D9BE;
+    color: #ffffff;
+}
+.btn-rectangulo-limon a {
+    background-color: #B4E800;
+    color: #ffffff;
+}
+.btn-rectangulo-mostaza a {
+    background-color: #FFB000;
+    color: #ffffff;
+}
+.btn-rectangulo-verde a {
+    background-color: #00B300;
+    color: #ffffff;
+}
+.btn-rectangulo-rojo a {
+    background-color: #FF0000;
+    color: #ffffff;
+}
+.btn-rectangulo-cian a {
+    background-color: #00CE7B;
+    color: #ffffff;
+}
+.btn-rectangulo-rosado a {
+    background-color: #E81F4C;
+    color: #ffffff;
+}
+.btn-rectangulo-papaya a {
+    background-color: #FF9700;
+    color: #ffffff;
+}
+.btn-rectangulo-invertido-azuloscuro a {
+    background-color: #ffffff;
+    color: #0E0D5D;
+}
+.btn-rectangulo-invertido-azuloscuro a:hover {
+    background-color: #0E0D5D;
+    color: #ffffff;
+}
+.btn-rectangulo-invertido-azul a {
+    background-color: #ffffff;
+    color: #01D9BE;
+}
+.btn-rectangulo-invertido-azul a:hover {
+    background-color: #01D9BE;
+    color: #ffffff;
+}
+.btn-rectangulo-invertido-azul2 a {
+    border: 1px solid transparent;
+    background-color: #ffffff;
+    color: #2FA5D9;
+}
+.btn-rectangulo-invertido-azul2 a:hover {
+    border: 1px solid #ffffff;
+    background-color: #2FA5D9;
+    color: #ffffff;
+}
+.btn-rectangulo-invertido-limon a {
+    background-color: #ffffff;
+    color:  #B4E800;
+}
+.btn-rectangulo-invertido-limon a:hover {
+    background-color: #B4E800;
+    color: #ffffff;
+}
+.btn-rectangulo-invertido-mostaza a {
+    background-color: #ffffff;
+    color: #FFB000;
+}
+.btn-rectangulo-invertido-mostaza a:hover {
+    background-color: #FFB000;
+    color: #ffffff;
+}
+.btn-rectangulo-invertido-verde a {
+    background-color: #ffffff;
+    color: #00B300;
+}
+.btn-rectangulo-invertido-verde a:hover {
+    background-color: #00B300;
+    color: #ffffff;
+}
+.btn-rectangulo-invertido-rojo a {
+    background-color: #ffffff;
+    color: #FF0000;
+}
+.btn-rectangulo-invertido-rojo a:hover {
+    background-color: #FF0000;
+    color: #ffffff;
+}
+.btn-rectangulo-invertido-cian a {
+    background-color: #ffffff;
+    color: #00CE7B;
+}
+.btn-rectangulo-invertido-cian a:hover {
+    background-color: #00CE7B;
+    color: #ffffff;
+}
+.btn-rectangulo-invertido-rosado a {
+    background-color: #ffffff;
+    color: #E81F4C;
+}
+.btn-rectangulo-invertido-rosado a:hover {
+    background-color: #E81F4C;
+    color: #ffffff;
+}
+.btn-rectangulo-invertido-papaya a {
+    background-color: #ffffff;
+    color: #FF9700;
+}
+.btn-rectangulo-invertido-papaya a:hover {
+    background-color: #FF9700;
+    color: #ffffff;
+}
+.btn-circulo-idioma {
+    margin: 10px 4px;
+}
+.btn-circulo-idioma button {
+    background-color: transparent;
+    border: 2px solid #8A959C;
+    color: #8A959C;
+}
+.btn-circulo-idioma button i {
+    font-size: 2.3rem;
+    line-height: 1;
+}
+.btn-circulo-idiomabn button {
+    background-color: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+}
+.btn-circulo-idiomabn button i, .btn-circulo-idiomabn2 button i {
+    font-size: 2.3rem;
+    line-height: 1;
+}
+.btn-circulo-idioma-verde button:hover,
+.btn-circulo-idioma-verde button.active,
+.c-idioma.esp .btn-circulo-idioma-verde:nth-child(1) button,
+.c-idioma.eng .btn-circulo-idioma-verde:nth-child(2) button {
+    border: 2px solid transparent;
+    background-color: #13CD34;
+    color: #ffffff;
+}
+.btn-circulo-idioma-blanco button:hover,
+.btn-circulo-idioma-blanco button.active,
+.c-idioma.esp .btn-circulo-idioma-verde:nth-child(1) button,
+.c-idioma.eng .btn-circulo-idioma-verde:nth-child(2) button {
+    border: 2px solid transparent;
+    background-color: #fff;
+    color: #13CD34;
+}
+.btn-circulo-idioma-blanco2 button:hover,
+.btn-circulo-idioma-blanco2 button.active,
+.c-idioma.esp .btn-circulo-idioma-verde:nth-child(1) button,
+.c-idioma.eng .btn-circulo-idioma-verde:nth-child(2) button {
+    border: 2px solid transparent;
+    background-color: #fff;
+    color: #01D9BE;
+}
+.btn-circulo-idioma-azul button:hover,
+.btn-circulo-idioma-azul button.active {
+    border: 2px solid transparent;
+    background-color: #01D9BE;
+    color: #ffffff;
+}
+.btn-circulo-idioma-mostaza button:hover,
+.btn-circulo-idioma-mostaza button.active {
+    border: 2px solid transparent;
+    background-color: #FFB000;
+    color: #ffffff;
+}
+.btn-circulo-solido {
+    height: 25px;
+    margin: 10px;
+    width: 25px;
+}
+.btn-circulo-solido button {
+    background-color: transparent;
+    border: none;
+    color: #000000;
+    display: inline-block;
+    height: 100%;
+    position: relative;
+    width: 100%;
+    z-index: 1;
+}
+.btn-circulo-solido button:before {
+    border-radius: 50%;
+    content: "";
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transition: all ease 0.2s;
+    width: 100%;
+    z-index: -1;
+}
+.btn-circulo-solido button:hover:before {
+    transform: scale(1.4);
+}
+.btn-circulo-solido button i {
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+.btn-circulo-solido-rojo button:before,
+.btn-arrow-rojo a:before {
+    background-color: #FF0000;
+}
+.btn-circulo-solido-mostaza button:before,
+.btn-arrow-mostaza a:before {
+    background-color: #FFB000;
+}
+.btn-circulo-solido-amarillo button:before,
+.btn-arrow-amarillo a:before {
+    background-color: #FFCE00;
+}
+.btn-circulo-solido-morado button:before,
+.btn-arrow-morado a:before {
+    background-color: #8C6DFF;
+}
+.btn-circulo-solido-naranja button:before,
+.btn-arrow-naranja a:before {
+    background-color: #FF7C00;
+}
+.btn-circulo-solido-cian button:before,
+.btn-arrow-cian a:before {
+    background-color: #00CE7B;
+}
+.btn-circulo-solido-cian2 button:before,
+.btn-arrow-cian2 a:before {
+    background-color: #05CAD0;
+}
+.btn-arrow-blanco a:before {
+    background-color: #ffffff;
+}
+.btn-arrow-azul a:before {
+    background-color: #01D9BE;
+}
+.btn-arrow-limon a:before {
+    background-color: #B4E800;
+}
+.btn-arrow-trabaje a:before {
+    background-color: #7ED320;
+}
+.btn-arrow-verde a:before {
+    background-color: #13CD34;
+}
+.btn-arrow-azulsuave a:before {
+    background-color: #5E98FF;
+}
+.btn-arrow-papaya a:before {
+    background-color: #FF9700;
+}
+.btn-arrow-azulcielo a:before {
+    background-color: #2FA5D9;
+}
+.btn-arrow-rosado a:before {
+    background-color: #E81F4C;
+}
+.btn-arrow {
+    margin: 10px;
+}
+.btn-arrow a {
+    display: inline-block;
+    position: relative;
+    z-index: 1;
+}
+.btn-arrow a:before {
+    border-radius: 50%;
+    content: "";
+    height: 25px;
+    position: absolute;
+    transform: scale(1);
+    transition: all ease 0.2s;
+    top: calc(50% - 15px);
+    width: 25px;
+    z-index: -1;
+}
+.btn-arrow a:hover {
+    text-decoration: none;
+}
+.btn-arrow a:hover:before {
+    transform: scale(1.8);
+    transition: all ease 0.2s;
+}
+.btn-arrow a i {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #000000;
+}
+.btn-arrow-right a:before {
+    right: 0;
+}
+.btn-arrow-left a:before {
+    left: 0;
+}
+.btn-like {
+    height: 40px;
+    overflow: hidden;
+    width: 40px;
+}
+.btn-like button {
+    background-color: transparent;
+    border: none;
+    display: inline-block;
+    height: 100%;
+    width: 100%;
+}
+.btn-like button img {
+    height: auto;
+    transform: translateY(0);
+    width: 100%;
+    transition: all ease 0s;
+}
+.btn-like button:hover img,
+.btn-like button.active img {
+    object-position: bottom;
+    transform: translateY(-40px);
+}
+/*boton agrandar*/
+.c-btnagrandar .btn-circulo button:hover,
+.c-btnagrandar .btn-circulo button.open,
+.c-btnagrandar .btn-circulo a:hover,
+.c-btnagrandar .btn-circulo a.open {
+    transform: scale(1.4);
+}
+.c-btnagrandar p {
+    margin-bottom: 0;
+    font-size: 1rem;
+    font-weight: 700;
+}
+/*componentes*/
+.c-paginador .arrow button {
+    background-color: transparent;
+    border: none;
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+.c-paginador .btn-circulo {
+    height: 35px;
+    width: 35px;
+}
+.c-paginador .btn-circulo button {
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+.c-paginador-amarillo .arrow button {
+    color: #FFCE00;
+}
+.c-paginador-morado .arrow button {
+    color: #6C60EA;
+}
+.c-paginador-rojo .arrow button {
+    color: #FF0000;
+}
+.c-paginador-rosado .arrow button {
+    color: #E81F4C;
+}
+.c-idioma {
+}

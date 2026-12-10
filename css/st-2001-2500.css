@@ -1,0 +1,75 @@
+@media (min-width: 2001px) and (max-width: 2500px){
+	.box-bnnr {
+		margin: 3px 0px;
+		padding: 20px 30px;
+	}
+	.p-mas{
+		display: none;
+	}
+	.pcmas{
+		display: block;
+		margin-left: 10%;
+	}
+	.titulosect span{
+		display: block;
+	}
+
+	.box-bnnr .hoja{
+		width: 20px;
+		top: -3px !important;
+	}
+	.box-bnnr h2{
+		display: inline-block;
+		font-size: 30px;
+		font-weight: 700;
+	}
+	.box-bnnr p{
+		position: relative;
+		font-size: 25px;
+		font-family: 'Noto Serif', serif;
+		font-style: italic;
+		width: 80%;
+		margin: 20px 0;
+		height: 160px;
+		overflow-y: auto;
+	}
+	/* eventos */
+	.tmorado {
+		color: #6C60EA;
+	}
+	.contaimgback {
+		left: 15%;
+		right: 15%;
+		max-width: 70%;
+		bottom: -16%;
+	}
+	/* fin eventos */
+	.ancwid {
+		display: block;
+		width: 70%;
+		margin: 0 auto;
+	}
+			.imgfoot span {
+    font-size: 45px;
+}
+	.imgfoot p {
+    font-size:70px;
+}
+	.espacio-foot {
+	padding: 148px;
+	display: block;
+}
+.ext {
+		background-color: #FFE500;;
+	}
+	.ext img{
+		content: url(../img/bannerextra1.jpg);
+	}
+	.pt2{
+		font-size:20px;
+		height: auto;
+	}
+	.box-amigos{
+		margin: 20px 0 20px 60px;
+	}
+}

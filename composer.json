@@ -1,0 +1,13 @@
+{
+    "name": "asohofrucol/web",
+    "type": "project",
+    "authors": [
+        {
+            "name": "Javier Cruz",
+            "email": "jcjavier@hotmail.com"
+        }
+    ],
+    "require": {
+        "phpoffice/phpspreadsheet": "^1.5"
+    }
+}

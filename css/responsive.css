@@ -1,0 +1,791 @@
+/* ================================================================= estilos responsive=========*/
+@media (max-width:767px){
+	.pc {
+		display: none !important;
+	}
+	.main-princ{
+		display: none;
+		padding: 0;
+	}
+	.mobil {
+		display: block;
+	}
+	.logo {
+		margin: 20px;
+		width: 240px;
+	}
+	
+	header .limobil .derc {
+		margin: 0px -12px 0 0;
+	} 
+	header .main-princ .derc a {
+		padding: 15px;
+	}
+
+	/* fin slider*/
+	.box-home1 {
+		width: 90%;
+		margin: 20px auto;
+		font-size: 23px;
+	}
+	.box-texto {
+		padding: 10px;
+	}
+	.titulo-home {
+		font-size: 20px;
+		display: inline-block;
+	}
+	.titulo-home span{
+		font-size: 14px;
+	}
+	.tet-art {
+		font-size: 15px;
+	}
+	/* bloque comunicaciones (Home) */
+	.box-gris {
+		padding: 50px 0 0;
+	}
+	.tet-art-gris {
+		font-size: 15px;
+	}
+	.centro {
+		margin: 30px auto;
+		width: 80%
+	}
+	.slidernoti {
+		margin-top: 20px;
+		width: 100%;
+	}
+	.boton3 span{
+		display: inline-block;
+		width: auto;
+	}
+	.boton3 span img{
+		width: 20px;
+	}
+
+	.b1 {
+		width: 95%;
+	}
+	.pc {
+		display: none;
+	}
+	
+	.tderech {
+		width: 90%;
+		text-align: center;
+		margin: 40px auto 10px;
+		display: block;
+	}
+	/* abc */
+
+	.abc1-foto {
+		height: 350px;
+	}
+	.box-blue {
+		top: 0px;
+		width: 100%;
+		padding: 30px;
+	}
+
+	/* cifras =================*/
+	.btreh {
+		text-align: center;
+		display: block;
+		float: none;
+		margin: 10px 10px 20px;
+	}
+
+	.bcifras {
+		margin: 0 auto;
+		width: 90%;
+	}
+	.ul-cifras{
+		width: 100%;
+	}
+	.ul-cifras li{
+		padding-bottom: 0px;
+	}
+	.ul-cifras li .cf{
+		font-size: 60px;
+		line-height: 1;
+		font-family: 'Droid Sans Bold';
+		padding: 0;
+		margin: 0 0  15px 0;
+		word-wrap: break-word;
+		height: 65px;
+		overflow: hidden;
+	}
+	.ul-cifras li span{
+		font-size:20px;
+		margin-bottom: 30px;
+	}
+	.box-fb {
+		text-align: center;
+	}
+	.texto-p br{
+		display: none;
+	}
+	.div-respons {
+		width: 100%;
+		overflow-x: scroll;
+	}
+	.item h2 {
+		font-size: 20px;
+	}
+	.item p {
+		font-size: 14px;
+		width: 250px;
+	}
+	.marglefrt {
+		display: block;
+		width: 86%;
+		margin: 0 auto;
+	}
+	.box-blue2 {
+		position: inherit;
+		width: 100%;
+		padding: 10px 30px 40px;
+		top: 0px;
+	}
+	.p80 {
+		width: 100%;
+	}
+	.conta1 {
+		height: 370px;
+		margin-top: -10%;
+		margin-bottom: -400px;
+	}
+	/* logos*/
+	.logos-miembros{
+		width: 90%;
+		margin:400px auto 30px; 
+	}
+	.qbr {
+		display: block;
+
+	}
+	.listMiembros{
+		border: 1px solid red;
+	}
+	.btreh {
+		border: 1px solid transparent;
+		text-align: center;
+		margin: 40px 0 20px;
+		display: block;
+	}
+	.circle {
+		display: block;
+		width: 100%;
+		height:auto;
+		border-radius: 50%;
+		border: 1px solid #CED2D4;
+		text-align: center;
+		transition: all 1s ease;
+	}
+	.circle img{
+		width: 85%;
+		margin: 30px auto;
+		vertical-align: 
+	}
+	.circle:hover {
+		opacity: 0.4;
+	}
+	.box-logoF {
+		text-align: center;
+		width: 100%;
+		padding: 50px 0;
+	}
+	.menuf {
+		border-left: none;
+		margin-left: 30px;
+	}
+	.ancho-Twitter {
+		text-align: center;
+	}
+	.listCont {
+		padding: 0;
+		margin: 30px;
+	}
+	.tcond{
+		display: block;
+		text-align: center;
+	}
+	.term{
+		padding-left: 0;
+	}
+	.box-ttwt {
+		padding: 60px 0;
+		width: 90%;
+	}
+	/* login*/
+	.formlogin input {
+		width: 90%;
+		padding: 12px 30px;
+		margin-bottom: 25px;
+		border: 0;
+	}
+	.box-menu {
+		background-color: #2C3F52;
+		padding-bottom: 40px;
+	}
+	.menu-boxing {
+		padding: 50px 5px 0 20px;
+	}
+	.submenu ul li {
+		display: inline-block;
+		padding: 10px 5px;
+		margin: 0 1px;
+	}
+	.p60{
+		width: 90%;
+	}
+	.mauto {
+		margin: 20px auto;
+	}
+	.mg2 {
+		margin-top: -20px;
+		margin-left: 20px;
+	}
+	.box-abc {
+		padding: 50px 20px;
+		height: 600px;
+	}
+	.abcmobil {
+		text-align: center;
+		display: block;
+		margin-bottom: -20px;
+	}
+	.abcmobil img{
+		display: block;
+		margin: 0 auto;
+	}
+	.tabcmobil h1 {
+		color: #CED2D4;
+		text-align: center;
+		font-family: 'Droid Sans Bold';
+		height: 70px;
+		font-size:20px;
+		color: #0095DB;
+		margin: 8px auto -10px;
+	}
+	.tabcmobil h2 {
+		text-align: center;
+		font-family: 'Droid Serif Italic';
+		font-size:16px;
+		color: #0A1D45;
+	}
+
+	.boxnorma {
+		margin: 90px 0 20px;
+	}
+	.img-pag-normatividad{
+		height: 305px;
+	}
+	/* Normatividad */
+	/*========================Interne Fedeseguridad =============*/
+	.submenu ul li{
+		display: block;
+		padding: 8px;
+		margin: 0 10px;
+		text-align: left;
+	}
+	.ojo{
+		margin: 35px 5px 20px;
+	}
+	.margenboxgris{
+		margin:0 auto;
+	}
+	.tet-art-gris{
+		margin:20px auto;
+	}
+	.img-prueba{
+		position: inherit;
+		width: 100%;
+	}
+	.steimg{
+		margin-top: -35px;
+	}
+	/* slider noto */
+	.cajaimg{
+		width: 100%;
+		height: 250px;
+		overflow: hidden;
+	}
+	.ctmob{
+		text-align: center;
+		display: block;
+		margin: 10px auto;
+	}
+	.bloq-azol{
+		width: 100%;
+	}
+
+	.hei{
+		height: 580px;
+	}
+	.palto-fd {
+		height: 230px;
+	}
+.content2 {
+    margin-top: 10px;
+    margin-left: 10%;
+    padding: 0;
+}
+.desdp img {
+    position: inherit;
+    display: block;
+    top: 0;
+    margin: 5px auto;
+}
+.desdp p {
+    width: 100%;
+    margin: 20px auto;
+    display: inline-block;
+}
+.texazul {
+	display: block;
+	margin: 20px auto;
+	text-align: center;
+	display: block;
+}
+.btprueba {
+	display: block;
+	margin: 0 auto;
+}
+.centro {
+		margin: 30px auto;
+		width: 80%
+		display: block;
+	}
+	.boxprinc {
+	margin:10px auto;
+    width: 150px;
+    height: 150px;
+    color: #fff;
+    font-size: 12px;
+}
+.btonbolet{
+	position: inherit; 
+	left: 0px;
+}
+}
+@media (min-width: 768px) and (max-width: 991px) {
+	.main-princ{
+		display: none;
+	}
+	.show {
+		display: block;
+	}
+	.ipad{
+		display: block !important;
+	}
+	.img-mob {
+		display: block !important;
+	}
+	.logo {
+		margin: 30px 5px;
+		width: 190px;
+	}
+	header .main-princ .derc {
+		margin: 5px 0;
+	}
+	header .main-princ .derc a {
+		padding: 15px;
+	}
+	.respon90 {
+		width: 90%;
+		margin: 10px auto 30px;
+	}
+	.spcmar {
+		margin-bottom: 50px;
+	}
+	.tderech{
+		text-align: center;
+	}
+
+	.boton3 span{
+		width:30px;
+		top: -2px;
+	}
+	.abc1-foto, .abc2-foto {
+		height: 450px;
+	}
+	.box-blue {
+		width: 90%;
+		background-color: #021D48;
+		padding: 20px 45px 45px 5%;
+		position: relative;
+		z-index: 2;
+	}
+	.box-blue .texto-p br{
+		display: none;
+	}
+	.btreh {
+		display: block;
+		float: right;
+		margin: 15px 5px 20px 10px;
+	}
+	.box-blue2 {
+		width: 50%;
+		padding: 10px 25px 25px 35px;
+		background-color: #243443;
+		position: absolute;
+		top: -60px;
+	}
+	.circle {
+		height: 100px;
+	}
+	.circle img {
+		width: 85%;
+		margin: 30px auto;
+	}
+	.ul-cifras li span {
+		font-size: 16px;
+		margin: 15px 0 8px;
+		height: 100px;
+		overflow: hidden;
+	}
+	.box-logoF {
+		text-align: center;
+		width: 100%;
+		padding: 50px 0;
+	}
+	.menuf {
+		border-left: none;
+		margin-left: 30px;
+	}
+	.tcond{
+		display: block;
+		text-align: center;
+	}
+	.term{
+		padding-left: 0;
+	}
+	.listCont {
+		padding: 0;
+		margin:  20px 70px;
+	}
+	.box-ttwt {
+		padding: 60px 0;
+		width: 90%;
+	}
+	.box-fb{
+		text-align: center;
+	}
+	.noipa {
+		display: none;
+		border: 1px solid red;
+	}
+	.ojo {
+    margin: 35px 5px 20px;
+}
+.hei{
+		height: 700px;
+	}
+	.palto-fd {
+		height: 400px;
+	}
+	.titulo-home {
+    width: 60%;
+    display: inline-block;
+    font-size: 18px;
+    margin: 45px 10px;
+}
+.box-abc {
+		padding: 50px 20px;
+		height: 380px;
+	}
+	.abcmobil {
+		text-align: center;
+		display: block;
+		margin-bottom: -20px;
+	}
+	.abcmobil img{
+		display: block;
+		margin: 0 auto;
+	}
+	.tabcmobil h1 {
+		color: #CED2D4;
+		text-align: center;
+		font-family: 'Droid Sans Bold';
+		height: 70px;
+		font-size:20px;
+		color: #0095DB;
+		margin: 8px auto -10px;
+	}
+	.tabcmobil h2 {
+		text-align: center;
+		font-family: 'Droid Serif Italic';
+		font-size:16px;
+		color: #0A1D45;
+	}
+	.formBt {
+    padding: 13px 15px;
+}
+.content2 {
+    margin-top: 10px;
+    margin-left: 10%;
+    padding: 0;
+}
+.texazul {
+	display: block;
+	margin: 20px auto;
+	text-align: center;
+	display: block;
+}
+.centro {
+		margin: 30px auto;
+		width: 80%
+		display: block;
+	}
+
+}
+@media (min-width: 992px) and (max-width: 1199px){
+	.logo {
+		margin: 37px 8;
+	}
+	header .main-princ {
+		font-size: 12px;
+		color: #012969;
+	}
+	header .main-princ li{
+		margin: 0 5px;
+	}
+	.titulo-home {
+		width: 65%;
+		display: inline-block;
+		font-size: 25px;
+		margin: 45px 8px;
+	}
+	.tet-art {
+		font-size: 13px;
+	}
+	.tet-art-gris {
+		font-size: 13px;
+	}
+	.respon90 {
+		font-size: 13px;
+	}
+	.box-blue {
+		width: 80%;
+		padding: 20px 45px 45px 10%;
+	}
+	.box-blue p br{
+		display: none;
+	}
+	.btreh {
+		margin: -80px 10px 20px;
+	}
+	.day-row > div h2 {
+		font-size: 18px;
+		margin: 40px auto;
+		width: 200px;
+	}
+	.box-blue2 {
+		width: 50%;
+		padding: 10px 25px 25px 60px;
+	}
+	.box-blue2 p{
+		display: block;
+		width: 80%;
+	}
+	.btreh {
+		display: block;
+		float: right;
+		margin: 50px 10px 20px;
+	}
+	.conta1 {
+		height: 400px;
+	}
+	.circle {
+		height:135px;
+	}
+	.circle img {
+		width: 85%;
+		margin: 40px auto;
+	}
+	.menuf li {
+		padding-top: 10px;
+	}
+	.menuf li a {
+		color: #fff;
+		font-size: 12px;
+	}
+	.listCont {
+		padding: 0;
+		margin: 87px 0px 0;
+	}
+	.listCont li {
+		padding-bottom: 13px;
+		font-size: 12px;
+	}
+	.box-fb p {
+		font-size: 13px;
+	}
+	.box-ttwt {
+		padding: 30px 0;
+		width: 200px;
+		height: 83px;
+		margin: 35px auto 15px;
+	}
+	.box-foot{
+		background: #243443;
+	}
+	.box-fb
+	{
+		text-align: center;
+	}
+	.term{
+		display: block;
+		/* menu completo=============================*/
+	}
+
+}
+@media (min-width: 1200px)and (max-width: 1300px){
+	header {
+		width: 100%;
+		margin: 0;
+		padding: 0;
+	}
+	.logo {
+		width: 250px;
+	}
+	header .main-princ {
+		font-size: 14px;
+	}
+	.anchogrande{
+		width: 80%;
+		display: block;
+		margin: 0 auto;
+	}
+
+	header .main-princ li {
+		margin: 0 8px;
+	}
+	.titulo-home {
+		font-size: 20px;
+		margin: 25px 8px;
+	}
+	.titulo-home span {
+		font-size: 18px;
+		margin-top: 5px;
+	}
+	.tet-art {
+		font-size: 13px;
+	}
+	.box-blue p br{
+		display: none;
+
+	}
+	.box-blue p {
+		width: 70%;
+	}
+	.btreh {
+		margin: -55px 10px 20px;
+	}
+	.box-blue2 {
+		width: 44%;
+		padding: 10px 25px 25px 70px;
+		background-color: #243443;
+		position: absolute;
+		top: -60px;
+	}
+	.box-blue2 p{
+		display: block;
+		margin-bottom: 30%;
+	}
+	.conta1 {
+		height: 420px;
+	}
+	.box-foot{
+		background-color: #021D48;
+	}
+	/* menu completo=============================*/
+}
+@media (min-width: 1600px) and (max-width: 2499px){
+	header {
+		width: 100%;
+		margin: 0;
+		padding: 0;
+	}
+	.logo {
+		width: 320px;
+	}
+	header .main-princ {
+		font-size: 20px;
+		color: #012969;
+	}
+	.anchogrande{
+		width: 95%;
+		display: block;
+		margin: 0 auto;
+	}
+	header .main-princ li {
+		margin: 0 8px;
+	}
+
+
+	/* menu completo=============================*/
+}
+
+@media (min-width: 2500px) and (max-width: 2999px){
+	.container-fluid {
+		width: 80% !important;
+		margin: 0 auto;
+	}
+	
+	header {
+		width: 100%;
+		margin: 0;
+		padding: 0;
+	}
+	.logo {
+		width:350px;
+	}
+	header .main-princ {
+		font-size: 26px;
+		color: #012969;
+	}
+	.anchogrande{
+		width: 95%;
+		display: block;
+		margin: 0 auto;
+	}
+	header .main-princ li {
+		margin: 0 18px;
+	}
+
+	/* menu completo=============================*/
+}
+
+@media (min-width: 3000px){
+	.container-fluid {
+		width: 80% !important;
+		margin: 0 auto;
+	}
+	
+	header {
+		width: 100%;
+		margin: 0;
+		padding: 0;
+	}
+	.logo {
+		width:380px;
+	}
+	header .main-princ {
+		font-size: 28px;
+		color: #012969;
+	}
+	.anchogrande{
+		width: 95%;
+		display: block;
+		margin: 0 auto;
+	}
+	header .main-princ li {
+		margin: 0 24px;
+	}
+
+
+	/* menu completo=============================*/
+}

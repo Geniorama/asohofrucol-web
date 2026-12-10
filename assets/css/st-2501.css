@@ -1,0 +1,56 @@
+@media (min-width: 2501px){
+	.b-width85{
+		width: 100%;
+	}
+	/* generales */
+	.box-bnnr p {
+		font-size: 24px;
+		width: 60%;
+		margin: 20px 0;
+		height: 180px;
+		overflow-y: auto;
+	}
+	.ext img{
+		content: url(../img/bannerextra1.jpg);
+	}
+	.ancwid {
+		display: block;
+		width: 80%;
+		margin: 0 auto;
+	}
+	.contaimgback {
+		left: 23%;
+		right: 23%;
+		max-width: 56%;
+		bottom: -16%;
+	}
+	.anc85{
+		width: 100%;
+	}
+	.espacInt3{
+		padding: 8px;
+	}
+	.p-mas{
+		display: none;
+	}
+	.pcmas{
+		display: block;
+		margin-left: 10%;
+	}
+	.pt2{
+		font-size:24px;
+		height: auto;
+	}
+	/*quienes somos */
+	.anchogrande{
+		max-width: 1600px;
+	}
+	/* CONTACTOP */
+	.contactomb{
+		content: url(../img/contacto/banner-extra-contacto.png);
+	}
+	/* TRABAJE CON NOSOTROS */
+	.trabajemb{
+		content: url(../img/contacto/banner-extra-trabaje.png);
+	}
+}

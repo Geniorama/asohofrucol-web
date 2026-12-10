@@ -1,0 +1,132 @@
+@media (min-width: 1600px) and (max-width: 2000px){
+	.box {
+		width: 80px; 
+	}
+	.container-2{
+		width: 80px;
+	}
+	.lisup li {
+		margin: 0 1px;
+	}
+	.pse, .lg  {
+		padding: 2px 5px;
+		font-size: 14px;
+	}
+	.box-bnnr {
+		margin: 3px 0px;
+		padding: 20px 30px;
+	}
+	.box-bnnr .hoja{
+		width: 15px;
+		top: -4px !important;
+	}
+	.box-bnnr h2{
+		display: inline-block;
+		font-size: 24px;
+		font-weight: 700;
+	}
+	.box-bnnr p{
+		position: relative;
+		font-size: 18px;
+		font-family: 'Noto Serif', serif;
+		font-style: italic;
+		width: 80%;
+		margin: 20px 0;
+		height: 120px;
+		overflow-y: auto;
+	}
+	.ext {
+		background-color: #FFE500;;
+	}
+	.ext img{
+		content: url(../img/bannerextra1.jpg);
+	}
+
+.contaimgback {
+    display: block;
+    position: absolute;
+    left: 15%;
+    right: 15%;
+    max-width: 70%;
+    bottom: -16%;
+}
+	.img-back{
+		width: 100%;
+	}
+	/* eventos */
+	.tmorado {
+		color: #6C60EA;
+	}
+	
+	/* fin eventos */
+	.ancwid {
+		display: block;
+		width: 80%;
+		margin: 0 auto;
+	}
+	/* revista */
+	.rRoja {
+		position: absolute;
+		z-index: 1;
+		bottom: 97px;
+		left: 23%;
+		right: 23%;
+	}
+	.padin-revista{
+		padding: 0 10px;
+	}
+	.edicion {
+		font-family: 'Roboto Condensed', sans-serif;
+		font-size: 71px;
+		color: #FF0000;
+		font-weight: 700;
+	}
+	.rojo{
+		color: #FF0000;
+	}
+	.pt2{
+		font-size: 17px;
+		width: 90%;
+		margin: 20px 0;
+		height: 100px;
+		overflow-y: auto;
+	}
+	.tit2 {
+		font-family: 'Noto Serif', serif;
+		font-weight: 700;
+		font-size: 24px;
+		font-style: italic;
+		line-height: 1;
+		margin: 20px 0;
+	}
+	.box-revista-roja{
+		padding: 80px 20px;
+	}
+	.sliderRevistaRoja {
+		margin-top: -220px;
+	}
+	.sliderRevistaRoja .slick-arrow {
+		width: 49px;
+		height: 49px;
+		top: 82s%;
+		z-index: 3;
+	}
+	.sliderRevistaRoja .slick-prev {
+		left: 90%;
+		background-image: url(../img/nextR.png);
+		background-size: 49px;
+
+	}
+	.sliderRevistaRoja .slick-next {
+		right: 1%;
+		background-image: url(../img/prevR.png);
+		background-size: 49px;
+	}
+	.imgbr-r{
+		width: 50%;
+	}
+	.box-amigos{
+		margin:10px;
+	}
+
+}

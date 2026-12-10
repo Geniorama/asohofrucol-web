@@ -1,0 +1,124 @@
+@media (min-width: 992px) and (max-width: 1024px){
+.titulosect h2 {
+    font-size: 30px;
+}
+.titulosect h2 span {
+    font-size: 24px;
+}
+	.iconlg {
+		width: 40%;
+		margin-right: 5px;
+		display: inline-block;
+	}
+	.box {
+		width: 80px; 
+	}
+	.box-bnnr {
+		display: block;
+		margin: 3px 0px;
+		padding: 43px 10px 10px 20px;
+	}
+	.box-bnnr h2 {
+		font-size: 16px;
+	}
+	.box-bnnr p { 
+		height: 100px;
+	}
+
+	.container-2{
+		width: 80px;
+	}
+	.lisup li {
+		margin: 0 1px;
+	}
+	.pse, .lg  {
+		padding: 2px 5px;
+		font-size: 14px;
+	}
+	.titu {
+		display: inline-block;
+		font-weight: 500;
+		font-size: 25px;
+	}
+	/* eventos */
+	.tmorado {
+		color: #6C60EA;
+	}
+	.contaimgback {
+		bottom: -17%;
+	}
+	.slidereventos .slick-arrow {
+		width: 40px;
+		height: 40px;
+	}
+	.slidereventos .slick-prev {
+		background-size: 40px;
+
+	}
+	.slidereventos .slick-next {
+		background-size: 40px;
+	}
+	/* fin eventos */
+	.ancwid {
+		display: block;
+		width: 90%;
+		margin: 0 auto;
+	}
+	/* revista */
+	.sliderRevistaRoja .slick-arrow {
+		top: 450px;
+	}
+	.espacio {
+		padding: 20px;
+	}
+	.tbaner p{
+		font-size: 18px;
+	}
+	.imgfoot span {
+		font-size: 20px;
+	}
+	.imgfoot p {
+		font-size:42px;
+	}
+	.espacio-foot {
+		padding: 55px;
+		display: block;
+	}
+	.pt2mobil {
+		font-size: 17px;
+		width: 100%;
+		margin: -20px 0 20px;
+		height: 100px;
+		overflow-y: auto;
+	}
+	.text-cir {
+		font-size: 20px;
+	}
+	.imgbr-r {
+		width: 62%;
+		/* fin revista*/
+	}
+
+	.sliderRevistaRoja .slick-arrow {
+		width: 40px;
+		height: 40px;
+	}
+	.sliderRevistaRoja .slick-prev {
+		background-size: 40px;
+
+	}
+	.sliderRevistaRoja .slick-next {
+		background-size: 40px;
+	}
+	.bolx-mag br{
+		display: none;
+	}
+	.bolx-mag img{
+		font-size: 26px;
+	}
+
+.box-amigos {
+    margin-left: 40px;
+    width: 100%;
+}
+}

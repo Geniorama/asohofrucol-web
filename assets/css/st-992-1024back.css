@@ -1,0 +1,181 @@
+@media (min-width: 992px) and (max-width: 1024px){
+	/*generales */
+	.b-height60{
+		display: block;
+		padding:30PX; 
+	}
+	.b-width85{
+		width: 100%;
+	}
+	.b-width70{
+		width:80%;
+	}
+	/* ========= fin generales */  
+	.iconlg {
+		width: 40%;
+		margin-right: 5px;
+		display: inline-block;
+	}
+	/* Nav header menu-sup*/
+	.box{ 
+		width: 80px;
+	}
+	.pse, .lg  {
+		padding: 2px 5px;
+		font-size: 14px;
+	}
+	/* =================Fin Nav header menu-sup*/
+	/* titulos home */
+	.titulosect h2 {
+		font-size: 30px;
+	}
+	.titulosect h2 span {
+		font-size: 24px;
+	}
+	/* Fin titulos home */
+	/* HOME -BQ1 (Banner - 3cajas)*/
+	.box-bnnr {
+		display: block;
+		margin: 3px 0px;
+		padding: 43px 10px 10px 20px;
+	}
+	.box-bnnr h2 {
+		font-size: 16px;
+	}
+	.box-bnnr p { 
+		height: 100px;
+	}
+	/* =====================Fin HOME -BQ1 (Banner - 3cajas)*/
+	.container-2{
+		width: 80px;
+	}
+	.lisup li {
+		margin: 0 1px;
+	}
+	
+	.titu {
+		display: inline-block;
+		font-weight: 500;
+		font-size: 25px;
+	}
+	/* eventos */
+	.tmorado {
+		color: #6C60EA;
+	}
+	.contaimgback {
+		bottom: -17%;
+	}
+	.slidereventos .slick-arrow {
+		width: 40px;
+		height: 40px;
+	}
+	.slidereventos .slick-prev {
+		background-size: 40px;
+
+	}
+	.slidereventos .slick-next {
+		background-size: 40px;
+	}
+    .pt2{
+		width: 100%;
+        height: auto;
+	}
+	/* fin eventos */
+	.ancwid {
+		display: block;
+		width: 90%;
+		margin: 0 auto;
+	}
+	/* revista */
+	.sliderRevistaRoja .slick-arrow {
+		top: 450px;
+	}
+	.espacio {
+		padding: 20px;
+	}
+	.tbaner p{
+		font-size: 18px;
+	}
+	.imgfoot span {
+		font-size: 20px;
+	}
+	.imgfoot p {
+		font-size:42px;
+	}
+	.espacio-foot {
+		padding: 55px;
+		display: block;
+	}
+	.pt2mobil {
+		font-size: 17px;
+		width: 100%;
+		margin: -20px 0 20px;
+		height: 100px;
+		overflow-y: auto;
+	}
+	.text-cir {
+		font-size: 20px;
+	}
+	.imgbr-r {
+		width: 62%;
+		/* fin revista*/
+	}
+	.sliderRevistaRoja .slick-arrow {
+		width: 40px;
+		height: 40px;
+	}
+	.sliderRevistaRoja .slick-prev {
+		background-size: 40px;
+
+	}
+	.sliderRevistaRoja .slick-next {
+		background-size: 40px;
+	}
+	.boton1 {
+	width: 130px;
+}
+	.bolx-mag br{
+		display: none;
+	}
+	.bolx-mag img{
+		font-size: 26px;
+	}
+	.box-amigos {
+		margin-left: 40px;
+		width: 100%;
+	}
+	.height992{
+		border: 1px solid #fff;
+		display: block;
+		padding: 20px;
+	}
+	/* fin de revista */
+	.intitulo h2 {
+    font-size: 38px;
+    width: 78%;
+}
+.intitulo img{
+    width: 18%;
+}
+.imgqsback3 {
+    position: absolute;
+    top:-50px;
+    right: -80px;
+    z-index: -1;
+}
+/* PNFH */
+.verd2 {
+		font-size: 14px;
+		display: block;
+		height: 80px;
+	}
+	.submenuint {
+    font-size: 14px;
+    height: 90px;
+}
+/* menu */
+.sub-box p{
+		font-size: 13px;
+	}
+
+}

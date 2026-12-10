@@ -1,0 +1,689 @@
+@media screen and (max-width: 800px) {
+	body{
+		padding-top:50px;
+	}
+	.menu-sup {
+		top: 0;
+		position: fixed;
+		margin-top: 0;
+		z-index: 9;
+	}
+	.lisup{
+		display: none;
+	}
+	.icon-menu {
+		margin-top: 10px;
+	}
+	.icon-menu .text-m2{
+		display: none;
+	}
+	.logo {
+		width: 230px;
+	}
+	.menuprin {
+		display: none;
+	}
+	.manzana{
+		width: 45px;
+	}
+	.nav-icon {
+		margin:.5em .7em;
+		width: 22px;
+		position: inherit;
+	}
+}
+@media (max-width:767px){
+	/* general-bloque titulo superior ======================== */
+	body{
+		padding-top:90px;
+	}
+    .pc{
+		display: none;
+	}
+	.mobil{
+		display: block;
+	}
+	.b-height30{
+		padding: 10px;
+	}
+	.b-width85{
+		width: 100%;
+	}
+	.b-width80{
+		width: 100%;
+	}
+	.b-width90, .b-width60, .b-width70, .b-width40{
+		width: 100%;
+	}
+	.b-height45{
+		padding: 20px;
+	}
+	.b-height60{
+		padding: 30px;
+	}
+	.b-height30, .b-height20{
+		padding: 15px;
+	}
+	.b-height15{
+		padding: 10px;
+	}
+	/* Home */
+	.box-titulo{
+		background-image: none;
+		text-align: left;
+		padding: 0;
+		height: auto;
+	}
+	.ttlo [class*="col-"] {
+		padding: 0;
+		margin: 0;
+	}
+	.iconlg {
+		display: none;
+	}
+	.titu {
+		margin: 0 20px 20px;
+		text-align: center;
+		font-size: 24px;
+		text-align: center;
+		top: 10px;
+	}
+	.titu span{
+		top:10px;
+	}
+	/* ========== Fin Menú  */
+	/* HOME -BQ1 (Banner - 3cajas)*/
+	.box-bnnr{
+		padding: 20px;
+	}
+	.box-bnnr .hoja{
+		display: inline-block;
+		width: 18px;
+		bottom: 2px;
+	}
+	.box-bnnr h2{
+		font-size: 16px;
+		display: inline-block;
+	}
+	.box-bnnr p{
+		width: 100%;
+	}
+	.box-bnnr.active{
+		background: #fff;
+	}
+	.box-bnnr .btn-arrow {
+		margin: 0;
+	}
+	.act1.active img{
+		content: url(assets/img/iconHoja-v.svg);
+	}
+	.act1.active .line{
+		background: #00c200;
+	}
+	.act2.active img{
+		content: url(assets/img/iconHoja-A.svg);
+	}
+	.act2.active .line{
+		background: #ffe200;
+	}
+	.act3.active img{
+		content: url(assets/img/iconHoja-M.svg);
+	}
+	.act3.active .line{
+		background: #ffb000;
+	}
+	.sliderbanner{
+		display: block;
+	}
+	/* fin dots */
+	/* HOME -BQ2 (Afiliese - ultimo día) */
+	.box-couta{
+		margin-top: 30px;
+		display: block;
+	}
+	.box-couta .textoC .primer{
+		font-size:20px;
+	}
+	.box-couta .textoC .primer span{
+		top:5px;
+		font-size:40px;
+	}
+	.box-couta .textoC .segundo{
+		margin-top: -18px;
+		font-size:27px;
+	}
+	.box-couta .textoC .tercer{
+		margin-top: -20px;
+		font-size:15.5px;
+	}
+	.box-couta .imgCuota {
+		position: absolute;
+		top: 0;
+		width: 120px;
+		margin-top: 30px;
+	}
+	.box-imagen img{
+		width: 100%;
+	}
+	/* ========== FIn HOME -BQ2 (Afiliese - ultimo día) */
+	/* HOME -BQ3 (Afiliese - ultimo día) */
+	.titulosect img {
+		bottom: 30px;
+		width: 85px;
+	}
+	.titulosect h2 {
+		width: 60%;
+		font-size: 38px;
+	}
+	.titulosect h2 span {
+		font-size: 30px;
+		display: block;
+	}
+	.tmms {
+		margin-bottom:  0px;
+	}
+	.tmotr{
+		margin-bottom: 58px;
+	}
+	.otrot {
+		margin-bottom:  30px;
+	}
+	/* noti */
+	.box-2do .t2 {
+		height: auto;
+		width: 70%;
+		line-height: 1.7;
+		display: block;
+		font-size: 14px;
+	}
+	.box-2do a{
+		float: none;
+		margin-top: 10px;
+		display: block;
+	}
+	.sliderverde{
+		display: block;
+	}
+	.box-vd img{
+		margin: 0 auto;
+		display: block;
+	}
+	.mobil {
+		display: block;
+	}
+	.tmorado {
+		color: #6C60EA;
+	}
+	.baGris {
+		margin:0 0 0px;
+		padding: 20px 30px;
+		width: 100%;
+		height: auto;
+	}
+	.slidereventos .slick-dots{
+		display: block;
+	}
+	.slidereventos .slick-arrow {
+		display: none !important;
+		border: 1px solid red !important;
+	}
+	/* eventos */
+	.contaimgback {
+		display: none;
+	}
+	.baGris {
+		padding: 30px;
+		height: auto;
+	}
+	.baGris .lugar {
+		font-size: 14px;
+		margin-bottom: 20px;
+	}
+	.baGris .descripcion{
+		font-size: 18px;
+		width: 100%;
+		padding-right: 10px;
+		height: 130px;
+		overflow-y: auto;
+	}
+	.datos {
+		list-style: none;
+	}
+	.datos li{
+		font-size: 18px;
+		font-family: 'Roboto', sans-serif;
+		font-weight: 700;
+	}
+	.datos li img{
+		display: inline-block;
+		width: 21px;
+		border: 1px solid transparent;
+		padding: 2px;
+		bottom: 1px;
+	}
+	/* fin eventos */
+	.roja{
+		padding: 0 30px;
+	}
+	.tit2, .pt2 {
+		display: none;
+	}
+	.roja {
+		text-align: center;
+	}
+	.roja .rRoja{
+		text-align: center;
+		content: url(../img/revista.png);
+		margin-top: 20px;
+	}
+	.roja-mobil{
+		margin: 0 auto;
+		text-align: center;
+	}
+	.roja-mobil a{
+		display: block;
+		padding: 10px 0;
+	}
+	.roja-mobil a img{
+		display: block;
+		margin: 0 auto;
+		text-align: center;
+	}
+	.tbaner p{
+		text-align: center;
+		font-size: 18px;
+	}
+	.boton1 {
+		width: 180px;
+	}
+	.bannerpulibicidad {
+		content: url(../img/banner_pauta_home_afiliese_asohofrucol-moviles1.png);
+	}
+	.box-imgEst {
+		width: auto;
+		height: 125px;
+		padding:10px;
+		overflow: hidden;
+	}
+	.estadist p {
+		font-size: 20px;
+		margin: 10px 0 0;
+	}
+	.estadist span {
+		font-size: 14px;
+		height: 100px;
+		display: block;
+	}
+	.sliderbatidos, .sliderfrutas{
+		display: block;
+	}
+	/* logos */
+	.carousel-indicators {
+		bottom: -270px;
+	}
+	.margenslider{
+		display: block;
+		margin-bottom: 60px;
+	}
+	.Certifications {
+		width: 100%;
+		display: block;
+		margin: 0 auto;
+	}
+	.alingmobil h2{
+		text-align: center;
+		width: 100%;
+	}
+	/* pre foot */
+	.box-texto-foot{
+		z-index: 3;
+		right: 15%;
+		left: 15%;
+	}
+	.imgfoot {
+		padding-bottom: 1px;
+	}
+	.imgfoot span {
+		font-size: 20px;
+	}
+	.imgfoot p {
+		font-size: 30px;
+	}
+	.boton2 {
+		display: block;
+		margin: 0 auto;
+	}
+	.boton2 img {
+		position: inherit;
+		text-align: center;
+		display: block;
+		width: 100px;
+		margin: 0 auto;
+	}
+	.img-fot {
+		float: left;
+		margin-left: -60px;
+	}
+	.espacio-foot {
+		padding: 120px;
+	}
+	.box-foot{
+		padding: 30px 0px;
+	}
+	.logo-footer{
+		text-align: center;
+	}
+	.logo-footer br {
+		display: block;
+	}
+	.litfooot li{
+		text-align: left;
+		display: block;
+	}
+	.litfooot .dere {
+		float: left;
+		text-align: left;
+	}
+	.litfooot .dere span {
+		text-align: left;
+	}
+	.pt2mobil{
+		display: block;
+		font-size: 17px;
+		width: 100%;
+		margin: 30px 0;
+		height: auto;
+	}
+	.box-icontec{
+		margin: 20px 0;
+	}
+	.back-imgboot{
+		content: url(../img/banner2-mobil.jpg);
+	}
+	.ttGrand h2 {
+		font-size:35px;
+		font-weight: 700;
+	}
+	.anc85{
+		width: 100%;
+	}
+	.bloq-sup{
+		margin: 0;
+		padding: 0;
+	}
+	.rectborder{
+		padding: 10px 0;
+	}
+	.ttGrand p {
+		font-size: 18px;
+		font-weight: 500;
+		margin: 20px 0;
+		text-align: left;
+	}
+	.cabproy {
+		content: url(../img/proyectos/slidermobil.jpg);
+	}
+	.pint80 {
+		width: 94%;
+	}
+	.textparrafo {
+		width:95%;
+		margin: 0 auto;
+		padding: 15px 0;
+	}
+	.img1py, .imgprograma-desarrollo .img-01py{
+		display: none;
+		position: inherit;
+	}
+	.pint94 {
+		width: 100%;
+	}
+	.t70 {
+		width: 100%;
+	}
+	.boxtext-slider{
+		padding: 0 20px;
+		/*height: 900px;*/
+		overflow: hidden;
+	}
+	.box-listpy {
+		text-align: center;
+		padding: 5px 0 30px;
+		margin-bottom: 4px;
+		border-bottom: 1px solid #83929B;
+	}
+	.box-listpy img{
+		display: block;
+		margin: 0 auto;
+		border: 1px solid #fff;
+	}
+	.box-listpy p {
+		padding: 2px;
+		margin: -15px 0 -10px;
+		font-size: 21px;
+	}
+	.borderpp {
+		display: block;
+		margin: -10px auto 20px;
+		width: 70px;
+		height: 10px;
+	}
+	.imgprograma-comercio {
+		position: relative;
+		margin-left: 0%;
+	}
+	.imgprograma-comercio .img1py {
+		position: inherit;
+		left:0%;
+		top: 0%;
+	}
+	/* INTERNAS */
+	.submenuint{
+		font-size: 14px;
+	}
+	/* Titulo interna */
+	.box-titulo {
+		background: none;
+		padding: 0;
+	}
+	.ttGrand h2 {
+		font-size: 35px;
+		font-weight: 700;
+	}
+	.ttGrand p {
+		font-size: 18px;
+		font-weight: 500;
+		margin: 20px 0;
+		text-align: left;
+	}
+	.intitulo img {
+		width: 16%;
+	}
+	.intitulo h2 {
+		display: inline-block;
+		width: 78%;
+		font-size: 30px;
+		margin: 0 0 0 10px;
+		padding: 0;
+		line-height: 1.2;
+	}
+	.subtInt h2 {
+		font-size: 16px;
+	}
+	/* Fin Titulo interna */
+	/* QUIENES SOMOS */
+	.siderqs {
+		content: url(../img/quieneSomos/bslidermobil.jpg);
+	}
+	.btonIntcp {
+		float: right;
+	}
+	.imgqsback, .imgqsback2, .imgqsback3 {
+		display: none;
+	}
+	.tablejunta thead th {
+		font-size: 20px;
+	}
+	.box-grisprueba {
+		background-color: #E4E4E4;
+		width: 100%;
+		height:auto;
+		padding: 25px 20px;
+	}
+	.btonIntes{
+		float: right;
+	}
+	.tlf {
+		width: 95%;
+		height: 110px;
+		display: block;
+		margin: 0 auto;
+	}
+	.box-ttab p{
+		font-size: 20px;
+		margin: 20px auto;
+	}
+	.indicadores {
+		bottom: -100px;
+	}
+	/* bloque verder (politica)*/
+	.imgBackpolit {
+		width: 100%;
+		height: 400px;
+	}
+	/* collapse quienes somos*/
+	.textgrandcollp img{
+		display: none;
+	}
+	.linkaqui > a:after {
+		font-size: 17px;
+		width: 40px;
+		height:40px;
+		padding: 8px;
+	}
+	.Pgrandcollp {
+		font-size: 14px;
+	}
+	/* organigrama */
+	.tblpills li a {
+		font-size: 20px;
+		height: 60PX;
+	}
+	.dbcont{
+		text-align: center;
+	}
+	.dbcont img{
+		text-align: center;
+		margin: 0 auto;
+	}
+	/* proyectos */
+	.form-int .buscador{
+		width: 90%;
+	}
+	.form-int .btbusca {
+		width: 46px;
+		height: 46px;
+		padding: 4px;
+	}
+	/* PNFH */
+	.bpnfh {
+		content: url(../img/pnfh/baner-pnfh-mobil.jpg);
+	}
+	.img1pypmfh{
+		display: none;
+	}
+	.box-mapa{
+		display: none;
+	}
+	.verd2 {
+		font-size: 14px;
+		display: block;
+		height: 80px;
+	}
+	.tabladatos01 {
+		width: 1000px;
+	}
+	/* LEY DE TRANSPARECIAS */
+	.bley-t {
+		content: url(../img/ley-t/baner-ley-t-mobil.png);
+	}
+	/* ley de transparencia */
+	.margen-ley-t{
+		margin-left: 0;
+	}
+	/* LOS AMISGOS */
+	.amigosmb{
+		content: url(../img/amigos/banner-mobil.png);
+	}
+	.c-coll .contenido {
+		display: block;
+	}
+	.box-centermb{
+		text-align: center;
+	}
+	/* CONTACTOP */
+	.contactomb{
+		content: url(../img/contacto/banner-mobil-contacto.png);
+	}
+	/* TRABAJE CON NOSOTROS */
+	.trabajemb{
+		content: url(../img/contacto/banner-mobil-trabaje.png);
+	}
+	/* LOGING */
+	.menu-sup-login{
+		width: 100%;
+		top: 0;
+		position: fixed;
+		margin-top: 0;
+		z-index: 9;
+	}
+	.fonrloging{
+		width: 100%;
+	}
+	.text-red-contra{
+		font-size: 14px;
+	}
+	/* menu */
+	.col-box {
+		flex: 1 0 50%;
+		margin: 0px;
+		display: block;
+		height: auto;
+		align-items: center;
+	}
+	.box-menu-colores p{
+		font-size: 14px;
+	}
+	.bafilie .ttalili{
+		font-size: 14px;
+		color: #fff;
+	}
+	.sub-box p{
+		display: inline-block;
+		font-size: 18px;
+		margin: 0 30px;
+	}
+	.sub-box {
+		text-align: left;
+	}
+	.sub-box img{
+		width: 25%;
+	}
+	.pse-menu-comp a, .login-menu-comp a{
+		width: 100%;
+		display: block !important;
+		text-align: center;
+	}
+	.texto-foot-menu p, .texto-foot-menu2 p, .redes-menu-cpmt{
+		width: 90%;
+		margin: 15px auto;
+		display: block;
+	}
+	.ir-arriba {
+		bottom:20px;
+		right:10px;
+	}
+	.ir-arriba img{
+		width: 30px;
+	}
+}

@@ -1,0 +1,33 @@
+@media (min-width: 2501px){
+	.ext img{
+		content: url(../img/bannerextra1.jpg);
+	}
+	.ancwid {
+    display: block;
+    width: 80%;
+    margin: 0 auto;
+}
+	.contaimgback {
+		left: 23%;
+		right: 23%;
+		max-width: 56%;
+		bottom: -16%;
+	}
+	.anc85{
+		width: 100%;
+	}
+	.espacInt3{
+		padding: 8px;
+	}
+.p-mas{
+		display: none;
+	}
+	.pcmas{
+		display: block;
+		margin-left: 10%;
+	}
+	.pt2{
+		font-size:24px;
+		height: auto;
+	}
+}

@@ -1,0 +1,250 @@
+@media (min-width: 768px) and (max-width: 991px) {
+	body{
+		padding-top:100px;
+	}
+	.menu-sup {
+		width: 100%;
+		top: 0;
+		position: fixed;
+		margin-top: 0;
+		z-index: 9;
+	}
+	.lisup{
+		display: none;
+	}
+	.icon-menu {
+		margin-top: 20px;
+	}
+	.icon-menu span{
+		display: none;
+	}
+	.logo {
+		width: 350px;
+	}
+	.menuprin {
+		display: none;
+	}
+
+	/* couta */
+
+	.box-couta .textoC{
+		margin: 0 1px;
+	}
+	.box-couta .textoC .primer{
+		font-size:15px;
+	}
+	.box-couta .textoC .primer span{
+		top:0px;
+		margin: 0 5px;
+		font-size:40px;
+	}
+	.box-couta .textoC .segundo{
+		margin-top: -20px;
+		padding: 0;
+		font-size:24px;
+		font-weight: 800;
+	}
+	.box-couta .textoC .tercer{
+		font-size:14px;
+	}
+	.espacio {
+		padding: 15px;
+	}
+	.box-couta .imgCuota {
+		position: absolute;
+		top: 0;
+		width: 110px;
+		display: inline-block;
+		/* fin dots */
+	}
+	/* fin couta */
+	/* noticias*/
+	.partNot1 p {
+		font-size: 18px;
+		line-height: 1.5;
+	}
+	/*=============================*/
+
+	.ttlo [class*="col-"] {
+		padding: 0;
+		margin: 0;
+	}
+	.box-titulo{
+		text-align: center;
+		background-size: 80px;
+		padding: 20px;
+	} 
+	.iconlg {
+		width:80px;
+		margin-right: 5px;
+	}
+	.titu {
+		font-size: 22px;
+		text-align: left;
+		top: 10px;
+	}
+	.titu span{
+		top:10px;
+	}
+
+	.box-bnnr {
+		margin: 3px 0px;
+		padding: 20px 15px;
+	}
+	.box-bnnr .hoja{
+		width: 10px;
+		top: 1px !important;
+	}
+	.box-bnnr h2{
+		width: 80%;
+		display: inline-block;
+		font-size: 18px;
+		height: 40px;
+	}
+	.box-bnnr p{
+		width: 100%;
+		font-size: 12px;
+	}
+	.box-tnot {
+		padding: 20px 10px;
+	}
+
+	.obxex p {
+		font-size: 14px;
+	}
+	.obxex .t2 {
+		font-size: 11px;
+		margin: 15px 0 10px;
+	}
+	.titulosect h2 {
+		font-size: 30px;
+
+	}
+	.titulosect h2 span {
+		font-size: 24px;
+	}
+	
+	/* eventos */
+	.contaimgback {
+		display: none;
+	}
+	.baGris .nombre {
+		font-family: 'Noto Serif', serif;
+		font-size: 18px;
+	}
+	.baGris .descripcion {
+		font-size: 14px;
+	}
+	.box-img-event{
+		display: block;
+	}
+	.slidereventos .slick-arrow {
+		width: 30px;
+		height: 30px;
+	}
+	.slidereventos .slick-prev {
+		left: 45%;
+		background-image: url(../img/prev.png);
+		background-size: 30px;
+
+	}
+	.slidereventos .slick-next {
+		right: 45%;
+		background-image: url(../img/next.png);
+		background-size: 30px;
+	}
+	/* circulos*/
+	.box-2do span {
+		font-size: 10px;
+	}
+	.text-cir {
+		font-size: 16px;
+	}
+
+	/* revista */
+	.anc85 {
+		display: block;
+		width: 100% !important;
+	}
+
+.pt2{
+	width: 100%;
+}
+.box-revista-roja{
+	padding: 15px 0;
+}
+.sliderRevistaRoja {
+	margin: 0px 0  0;
+}
+.sliderRevistaRoja .espacInt4, .sliderRevistaRoja .espacInt2{
+	display: none;
+} 
+.sliderRevistaRoja .slick-arrow {
+	width: 40px;
+	height: 40px;
+	top: 84%;
+	z-index: 3;
+}
+.sliderRevistaRoja .slick-prev {
+	left: 87%;
+	background-image: url(../img/nextR.png);
+	background-size: 40px;
+
+}
+.sliderRevistaRoja .slick-next {
+	right: 1%;
+	background-image: url(../img/prevR.png);
+	background-size: 40px;
+}
+.box-revista-roja .imgbr-r{
+	width: 50%;
+}
+.tmms {
+	margin-bottom:  50px;
+}
+
+	/* fin revista*/
+
+	/* fin eventos */
+	.bolx-mag br{
+		display: none;
+	}
+	.tgrande{
+		font-size: 22px;
+	}
+	
+	.imgfoot span {
+		font-size: 20px;
+	}
+	.imgfoot p {
+		font-size: 30px;
+	}
+	.boton2 img {
+		width: 80px;
+		top: -80px;
+		margin-left: 100px;
+	}
+	.espacio-foot {
+		padding: 18px;
+	}
+	.tbaner {
+    padding: 0px;
+}
+	.tbaner p{
+    font-size: 18px;
+	}
+	.box-amigos {
+		float: right;
+		width: 100%;
+		height: auto;
+		margin: -30px 0 10px 20px; 
+	}
+	.pt2mobil{
+		display: block;
+		font-size: 17px;
+    width: 100%;
+    margin:0;
+    height: auto;
+	}
+
+}

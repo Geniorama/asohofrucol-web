@@ -1,0 +1,395 @@
+@media (min-width: 768px) and (max-width: 991px) {
+	body{
+		padding-top:100px;
+	}
+	/*generales */
+	/*.b-height30{
+		padding: 30px;
+	}*/
+	.b-width85{
+		width: 100%;
+	}
+	.b-width80{
+		width: 100%;
+	}
+	.b-width90{
+		width: 100%;
+	}
+	.b-width90, .b-width60, .b-width70{
+		width: 100%;
+	}
+
+	.b-height45{
+		padding: 20px;
+	}
+	.b-height60{
+		padding: 30px;
+	}
+	/* ========= fin generales */  
+	.menu-sup {
+		width: 100%;
+		top: 0;
+		position: fixed;
+		margin-top: 0;
+		z-index: 9;
+	}
+	.lisup{
+		display: none;
+	}
+	.icon-menu {
+		margin-top: 20px;
+	}
+	.icon-menu .text-m2{
+		display: none;
+	}
+	.logo {
+		width: 350px;
+	}
+	.menuprin {
+		display: none;
+	}
+	.ttlo [class*="col-"] {
+		padding: 0;
+		margin: 0;
+	}
+	.box-titulo{
+		text-align: center;
+		background-size: 80px;
+		padding: 20px;
+	} 
+	.iconlg {
+		width:80px;
+		margin-right: 5px;
+	}
+	.titu {
+		font-size: 22px;
+		text-align: left;
+		top: 10px;
+	}
+	.titu span{
+		top:10px;
+	}
+	/* titulos home */
+	.titulosect img{
+		width: 80px;
+	}
+	/* Fin titulos home */
+	/* bq 1 home */
+	.box-bnnr {
+		margin: 3px 0px;
+		padding: 20px 15px;
+	}
+	.box-bnnr .hoja{
+		width: 10px;
+		top: 1px !important;
+	}
+	.box-bnnr h2{
+		width: 80%;
+		display: inline-block;
+		font-size: 18px;
+		height: 40px;
+	}
+	.box-bnnr p{
+		width: 100%;
+		font-size: 12px;
+	}
+	/* ===============fin bq1 home*/
+	/* FIn HOME -BQ2 (Afiliese - ultimo día) */
+	.box-couta .textoC{
+		margin: 0 1px;
+	}
+	.box-couta .textoC .primer{
+		font-size:15px;
+	}
+	.box-couta .textoC .primer span{
+		top:0px;
+		margin: 0 5px;
+		font-size:40px;
+	}
+	.box-couta .textoC .segundo{
+		margin-top: -20px;
+		padding: 0;
+		font-size:24px;
+		font-weight: 800;
+	}
+	.box-couta .textoC .tercer{
+		font-size:14px;
+	}
+	.espacio {
+		padding: 15px;
+	}
+	.box-couta .imgCuota {
+		position: absolute;
+		top: 0;
+		width: 110px;
+		display: inline-block;
+		/* fin dots */
+	}
+	/* ========== FIn HOME -BQ2 (Afiliese - ultimo día) */
+	/* FIn HOME -BQ5 (neventos) */
+	/* eventos */
+	.contaimgback {
+		display: none;
+	}
+	.baGris {
+		padding: 15px 60px 10px;
+	}
+	.baGris .nombre {
+		font-family: 'Noto Serif', serif;
+		font-size: 18px;
+	}
+	.baGris .descripcion {
+		font-size: 13px;
+		width: 100%;
+	}
+	.box-img-event{
+		display: block;
+	}
+	.slidereventos .slick-arrow {
+		width: 30px;
+		height: 30px;
+	}
+	.slidereventos .slick-prev {
+		left: 45%;
+		background-size: 30px;
+	}
+	.slidereventos .slick-next {
+		right: 45%;
+		background-size: 30px;
+	}
+	.slidereventos .slick-prev:hover, .slidereventos .slick-prev:focus {
+	background-size: 30px;
+}
+.slidereventos .slick-next:hover, .slidereventos .slick-next:focus {
+	background-size: 30px;
+}
+	/* ========== FIn HOME -BQ5 (eventos) */
+	.partNot1 p {
+		font-size: 18px;
+		line-height: 1.5;
+	}
+	.box-tnot {
+		padding: 20px 10px;
+	}
+	.partNot4 .boxpartNot4Img {
+		width: 100%;
+		height: 170px;
+		background-image: url(../img/imgNoti2.png);
+		background-position: top center;
+		background-repeat: no-repeat;
+		background-size: cover;
+	}
+	.partNot5 .imgNota {
+		display: block;
+		background-image: url(../img/imgNoti3.png);
+		background-repeat: no-repeat;
+		background-position: center;
+		background-size: cover;
+		height: 228px;
+	}
+	.box-2do .t2 {
+		font-size: 10px;
+	}
+	.obxex p {
+		font-size: 14px;
+	}
+	.obxex .t2 {
+		font-size: 11px;
+		margin: 15px 0 10px;
+	}
+	.titulosect h2 {
+		font-size: 30px;
+	}
+	.titulosect h2 span {
+		font-size: 24px;
+	}
+	/* HOME -BQ6 (circulos) */
+	.box-2do span {
+		font-size: 10px;
+	}
+	.text-cir {
+		font-size: 16px;
+	}
+	/* ========== FIn HOME BQ6 (circulos) */
+	/* HOME -BQ7 (Revista) */
+	.noalto{
+		display:block;
+		padding: 0;
+	}
+	.anc85 {
+		display: block;
+		width: 100% !important;
+	}
+	.pt2{
+		width: 100%;
+        height: auto;
+	}
+	.box-revista-roja{
+		padding: 2px 0;
+	}
+.sliderRevistaRoja {
+		margin: 0px 0  0;
+	}
+	.sliderRevistaRoja .espacInt4, .sliderRevistaRoja .espacInt2{
+		display: none;
+	} 
+	.sliderRevistaRoja .slick-arrow {
+		width: 40px;
+		height: 40px;
+		top:85%;
+		z-index: 3;
+	}
+	.sliderRevistaRoja .slick-prev {
+		left: 90%;
+		background-size: 40px;
+	}
+	.sliderRevistaRoja .slick-next {
+		right:-2%;
+		background-size: 40px;
+	}
+	.sliderRevistaRoja .slick-prev:hover, .sliderRevistaRoja .slick-prev:focus {
+		left: 90%;
+        background-size: 40px;
+	}
+	.sliderRevistaRoja .slick-next:hover, .sliderRevistaRoja .slick-next:focus {
+		right: -2%;
+        background-size: 40px;
+	}
+	.box-revista-roja .imgbr-r{
+		width: 60%;
+	}
+	.tmms {
+		margin-bottom:  50px;
+	}
+	/* fin revista*/
+	/* ========== FIn HOME -BQ5 (eventos) */
+	.box-comasano{
+		width: 100%;
+		height: auto;
+		overflow: hidden;
+	}
+	.bolx-mag br{
+		display: none;
+	}
+	.tgrande{
+		font-size: 22px;
+	}
+	/* logos */
+	.carousel-indicators {
+		bottom: -40px;
+	}
+	/* fin logos */
+	.imgfoot span {
+		font-size: 20px;
+	}
+	.imgfoot p {
+		font-size: 30px;
+	}
+	.boton2 img {
+		width: 80px;
+		top: -80px;
+		margin-left: 100px;
+	}
+	.espacio-foot {
+		padding: 18px;
+	}
+	.tbaner {
+		padding: 0px;
+	}
+	.tbaner p{
+		font-size: 18px;
+	}
+	.boton1 {
+	width: 150px;
+}
+	.box-amigos {
+		float: right;
+		width: 100%;
+		height: auto;
+		margin: -30px 0 10px 20px; 
+	}
+	.pt2mobil{
+		display: block;
+		font-size: 17px;
+		width: 100%;
+		margin:0;
+		height: auto;
+	}
+/* INTERNAS */
+/* QUIENES SOMOS */
+/* Alcance quines somos*/
+/* Titulo interna */
+	.box-titulo {
+		background: none;
+		padding: 0;
+	}
+	.ttGrand h2 {
+		font-size: 35px;
+		font-weight: 700;
+	}
+	.ttGrand p {
+		font-size: 18px;
+		font-weight: 500;
+		margin: 20px 0;
+		text-align: left;
+	}
+	.intitulo img {
+    width: 50px;
+}
+.imgqsback, .imgqsback2, .imgqsback3 {
+	display: none;
+}
+.intitulo h2 {
+    font-size: 30px;
+}
+.box-img-verde h2 {
+    font-size: 28px;
+}
+.form-int .buscador{
+		padding: 25px 10px;
+	}
+	 /* ley de transparencia */
+ .margen-ley-t{
+	margin-left:80px;
+}
+.submenuint {
+    font-size: 14px;
+    height: 90px;
+}
+.subtInt h2 {
+    font-size: 22px;
+}
+.menu-sup-login{
+		width: 100%;
+		top: 0;
+		position: fixed;
+		margin-top: 0;
+		z-index: 9;
+	}
+/* menu */
+	.col-box {
+		flex: 1 0 50%;
+		margin: 0px;
+		display: block;
+		height: auto;
+		align-items: center;
+	}
+	.box-menu-colores p{
+		font-size: 18px;
+	}
+	.bafilie .ttalili{
+		font-size: 14px;
+		color: #fff;
+	}
+	.sub-box p{
+		display: inline-block;
+		font-size: 12px;
+		margin: 0 10px;
+	}
+	.sub-box {
+		text-align: left;
+	}
+	.sub-box img{
+		width: 25%;
+	}
+}
