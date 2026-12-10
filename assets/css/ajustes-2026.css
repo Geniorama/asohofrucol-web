@@ -201,16 +201,21 @@
     #ejecutores .col-sm-7 > .translate-tooltip-mtz + p:last-child {
         display: none !important;
     }
+    /* El alto real de .b-height30/.b-height60 viene del padding
+       (st-767.css), por eso se anula el padding además del alto. */
     #ejecutores .col-sm-7 > .b-height30 {
+        padding: 0 !important;
         height: 15px !important;
     }
     #ejecutores .col-sm-5 {
         margin-top: 15px;
     }
     .b-height60:has(+ .row .intitulo h2.rojo) {
+        padding: 0 !important;
         height: 30px !important;
     }
     .row:has(.intitulo h2.rojo) + .b-height30 {
+        padding: 0 !important;
         height: 10px !important;
     }
 }
