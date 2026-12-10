@@ -1046,7 +1046,8 @@ if ($bannershome->fields["estado"] == 1) { ?>
 	<!-- slider --frutas (R03: carrusel móvil con las mismas imágenes del CMS que escritorio) -->
 	<div class="sliderfrutas">
 		<?php
-		$frutasfaltantes->MoveFirst();
+		// El cursor ODBC solo avanza (MoveFirst no regresa): se vuelve a consultar
+		$frutasfaltantes = $db->Execute("SELECT * FROM contenidos WHERE seccion=1 AND estado=1 AND id IN (139,140,141)");
 		while (!$frutasfaltantes->EOF) { ?>
 			<div class="frut">
 				<div class="box-ciurc2"><img src="<?php echo $frutasfaltantes->fields["img"]; ?>" alt="<?php echo $frutasfaltantes->fields["alt1"]; ?>" class="img-fluid" /></div>
