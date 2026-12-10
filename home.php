@@ -529,7 +529,7 @@ while (!$rssql->EOF) {
 
 <!-- Eventos -->
 <div class="b-height45"></div>
-<section style="position: relative;" class="pc">
+<section style="position: relative;" class="as-eventos pc">
 	<div class="contaimgback">
 		<div class="row">
 			<div class="col-xl-6 sinespa img-back"><img src="assets/img/back-morado.png" class="img-fluid" /></div>
@@ -575,7 +575,7 @@ while (!$rssql->EOF) {
 	</div>
 </section>
 <div class="b-height60 pc"></div>
-<section style="position: relative;" class="mobil">
+<section style="position: relative;" class="as-eventos mobil">
 	<div class="contaimgback">
 		<div class="row">
 			<div class="col-xl-6 sinespa img-back"><img src="assets/img/back-morado.png" class="img-fluid" /></div>

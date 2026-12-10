@@ -378,6 +378,12 @@
 			<p><?php echo __("Eventos"); ?></p>
 		</a>
 	</li>
+	<li class="nav-item"><!-- G08 -->
+		<a class="nav-link<?php if(MODULO == "colores")echo ' active'; ?>" href="<?php echo PATO; ?>colores/">
+			<i class="fas fa-palette nav-icon"></i>
+			<p><?php echo __("Colores"); ?></p>
+		</a>
+	</li>
 <?php } ?>
 <?php if($_SESSION['JC_Perfil'] == 100 or $_SESSION['comasano'] == 1){ ?>
 	<li class="nav-item">

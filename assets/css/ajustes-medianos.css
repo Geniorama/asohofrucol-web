@@ -353,3 +353,66 @@
 	.as-tab-dots button.activo.txt-amarillo { background: #FFCC00; }
 	.as-tab-dots button.activo.txt-mostaza { background: #FFB000; }
 }
+
+/* --------------------------------------------------------------------------
+   G08 · Color de los componentes de eventos editable desde el CMS
+   El valor llega como variable --as-color-eventos (index.php lo lee de la
+   tabla "colores"). Si no está definida, cada regla conserva su morado original.
+   Alcance: Home (.as-eventos), Noticias y eventos (.as-eventos) y detalle
+   del evento (body.pagina-evento).
+   -------------------------------------------------------------------------- */
+/* Textos */
+.as-eventos .tmorado,
+.as-eventos .col3azul,
+.as-eventos .baGris .nombre,
+.pagina-evento .col3azul,
+.pagina-evento .txt-morado {
+	color: var(--as-color-eventos, #6C60EA) !important;
+}
+/* Fondos */
+.as-eventos .fondoAzul,
+.pagina-evento .fondoAzul,
+.pagina-evento .bg-event,
+.pagina-evento .contenedorAzul,
+.pagina-evento .etiquetasE span {
+	background-color: var(--as-color-eventos, #6C60EA) !important;
+}
+.as-eventos .baGris p::-webkit-scrollbar-thumb {
+	background-color: var(--as-color-eventos, #6C60EA);
+}
+/* Botones de flecha y círculos */
+.as-eventos .btn-arrow-morado a:before,
+.pagina-evento .btn-arrow-morado a:before,
+.as-eventos .btn-circulo-solido-morado button:before {
+	background-color: var(--as-color-eventos, #8C6DFF) !important;
+}
+.as-eventos .btn-circulo-morado a,
+.as-eventos .btn-circulo-morado button,
+.pagina-evento .btn-circulo-morado a,
+.pagina-evento .btn-circulo-morado button {
+	border-color: var(--as-color-eventos, #8C6DFF) !important;
+	color: var(--as-color-eventos, #8C6DFF) !important;
+}
+.as-eventos .btn-circulo-morado a:hover,
+.as-eventos .btn-circulo-morado button:hover,
+.pagina-evento .btn-circulo-morado a:hover,
+.pagina-evento .btn-circulo-morado button:hover {
+	background-color: var(--as-color-eventos, #8C6DFF) !important;
+	color: #fff !important;
+}
+.as-eventos .c-paginador-morado .arrow button,
+.pagina-evento .c-paginador-morado .arrow button {
+	color: var(--as-color-eventos, #6C60EA) !important;
+}
+/* Íconos de hoja (PNG morado): se pintan con máscara del mismo PNG.
+   Solo se activa cuando hay color definido en el CMS: index.php agrega la clase
+   as-color-eventos-activo al body. Si no, se ve el PNG original. */
+@supports ((-webkit-mask-image: url("")) or (mask-image: url(""))) {
+	.as-color-eventos-activo .as-eventos img[src$="hoja-morada.png"],
+	.as-color-eventos-activo.pagina-evento img[src$="hoja-morada.png"] {
+		background-color: var(--as-color-eventos);
+		-webkit-mask: url("../img/hoja-morada.png") center / contain no-repeat;
+		mask: url("../img/hoja-morada.png") center / contain no-repeat;
+		object-position: -99999px 0;
+	}
+}
