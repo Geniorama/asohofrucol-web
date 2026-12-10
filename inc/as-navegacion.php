@@ -154,6 +154,24 @@ foreach ($asNavRutas as $asR => $asEnts) {
 
 $asNavPagina = strtolower(CURRENT_PAGE);
 
+// 0. Rutas con barra final o con más de un segmento (/fnfh/, /fnfh/recaudo).
+//    (302 mientras se define la estructura final). El sitio enruta solo por el primer segmento y sus recursos usan rutas
+//    relativas: sin esto la página carga sin estilos ni scripts.
+//    /fnfh/<página> lleva a /<página> en contexto FNFH (interino mientras se
+//    valida con Ekon 7 la estructura de URL /fnfh/); el resto, al primer segmento.
+$asRuta = (string)strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
+if ($asRuta !== '/' && preg_match('#^/([A-Za-z0-9_-]+)(/.*)$#', $asRuta, $asM) && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
+	$asSegs = array_values(array_filter(explode('/', $asM[2]), 'strlen'));
+	$asDestino = '/' . $asM[1];
+	if (strtolower($asM[1]) === 'fnfh' && isset($asSegs[0]) && preg_match('/^[A-Za-z0-9_-]+$/', $asSegs[0]) && is_file(dirname(__DIR__) . '/' . $asSegs[0] . '.php')) {
+		$asDestino = '/' . $asSegs[0];
+		setcookie('as_entidad', 'fnfh', time() + 60 * 60 * 24 * 180, '/');
+	}
+	$asQsTxt = (string)parse_url($_SERVER['REQUEST_URI'], PHP_URL_QUERY);
+	header('Location: ' . $asDestino . ($asQsTxt !== '' ? '?' . $asQsTxt : ''), true, 302);
+	exit;
+}
+
 // 1. Selector "Estás en:" (?entidad=...)
 if (isset($_GET['entidad']) && in_array(strtolower($_GET['entidad']), $asNavClaves, true) && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
 	$asNuevo = strtolower($_GET['entidad']);
