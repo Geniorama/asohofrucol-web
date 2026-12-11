@@ -55,7 +55,7 @@ function as_nav_predeterminado() {
 	return array(
 		'fnfh' => array(
 			$h('Inicio', 'home', array(), array('icono' => 'inicio')),
-			$h('Información del Fondo', '', array($c('Quiénes somos', 'fnfh', '/FNFH.gif'), $c('Recaudo', 'recaudo', '/Recaudo.gif'), $c('Noticias y eventos', 'noticiasyeventos'), $c('Convocatorias', 'noticiasyeventos#convocatorias'))),
+			$h('Información del Fondo', '', array($c('Quiénes somos', 'fnfh', '/FNFH.gif'), $c('Recaudo', 'recaudo', '/Recaudo.gif'), $c('Noticias y eventos', 'noticiasyeventos'), $c('Convocatorias', 'convocatorias'))),
 			$h('Programas y proyectos', '', array($c('PNFH', 'pnfh', '/PNFH.gif'), $c('Proyectos', 'proyecto', '/Proyectos.gif'), $c('Somos Agricultura Tropical', 'somos-agricultura-tropical'))),
 			$h('Comunidad', '', $comunidad),
 			$h('Recursos', '', $recursos),
@@ -64,7 +64,7 @@ function as_nav_predeterminado() {
 		),
 		'asohofrucol' => array(
 			$h('Inicio', 'home', array(), array('icono' => 'inicio')),
-			$h('Información institucional', '', array($c('Administrador del Fondo', 'quienes-somos', '/Quienes-Somos.gif'), $c('Noticias y eventos', 'noticiasyeventos'), $c('Convocatorias', 'noticiasyeventos#convocatorias'))),
+			$h('Información institucional', '', array($c('Administrador del Fondo', 'quienes-somos', '/Quienes-Somos.gif'), $c('Noticias y eventos', 'noticiasyeventos'), $c('Convocatorias', 'convocatorias'))),
 			$h('Comunidad', '', $comunidad),
 			$h('Recursos', '', $recursos),
 			$h('Ley de transparencia', '', array($c('Archivos leyes', 'leyes#informacion')), $gifLey),
