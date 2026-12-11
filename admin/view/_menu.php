@@ -390,6 +390,12 @@
 			<p><?php echo __("Footer del sitio"); ?></p>
 		</a>
 	</li>
+	<li class="nav-item"><!-- A·AS-8 · G13 -->
+		<a class="nav-link<?php if(MODULO == "convocatorias")echo ' active'; ?>" href="<?php echo PATO; ?>convocatorias/">
+			<i class="fas fa-bullhorn nav-icon"></i>
+			<p><?php echo __("Convocatorias"); ?></p>
+		</a>
+	</li>
 	<li class="nav-item"><!-- G08 -->
 		<a class="nav-link<?php if(MODULO == "colores")echo ' active'; ?>" href="<?php echo PATO; ?>colores/">
 			<i class="fas fa-palette nav-icon"></i>

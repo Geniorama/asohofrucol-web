@@ -16,7 +16,7 @@ function as_ftr_predeterminado() {
 	$items = array();
 	foreach (array('fnfh', 'asohofrucol') as $e) {
 		$items[] = $i($e, 'info', 'Trabaje con Nosotros', 'https://sigpropre.asohofrucol.com.co/login', 1);
-		$items[] = $i($e, 'info', 'Convocatorias', 'noticiasyeventos#convocatorias');
+		$items[] = $i($e, 'info', 'Convocatorias', 'convocatorias');
 		$items[] = $i($e, 'info', 'Certificados', 'http://sigeca.asohofrucol.com.co:9020/Certificados/GenerarCertificados.aspx', 1);
 		$items[] = $i($e, 'info', 'Contabilidad', 'contabilidad');
 		$items[] = $i($e, 'transparencia', 'Ley de Transparencia', 'leyes');
