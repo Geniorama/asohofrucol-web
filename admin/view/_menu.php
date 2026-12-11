@@ -396,6 +396,12 @@
 			<p><?php echo __("Convocatorias"); ?></p>
 		</a>
 	</li>
+	<li class="nav-item"><!-- A·AS-8 · G14 -->
+		<a class="nav-link<?php if(MODULO == "plantillaproyectos")echo ' active'; ?>" href="<?php echo PATO; ?>plantillaproyectos/">
+			<i class="fas fa-th-large nav-icon"></i>
+			<p><?php echo __("Páginas de proyectos"); ?></p>
+		</a>
+	</li>
 	<li class="nav-item"><!-- G08 -->
 		<a class="nav-link<?php if(MODULO == "colores")echo ' active'; ?>" href="<?php echo PATO; ?>colores/">
 			<i class="fas fa-palette nav-icon"></i>
