@@ -1,10 +1,10 @@
 <?php
 $paginanot = $_GET["paginanot"];if(!$paginanot){$paginanot = 1;}
-$paginacot = $_GET["paginacot"];if(!$paginacot){$paginacot = 1;}
 $paginaevento = $_GET["paginaevento"];if(!$paginaevento){$paginaevento = 1;}
 $wherenota = "";
-if(isset($_POST["etiqueta"]) && $_POST["etiqueta"] != ""){$wherenota .= "AND etiqueta='" . $_POST["etiqueta"] . "'";}
-if(isset($_POST["palabra"]) && $_POST["palabra"] != ""){$wherenota .= "AND titulo like '%" . $_POST["palabra"] . "%'";}
+// Filtros escapados (antes se concatenaban sin escapar: inyección SQL)
+if(isset($_POST["etiqueta"]) && $_POST["etiqueta"] != ""){$wherenota .= "AND etiqueta=" . $db->qstr((string)$_POST["etiqueta"]) . " ";}
+if(isset($_POST["palabra"]) && $_POST["palabra"] != ""){$wherenota .= "AND titulo like " . $db->qstr('%' . str_replace(array('[', '%', '_'), array('[[]', '[%]', '[_]'), (string)$_POST["palabra"]) . '%') . " ";}
 
 $banners = $db->Execute("SELECT * FROM bannersHome WHERE seccion=8");
 $rssql = $db->Execute("SELECT * FROM contenidos WHERE seccion=8");
@@ -12,14 +12,11 @@ $rssqlnuevo = $db->Execute("SELECT * FROM contenidos WHERE seccion=8 AND estado=
 // $noticias= $db->Execute("SELECT * FROM noticias ORDER BY fecha DESC");
 $etiquetas = $db->Execute("SELECT DISTINCT etiqueta FROM noticias");
 $noticias = $db->pageExecute("SELECT * FROM noticias WHERE estado=1 AND tipo<>2 " . $wherenota . " ORDER BY fecha DESC", 12, $paginanot);
-$noticiasc = $db->pageExecute("SELECT * FROM noticias WHERE estado=1 AND tipo=2 ORDER BY id DESC", 3, $paginacot);
 $eventos = $db->pageExecute("SELECT * FROM eventos WHERE estado=1 ORDER BY fecha DESC", 8, $paginaevento);
 
 $totalnoticias = $db->Execute("SELECT count(*) as total FROM noticias WHERE estado=1 AND tipo<>2 " . $wherenota . "");
-$totalnoticiasc = $db->Execute("SELECT count(*) as total FROM noticias WHERE estado=1 AND tipo=2");
 $totaleventos = $db->Execute("SELECT count(*) as total FROM eventos WHERE estado=1");
 $total_paginasnot = ceil($totalnoticias->fields["total"] / 12);
-$total_paginascot = ceil($totalnoticiasc->fields["total"] / 3);
 $total_paginaseventos = ceil($totaleventos->fields["total"] / 6);
 
 ?>
@@ -67,7 +64,7 @@ window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(argumen
 		<div class="row" style="--bs-gutter-x: 0rem !important;">
 			<div class="col-6 col-sm sinespa"><a class="submenuint nar item1 activeMenuItemN" href="#noticias">Noticias</a></div>
 			<div class="col-6 col-sm sinespa"><a class="submenuint nar item2" href="#eventos">Eventos</a></div>
-			<div class="col-6 col-sm sinespa"><a class="submenuint nar item2" href="#convocatorias">Convocatorias</a></div>
+			<div class="col-6 col-sm sinespa"><a class="submenuint nar item2" href="/convocatorias">Convocatorias</a></div>
 		</div>
 	</div><!-- fin container =======-->
 </section>
@@ -99,7 +96,7 @@ window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(argumen
 						</div>
 						<div class="col-md-8 col-sm-6 mt-2">
 							<div class="formu">
-								<input type="search" name="palabra" id="palabra" value="<?php if($_POST["palabra"] != ""){echo $_POST["palabra"];} ?>" placeholder="Palabra clave">
+								<input type="search" name="palabra" id="palabra" value="<?php if(isset($_POST["palabra"]) && $_POST["palabra"] != ""){echo htmlspecialchars((string)$_POST["palabra"], ENT_QUOTES, 'UTF-8');} ?>" placeholder="Palabra clave">
 								<!-- boton ver más/menos amarillo -->
 								<div class="btn-rectangulo btn-rectangulo-amarillo absoluto">
 									<a href="javascript:{}" onclick="document.getElementById('formulario1').submit();" style="color: white; text-decoration: none;">
@@ -176,148 +173,9 @@ window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(argumen
 	<div class="b-height30"></div>
 </section>
 
-<!-- CONVOCATORIAS -->
-<section class="titulos">
-	<a id="convocatorias"></a>
-	<div class="b-height30"></div>
-	<div class="container">
-		<div class="b-width80 box-center">
-			<!-- titulo -->
-			<div class="intitulo middle">
-				<div class="textoCenter">
-					<img src="assets/img/noticiasyEventos/noticiasLogo.png" class="img-fluid reducir">
-					<h2 class="col3amarillo">Convocatorias</h2>
-				</div>
-			</div>
-		</div>
-		<div class="row p-4">
-			<!-- Noticia -->
-			<?php $num = 0;
-			while(!$noticiasc->EOF){ ?>
-				<div class="col-md-4 col-sm-6 <?php if($num == 0){echo "d-md-block";} ?> mb-2">
-					<div class="noticia">
-						<div class="imagen-noticia">
-							<img src="<?php echo $noticiasc->fields["img"]; ?>" title="<?php echo $noticiasc->fields["alt1"]; ?>" alt="<?php echo $noticiasc->fields["alt1"]; ?>"  class="img-fluid w-100" />
-						</div>
-						<div class="gris derecha px-2" id="textpartNot2">
-							<div class="row justify-content-center quince">
-								<div class="col-6 bg-amarillito">
-									<div class=""><span class="espacioI"><?php echo $noticiasc->fields["etiqueta"]; ?></span></div>
-								</div>
-								<div class="col-4 derecha2">
-									<div class=""><span class="espacioI"><?php echo str_replace("-", "/", substr($noticiasc->fields["fecha"], 2)); ?></span></div>
-								</div>
-								<div class="col-12 notoSerif">
-									<p class="mb-0"><?php echo $noticiasc->fields["titulo"]; ?></p>
-									<div class="btn-arrow btn-arrow-right btn-arrow-amarillo mt-0">
-										<a href="noticia?id=<?php echo $noticiasc->fields["id"]; ?>">
-											<i class="icon i-arrow-large-right"></i>
-										</a>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			<?php $num = 1;$noticiasc->MoveNext();} ?>
-		</div>
-
-		<?php				
-			$paginacot = isset($_GET['paginacot']) ? max(1, intval($_GET['paginacot'])) : 1; if ($total_paginascot > 1): ?>
-				<div class="row justify-content-center">
-					<div>
-						<div class="c-paginador c-paginador-amarillo d-flex align-items-center">
-
-							<!-- Flecha izquierda -->
-							<?php if ($paginacot > 1): ?>
-								<div class="arrow">
-									<button role="button" aria-label="Página anterior"
-											onclick="window.location.href='noticiasyeventos?paginacot=<?php echo $paginacot - 1; ?>#convocatorias'">
-										<i class="icon i-arrow-left"></i>
-									</button>
-								</div>
-							<?php endif; ?>
-
-							<!-- Numéros de página -->
-							<?php
-							$range = 3; // Numero páginas alrededor de la selección
-							$prev = 0;  // para decidir si poner "..."
-							for ($i = 1; $i <= $total_paginascot; $i++):
-								if (
-									$i == 1 ||
-									$i == $total_paginascot ||
-									($i >= $paginacot - $range && $i <= $paginacot + $range)
-								):
-									if ($prev && $i != $prev + 1) {
-										echo '<span class="mx-1">...</span>';
-									}
-									?>
-									<div class="btn-circulo btn-circulo-amarillo">
-										<?php if ($i == $paginacot): ?>
-											<button role="button" style="background-color: #FFCE00; color: #ffffff;" value="<?php echo $i; ?>" aria-current="page">
-												<?php echo $i; ?>
-											</button>
-										<?php else: ?>
-											<button role="button" value="<?php echo $i; ?>"
-													onclick="window.location.href='noticiasyeventos?paginacot=<?php echo $i; ?>#convocatorias'">
-												<?php echo $i; ?>
-											</button>
-										<?php endif; ?>
-									</div>
-									<?php
-									$prev = $i;
-								endif;
-							endfor;
-							?>
-
-							<!-- Flecha derecha -->
-							<?php if ($paginacot < $total_paginascot): ?>
-								<div class="arrow">
-									<button role="button" aria-label="Página siguiente"
-											onclick="window.location.href='noticiasyeventos?paginacot=<?php echo $paginacot + 1; ?>#convocatorias'">
-										<i class="icon i-arrow-right"></i>
-									</button>
-								</div>
-							<?php endif; ?>
-
-						</div>
-					</div>
-				</div>
-		<?php endif; ?>
-
-		<!-- paginación anterior -->
-		<!--<?php if($total_paginascot > 1){ ?>
-			<div class="row justify-content-center">
-				<div class="">
-					<div class="c-paginador c-paginador-amarillo d-flex align-items-center">
-						<div class="arrow">
-							<button role="button" onclick="window.location.href='noticiasyeventos?paginacot=<?php echo $paginacot - 1; ?>#convocatorias'">
-								<i class="icon i-arrow-left"></i>
-							</button>
-						</div>
-						<?php for($i=1;$i<=$total_paginascot;$i++){if($paginacot == $i){ ?>
-							<div class="btn-circulo btn-circulo-amarillo">
-								<button role="button" style="background-color: #FFCE00;color: #ffffff;" value="<?php echo $i; ?>"><?php echo $i; ?></button>
-							</div>
-						<?php }else{ ?>
-							<div class="btn-circulo btn-circulo-amarillo">
-								<button role="button" value="<?php echo $i; ?>" onclick="window.location.href='noticiasyeventos?paginacot=<?php echo $i; ?>#convocatorias'"><?php echo $i; ?></button>
-							</div>
-						<?php }} ?>
-						<div class="arrow">
-							<button role="button" onclick="window.location.href='noticiasyeventos?paginacot=<?php echo $paginacot + 1; ?>#convocatorias'">
-								<i class="icon i-arrow-right"></i>
-							</button>
-						</div>
-					</div>
-				</div>
-			</div>
-		<?php }  ?>-->
-	</div>
-	</div><!-- 80% =======-->
-	</div><!-- fin container =======-->
-	<div class="b-height30"></div>
-</section>
+<!-- G13 (A·AS-8): las convocatorias tienen página propia en /convocatorias.
+     Los enlaces viejos a noticiasyeventos#convocatorias se redirigen allí. -->
+<script>if (location.hash === '#convocatorias') location.replace('/convocatorias');</script>
 
 <!-- Eventos -->
 <section class="as-eventos"><!-- G08: colores editables desde el CMS -->
