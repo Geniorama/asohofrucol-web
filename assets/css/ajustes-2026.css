@@ -135,15 +135,15 @@
    Separa imágenes, títulos, subtítulos y filtros que quedaban pegados
    (el título tenía margin-top negativo y se montaba sobre el ícono). */
 @media (max-width: 767px) {
-    .sliderProyectos .box-listpy img {
+    .box-listpy img {
         margin-bottom: 12px;
     }
-    .sliderProyectos .box-listpy p {
+    .box-listpy p {
         margin-top: 0 !important;
         margin-bottom: 4px;
         line-height: 1.3;
     }
-    .sliderProyectos .box-listpy span {
+    .box-listpy span {
         display: block;
         line-height: 1.3;
     }
