@@ -28,7 +28,20 @@ function as_pp_tipos() {
 function as_pp_modulos() {
 	return array(
 		'mapa-mujeres' => 'Mapa de mujeres atendidas por departamento',
+		'proyectos-estadisticas' => 'Proyectos: reporte con filtros, tabla y gráficas (beneficiarios, valor, aporte FNFH)',
+		'proyectos-informes' => 'Proyectos: informes anuales y semestrales',
+		'pnfh-caracterizacion' => 'PNFH: caracterización de productores con filtros y gráfica',
+		'pnfh-directorio' => 'PNFH: mapa del directorio de oficinas',
+		'pnfh-lineas' => 'PNFH: áreas por líneas productivas con filtros y gráfica',
 	);
+}
+
+// Incluye un módulo heredado en su propio ámbito (sus variables no chocan con las de la página)
+function as_pp_incluir_modulo($archivo, $db) {
+	static $usados = array();
+	if (isset($usados[$archivo])) return; // cada módulo una sola vez por página (usa ids fijos)
+	$usados[$archivo] = 1;
+	include $archivo;
 }
 
 function as_pp_color($c, $defecto = '') {
@@ -158,6 +171,12 @@ function as_pp_bloque($b, $pagina, $db = null) {
 			if (!isset($mods[$m]) || !$db) return '';
 			ob_start();
 			if ($m === 'mapa-mujeres') { include_once(__DIR__ . '/as-mapa-mujeres.php'); as_mapa_mujeres($db, 'pp-mapa-' . (int)$b['id'], $titulo); }
+			elseif (is_file(__DIR__ . '/modulos/' . $m . '.php')) {
+				if ($titulo !== '') echo '<h3 class="pp-titulo">' . as_pp_e($titulo) . '</h3>';
+				echo '<div class="pp-modulo-legado">';
+				as_pp_incluir_modulo(__DIR__ . '/modulos/' . $m . '.php', $db);
+				echo '</div>';
+			}
 			$o = trim(ob_get_clean());
 			if ($o === '') return '';
 			break;
