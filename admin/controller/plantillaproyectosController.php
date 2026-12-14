@@ -59,9 +59,14 @@ class plantillaproyectosController extends baseControl {
 		}elseif(@getimagesize($f['tmp_name']) === false){ $this->msgImg = ' ' . __("(la imagen no se guardó: el archivo no es una imagen válida)"); return false; }
 		$dir = dirname(__DIR__, 2) . '/img/plantilla/';
 		if(!is_dir($dir)) @mkdir($dir, 0775, true);
-		if(!is_dir($dir) || !is_writable($dir)){ $this->msgImg = ' ' . __("(la imagen no se guardó: la carpeta img/plantilla no existe o no tiene permiso de escritura)"); return false; }
+		if(!is_dir($dir)){ $this->msgImg = ' ' . __("(la imagen no se guardó: PHP no encuentra la carpeta img/plantilla)"); return false; }
 		$nombre = preg_replace('/[^a-z0-9\-]/', '', strtolower($prefijo)) . '-' . date('YmdHis') . '-' . substr(md5(uniqid('', true)), 0, 4) . '.' . $ext;
-		if(!move_uploaded_file($f['tmp_name'], $dir . $nombre)){ $this->msgImg = ' ' . __("(la imagen no se guardó: no se pudo mover el archivo a img/plantilla)"); return false; }
+		if(!@move_uploaded_file($f['tmp_name'], $dir . $nombre)){
+			$e = error_get_last();
+			$det = $e ? preg_replace('/^.*\):\s*/', '', strip_tags($e['message'])) : '';
+			$this->msgImg = ' ' . __("(la imagen no se guardó: no se pudo escribir en img/plantilla") . ($det !== '' ? ': ' . htmlspecialchars(substr(trim($det), 0, 160), ENT_QUOTES, 'UTF-8') : '') . ')';
+			return false;
+		}
 		return PATU . 'img/plantilla/' . $nombre;
 	}
 
