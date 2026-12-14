@@ -80,7 +80,7 @@ class convocatoriasController extends baseControl {
 			$fh = @fopen($f['tmp_name'], 'rb'); $cab = $fh ? fread($fh, 5) : ''; if($fh) fclose($fh);
 			if($cab !== '%PDF-') return false;
 		}elseif(@getimagesize($f['tmp_name']) === false) return false;
-		$dir = '../img/convocatorias/';
+		$dir = dirname(__DIR__, 2) . '/img/convocatorias/';
 		if(!is_dir($dir)) @mkdir($dir, 0775, true);
 		$nombre = preg_replace('/[^a-z0-9\-]/', '', strtolower($prefijo)) . '-' . date('YmdHis') . '.' . $ext;
 		if(!move_uploaded_file($f['tmp_name'], $dir . $nombre)) return false;
