@@ -57,7 +57,7 @@ class plantillaproyectosController extends baseControl {
 			$svg = (string)@file_get_contents($f['tmp_name']);
 			if(preg_match('#<script|on[a-z]+\s*=|javascript:|<foreignObject#i', $svg)) return false;
 		}elseif(@getimagesize($f['tmp_name']) === false){ $this->msgImg = ' ' . __("(la imagen no se guardó: el archivo no es una imagen válida)"); return false; }
-		$dir = '../img/plantilla/';
+		$dir = dirname(__DIR__, 2) . '/img/plantilla/';
 		if(!is_dir($dir)) @mkdir($dir, 0775, true);
 		if(!is_dir($dir) || !is_writable($dir)){ $this->msgImg = ' ' . __("(la imagen no se guardó: la carpeta img/plantilla no existe o no tiene permiso de escritura)"); return false; }
 		$nombre = preg_replace('/[^a-z0-9\-]/', '', strtolower($prefijo)) . '-' . date('YmdHis') . '-' . substr(md5(uniqid('', true)), 0, 4) . '.' . $ext;
