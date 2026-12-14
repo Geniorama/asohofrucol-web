@@ -33,6 +33,7 @@ function as_pp_modulos() {
 		'pnfh-caracterizacion' => 'PNFH: caracterización de productores con filtros y gráfica',
 		'pnfh-directorio' => 'PNFH: mapa del directorio de oficinas',
 		'pnfh-lineas' => 'PNFH: áreas por líneas productivas con filtros y gráfica',
+		'somos-bioinsumos' => 'Somos Agricultura Tropical: fichas descargables de bioinsumos (carrusel)',
 	);
 }
 
@@ -123,7 +124,7 @@ function as_pp_bloque($b, $pagina, $db = null) {
 			break;
 		case 'imagen_texto':
 			if ($img === '' && $titulo === '' && !$hayCont) return '';
-			$pos = isset($d['posicion']) && in_array($d['posicion'], array('izquierda', 'derecha'), true) ? $d['posicion'] : 'arriba';
+			$pos = isset($d['posicion']) && in_array($d['posicion'], array('izquierda', 'derecha', 'icono'), true) ? $d['posicion'] : 'arriba';
 			$o = '<div class="pp-tarjeta pp-tarjeta--' . $pos . '">'
 				. ($img !== '' ? '<img class="pp-tarjeta__img" src="' . as_pp_e($img) . '" alt="' . as_pp_e($alt) . '" loading="lazy">' : '')
 				. '<div class="pp-tarjeta__cuerpo">' . ($titulo !== '' ? '<h3 class="pp-titulo">' . as_pp_e($titulo) . '</h3>' : '') . ($hayCont ? '<div class="pp-texto">' . $cont . '</div>' : '') . '</div></div>';

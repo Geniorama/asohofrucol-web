@@ -266,7 +266,7 @@ class plantillaproyectosController extends baseControl {
 				$d['foto_alt'] = $this->plano(isset($_POST['foto_alt']) ? $_POST['foto_alt'] : '', 300);
 				break;
 			case 'imagen_texto':
-				$d['posicion'] = isset($_POST['posicion']) && in_array($_POST['posicion'], array('arriba', 'izquierda', 'derecha'), true) ? $_POST['posicion'] : 'arriba';
+				$d['posicion'] = isset($_POST['posicion']) && in_array($_POST['posicion'], array('arriba', 'icono', 'izquierda', 'derecha'), true) ? $_POST['posicion'] : 'arriba';
 				break;
 			case 'frase':
 				$d['frase'] = $this->plano(isset($_POST['frase']) ? $_POST['frase'] : '', 600);

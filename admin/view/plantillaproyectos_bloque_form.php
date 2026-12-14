@@ -51,7 +51,7 @@ $colorBloque = as_pp_color($sale['color']);
 	<label for="posicion" class="col-3"><?php echo __("Posición de la imagen"); ?></label>
 	<div class="col-4">
 		<select id="posicion" name="posicion" class="form-control">
-			<?php foreach(array('arriba' => __("Arriba del texto (tarjeta)"), 'izquierda' => __("A la izquierda"), 'derecha' => __("A la derecha")) as $k => $n){ ?>
+			<?php foreach(array('arriba' => __("Arriba del texto (tarjeta)"), 'icono' => __("Ícono pequeño arriba del título"), 'izquierda' => __("A la izquierda"), 'derecha' => __("A la derecha")) as $k => $n){ ?>
 			<option value="<?php echo $k; ?>"<?php if($pos === $k) echo ' selected'; ?>><?php echo $n; ?></option>
 			<?php } ?>
 		</select>

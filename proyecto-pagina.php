@@ -14,7 +14,7 @@ if (preg_match('/^[a-z0-9\-]{1,120}$/', $ppSlug)) {
 	$ppPag = ($rs && !$rs->EOF) ? $rs->fields : null;
 }
 ?>
-<link href="/assets/css/plantilla-proyectos.css?v=2" rel="stylesheet">
+<link href="/assets/css/plantilla-proyectos.css?v=3" rel="stylesheet">
 <?php if (!$ppPag) { ?>
 <main class="pp" id="contenido">
 	<div class="pp-contenedor pp-noexiste">
