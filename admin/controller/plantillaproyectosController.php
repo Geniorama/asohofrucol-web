@@ -45,18 +45,23 @@ class plantillaproyectosController extends baseControl {
 	}
 
 	private function subir($campo, $prefijo){
-		if(!isset($_FILES[$campo]) || empty($_FILES[$campo]['tmp_name']) || $_FILES[$campo]['error'] !== UPLOAD_ERR_OK) return '';
+		if(!isset($_FILES[$campo]) || (isset($_FILES[$campo]['error']) && $_FILES[$campo]['error'] === UPLOAD_ERR_NO_FILE)) return '';
 		$f = $_FILES[$campo];
+		if($f['error'] !== UPLOAD_ERR_OK || empty($f['tmp_name'])){
+			$this->msgImg = ' ' . __("(la imagen no se guardó: el servidor rechazó la subida, código") . ' ' . (int)$f['error'] . ')';
+			return false;
+		}
 		$ext = strtolower(pathinfo($f['name'], PATHINFO_EXTENSION));
 		if(!in_array($ext, array('jpg', 'jpeg', 'png', 'webp', 'gif', 'svg')) || $f['size'] <= 0 || $f['size'] > 15 * 1024 * 1024) return false;
 		if($ext === 'svg'){
 			$svg = (string)@file_get_contents($f['tmp_name']);
 			if(preg_match('#<script|on[a-z]+\s*=|javascript:|<foreignObject#i', $svg)) return false;
-		}elseif(@getimagesize($f['tmp_name']) === false) return false;
+		}elseif(@getimagesize($f['tmp_name']) === false){ $this->msgImg = ' ' . __("(la imagen no se guardó: el archivo no es una imagen válida)"); return false; }
 		$dir = '../img/plantilla/';
 		if(!is_dir($dir)) @mkdir($dir, 0775, true);
+		if(!is_dir($dir) || !is_writable($dir)){ $this->msgImg = ' ' . __("(la imagen no se guardó: la carpeta img/plantilla no existe o no tiene permiso de escritura)"); return false; }
 		$nombre = preg_replace('/[^a-z0-9\-]/', '', strtolower($prefijo)) . '-' . date('YmdHis') . '-' . substr(md5(uniqid('', true)), 0, 4) . '.' . $ext;
-		if(!move_uploaded_file($f['tmp_name'], $dir . $nombre)) return false;
+		if(!move_uploaded_file($f['tmp_name'], $dir . $nombre)){ $this->msgImg = ' ' . __("(la imagen no se guardó: no se pudo mover el archivo a img/plantilla)"); return false; }
 		return PATU . 'img/plantilla/' . $nombre;
 	}
 
