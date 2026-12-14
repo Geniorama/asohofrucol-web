@@ -120,3 +120,8 @@
 .pp-modulo-legado > section > .container-fluid { max-width: 100%; padding-left: 0; padding-right: 0; }
 .pp-modulo-legado .b-width80 { width: 100%; }
 .pp-modulo-legado .anchogrande { width: 100%; }
+
+/* Tarjeta con ícono pequeño (programas, líneas, servicios) */
+.pp-tarjeta--icono { text-align: center; }
+.pp-tarjeta--icono .pp-tarjeta__img { width: auto; max-width: 120px; max-height: 120px; aspect-ratio: auto; object-fit: contain; margin: 0 auto 12px; }
+.pp-tarjeta--icono .pp-texto { text-align: left; }
