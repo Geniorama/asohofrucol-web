@@ -113,3 +113,10 @@
 	.pp-frase blockquote p { font-size: 20px; }
 	.pp-pbi__marco { padding-top: 0; height: 70vh; max-height: 560px; }
 }
+
+/* Módulos heredados (estadísticas, informes, PNFH) dentro de la plantilla */
+.pp-modulo-legado { width: 100%; }
+.pp-modulo-legado > section > .container,
+.pp-modulo-legado > section > .container-fluid { max-width: 100%; padding-left: 0; padding-right: 0; }
+.pp-modulo-legado .b-width80 { width: 100%; }
+.pp-modulo-legado .anchogrande { width: 100%; }
