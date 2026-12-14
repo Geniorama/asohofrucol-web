@@ -9,7 +9,6 @@ $rssql = $db->Execute("SELECT * FROM contenidos WHERE seccion=30");
 $direcciones = $db->Execute("SELECT departamentos.codigo FROM directoriooficinas LEFT JOIN departamentos ON departamentos.id=directoriooficinas.departamento_id WHERE directoriooficinas.estado=1");
 $directorios = $db->Execute("SELECT DISTINCT dependencia FROM asodirectorios WHERE estado=1");
 $rssqlnuevo = $db->Execute("SELECT * FROM contenidos WHERE seccion=30 AND estado=1 AND nuevocontenido=1");
-$mujeresatendidas = $db->Execute("SELECT departamentos.codigo FROM mujeresatendidas LEFT JOIN departamentos ON departamentos.id=mujeresatendidas.departamento_id WHERE mujeresatendidas.estado=1");
 
 $mrurales = $db->Execute("SELECT TOP 6 * FROM mrurales order by id DESC");
 $mprotagonistas = $db->pageExecute("SELECT * FROM mprotagonistas order by id DESC",6,$pmp);
@@ -160,52 +159,9 @@ $(function(){let h=0;$('.btn-morado').map(function(){if($(this).height()>h){h=$(
 </div>
 
 
-<section id="elmapamujeresatendidas">
-  <div class="mapa-interac" style="position: relative;">
-	<img src="assets/img/quieneSomos/icon_mano.png" class="img-fluid mobil box-center">
-	<div class="b-height15 mobil"></div>
-	<div style="width: 100%; height: 600px" id="map"></div>
-	<div class="box-mapa box-mapa2" style="display:none">
-	  <h3 class="textgrandcollp morado text-left" id="mapadir">Meta</h3>
-	  <ul class="list-bloque">
-		<li>
-		  <img src="assets/img/pnfh/cf7.png" class="img-fluid iconomap">
-		  <div class="btextmap"><p><strong id="nombredir">900</strong></p><span>Mujeres atendidas</span></div>
-		</li>
-	  </ul>
-	</div>
-  </div>
+<section id="elmapamujeresatendidas"><!-- Componente reutilizable (G14 / RA01) -->
+<?php include_once(__DIR__ . '/inc/as-mapa-mujeres.php'); as_mapa_mujeres($db, 'map'); ?>
 </section>
-<script>
-$(function(){
-	var mapa1 = $('#map').vectorMap({
-		map: 'co_merc',
-		series: {
-			regions: [{
-				values: {<?php while(!$mujeresatendidas->EOF){echo "'".$mujeresatendidas->fields["codigo"]."': '#8C6DFF',";$mujeresatendidas->MoveNext();} ?>},
-				attribute: 'fill'
-			}]
-		},
-		onRegionClick: function(event, code){
-			var name = (code);
-			$.ajax({
-				type: "POST",
-				url: "traermujeresatendidas.php",
-				data: "codigo=" + name,
-				success: function(datos){
-					if(datos!='na'){
-						var arr = datos.split('&');
-						//alert(datos);
-						$(".box-mapa").show();
-						$("#nombredir").html(arr[0]);
-						$("#mapadir").html(arr[4]);
-					}
-				}
-			});
-		}
-	});
-});
-</script>
 <div class="container-fluid bg-gris5 d-none">
 	<div class="container py-4">
 		<div class="row justify-content-center align-items-center py-4">

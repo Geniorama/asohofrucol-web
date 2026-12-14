@@ -1,0 +1,115 @@
+/* ============================================================================
+   A·AS-8 · G14 · Plantilla de Proyectos
+   Arte: Zeplin "Página-Plantilla para Proyectos" (escritorio y celular).
+   --pp-color (principal) y --pp-color2 (acento) salen del CMS por página;
+   un bloque puede traer su propio --pp-color.
+   ============================================================================ */
+.pp { --pp-color: #00A0A6; --pp-color2: #FFE200; --pp-texto: #1d1d1b; color: var(--pp-texto); }
+.pp a:focus-visible { outline: 3px solid #ffe200; outline-offset: 2px; }
+.pp-contenedor { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+/* Encabezado */
+.pp-cab__in { display: grid; grid-template-columns: auto 1fr; gap: 24px 64px; align-items: center; padding-top: 44px; padding-bottom: 40px; max-width: 1000px; }
+.pp-cab__marca { display: flex; align-items: center; gap: 18px; }
+.pp-cab__circulo { width: 84px; height: 84px; border-radius: 50%; background: var(--pp-color); flex: none; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.pp-cab__circulo img { max-width: 70%; max-height: 70%; object-fit: contain; }
+.pp-cab__titulo { margin: 0; font-size: 46px; font-weight: 700; line-height: 1.1; color: var(--pp-color); }
+.pp-cab__desc { margin: 0; font-size: 16px; line-height: 1.5; }
+.pp-banner img { display: block; width: 100%; max-height: 520px; object-fit: cover; }
+
+/* Menú interno */
+.pp-menu { background: var(--pp-color); position: sticky; top: 0; z-index: 20; }
+.pp-menu__lista { list-style: none; margin: 0 auto; padding: 0; display: flex; max-width: 1400px; }
+.pp-menu__lista li { flex: 1 1 0; }
+.pp-menu__lista a { display: flex; align-items: center; justify-content: center; text-align: center; height: 100%; min-height: 52px; padding: 8px 12px; color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; }
+.pp-menu__lista a:hover { background: rgba(255, 255, 255, .15); color: #fff; }
+.pp-menu__lista a.is-activo { background: #fff; color: var(--pp-texto); }
+
+/* Cuerpo y filas */
+.pp-cuerpo { padding-top: 48px; padding-bottom: 64px; }
+.pp-col { margin-bottom: 40px; scroll-margin-top: 70px; }
+.pp-fila { display: grid; gap: 32px; margin-bottom: 40px; }
+.pp-fila--mitad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pp-fila--tercio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pp-fila > .pp-col { margin-bottom: 0; }
+.pp-titulo { font-size: 20px; font-weight: 700; margin: 0 0 14px; line-height: 1.3; }
+.pp-texto { font-size: 15px; line-height: 1.6; }
+.pp-texto > :last-child { margin-bottom: 0; }
+.pp-texto a { color: var(--pp-color); text-decoration: underline; }
+.pp-texto table { width: 100%; border-collapse: collapse; }
+.pp-texto th, .pp-texto td { border: 1px solid #ddd; padding: 6px 10px; }
+
+/* Encabezado de sección */
+.pp-seccion__cab { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.pp-seccion__ico { width: 54px; height: 54px; border-radius: 50%; background: var(--pp-color); color: #fff; display: flex; align-items: center; justify-content: center; flex: none; overflow: hidden; font-weight: 700; font-size: 18px; }
+.pp-seccion__ico img { max-width: 70%; max-height: 70%; object-fit: contain; }
+.pp-seccion__titulo { margin: 0; font-size: 32px; font-weight: 700; line-height: 1.15; }
+.pp-seccion--foto { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; align-items: center; }
+.pp-seccion--foto .pp-seccion__foto { grid-column: 2; grid-row: 1 / span 2; width: 100%; max-height: 320px; object-fit: cover; }
+.pp-seccion--foto .pp-seccion__cab, .pp-seccion--foto .pp-seccion__texto { grid-column: 1; }
+.pp-b--seccion { padding-top: 16px; }
+
+/* Imagen con título y texto */
+.pp-tarjeta__img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 16px; }
+.pp-tarjeta--arriba .pp-titulo { text-align: center; }
+.pp-tarjeta--izquierda, .pp-tarjeta--derecha { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+.pp-tarjeta--derecha .pp-tarjeta__img { order: 2; }
+.pp-tarjeta--izquierda .pp-tarjeta__img, .pp-tarjeta--derecha .pp-tarjeta__img { margin-bottom: 0; }
+
+/* Imagen */
+.pp-figura { margin: 0; }
+.pp-figura img { display: block; width: 100%; height: auto; }
+.pp-figura figcaption { font-size: 13px; color: #666; margin-top: 6px; }
+
+/* Frase destacada */
+.pp-frase { display: grid; grid-template-columns: 1fr; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+.pp-frase--img { grid-template-columns: 1fr 1fr; }
+.pp-frase__img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; display: block; }
+.pp-frase__caja { margin: 0; background: var(--pp-color); color: #fff; padding: 48px 8vw 48px 48px; display: flex; flex-direction: column; justify-content: center; }
+.pp-frase:not(.pp-frase--img) .pp-frase__caja { padding: 48px max(20px, calc(50vw - 550px)); }
+.pp-frase blockquote { margin: 0 0 12px; }
+.pp-frase blockquote p { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.35; }
+.pp-frase figcaption { font-size: 14px; font-style: italic; }
+
+/* Gráficas */
+.pp-titulo--grafica { font-size: 16px; }
+.pp-grafica { position: relative; height: 300px; }
+.pp-grafica--dona { height: 260px; }
+.pp-grafica.as-grafica-barras { height: 320px; }
+.pp-nota { font-size: 13px; color: #666; margin-top: 8px; }
+.pp-fila .pp-b--grafica, .pp-col--completo.pp-b--grafica { border-top: 1px solid #333; padding-top: 16px; }
+
+/* Power BI */
+.pp-pbi + .pp-pbi { margin-top: 28px; }
+.pp-pbi__titulo { font-size: 16px; font-weight: 700; margin: 0 0 10px; }
+.pp-pbi__marco { position: relative; padding-top: 59%; background: #eee; }
+.pp-pbi__marco iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.pp-pbi__enlace { margin: 8px 0 0; font-size: 14px; }
+.pp-pbi__enlace a { color: var(--pp-color); font-weight: 600; }
+.pp-pbi__enlace svg { width: 14px; height: 14px; vertical-align: -2px; }
+
+.pp-noexiste { padding: 60px 20px; }
+
+/* Celular */
+@media (max-width: 767px) {
+	.pp-cab__in { grid-template-columns: 1fr; padding-top: 28px; padding-bottom: 28px; gap: 18px; }
+	.pp-cab__circulo { width: 60px; height: 60px; }
+	.pp-cab__titulo { font-size: 34px; }
+	.pp-banner img { max-height: 240px; }
+	.pp-menu { position: static; }
+	.pp-menu__lista { flex-wrap: wrap; }
+	.pp-menu__lista li { flex: 1 1 50%; border-bottom: 1px solid rgba(255, 255, 255, .25); }
+	.pp-menu__lista li:nth-child(odd) { border-right: 1px solid rgba(255, 255, 255, .25); }
+	.pp-menu__lista li:last-child:nth-child(odd) { flex-basis: 100%; border-right: 0; }
+	.pp-cuerpo { padding-top: 32px; padding-bottom: 40px; }
+	.pp-fila--mitad, .pp-fila--tercio { grid-template-columns: 1fr; gap: 32px; }
+	.pp-seccion__titulo { font-size: 26px; }
+	.pp-seccion__ico { width: 46px; height: 46px; }
+	.pp-seccion--foto, .pp-tarjeta--izquierda, .pp-tarjeta--derecha, .pp-frase--img { grid-template-columns: 1fr; }
+	.pp-seccion--foto .pp-seccion__foto { grid-column: 1; grid-row: auto; }
+	.pp-tarjeta--derecha .pp-tarjeta__img { order: 0; }
+	.pp-frase__img { min-height: 200px; max-height: 260px; }
+	.pp-frase__caja, .pp-frase:not(.pp-frase--img) .pp-frase__caja { padding: 32px 20px; }
+	.pp-frase blockquote p { font-size: 20px; }
+	.pp-pbi__marco { padding-top: 0; height: 70vh; max-height: 560px; }
+}

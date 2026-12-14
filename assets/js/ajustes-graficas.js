@@ -90,7 +90,7 @@
 
 		// R10: con muchas categorías (p. ej. 24 departamentos) las barras verticales no
 		// caben en celular; ahí la gráfica pasa a barras horizontales con alto según el número de filas.
-		var horizontal = function () { return esMovil() && etiquetas.length > 8; };
+		var horizontal = function () { return opciones.horizontal === true || (esMovil() && etiquetas.length > 8); };
 
 		var opcionesChart = function () {
 			var movil = esMovil(), horiz = horizontal();
@@ -122,6 +122,7 @@
 				interaction: { mode: 'index', axis: horiz ? 'y' : 'x', intersect: false },
 				plugins: {
 					legend: {
+						display: opciones.sinLeyenda !== true,
 						position: 'bottom',
 						align: movil ? 'start' : 'center',
 						labels: { boxWidth: 14, boxHeight: 14, padding: movil ? 10 : 18, font: { size: movil ? 12 : 13 } }
