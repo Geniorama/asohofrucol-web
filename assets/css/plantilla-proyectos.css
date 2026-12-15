@@ -102,10 +102,10 @@
 	.pp-menu__lista li:nth-child(odd) { border-right: 1px solid rgba(255, 255, 255, .25); }
 	.pp-menu__lista li:last-child:nth-child(odd) { flex-basis: 100%; border-right: 0; }
 	.pp-cuerpo { padding-top: 32px; padding-bottom: 40px; }
-	.pp-fila--mitad, .pp-fila--tercio { grid-template-columns: 1fr; gap: 32px; }
+	.pp-fila--mitad, .pp-fila--tercio { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 	.pp-seccion__titulo { font-size: 26px; }
 	.pp-seccion__ico { width: 46px; height: 46px; }
-	.pp-seccion--foto, .pp-tarjeta--izquierda, .pp-tarjeta--derecha, .pp-frase--img { grid-template-columns: 1fr; }
+	.pp-seccion--foto, .pp-tarjeta--izquierda, .pp-tarjeta--derecha, .pp-frase--img { grid-template-columns: minmax(0, 1fr); }
 	.pp-seccion--foto .pp-seccion__foto { grid-column: 1; grid-row: auto; }
 	.pp-tarjeta--derecha .pp-tarjeta__img { order: 0; }
 	.pp-frase__img { min-height: 200px; max-height: 260px; }
@@ -125,3 +125,7 @@
 .pp-tarjeta--icono { text-align: center; }
 .pp-tarjeta--icono .pp-tarjeta__img { width: auto; max-width: 120px; max-height: 120px; aspect-ratio: auto; object-fit: contain; margin: 0 auto 12px; }
 .pp-tarjeta--icono .pp-texto { text-align: left; }
+
+/* Imágenes dentro del texto enriquecido y tarjetas: nunca más anchas que su columna */
+.pp-col, .pp-tarjeta, .pp-tarjeta__cuerpo { min-width: 0; }
+.pp-tarjeta__img, .pp-texto img { max-width: 100%; height: auto; }
