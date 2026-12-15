@@ -1,3 +1,5 @@
+<?php include_once(__DIR__ . '/inc/as-plantilla-switch.php');
+if (as_pp_reemplazo('somos-agricultura-tropical')) { $_GET['p'] = 'somos-agricultura-tropical'; include(__DIR__ . '/proyecto-pagina.php'); return; } ?>
 <?php
 $banners = $db->Execute("SELECT * FROM bannersHome WHERE seccion=6");
 $rssql = $db->Execute("SELECT * FROM contenidos WHERE id=79" );
