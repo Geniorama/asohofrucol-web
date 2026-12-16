@@ -46,16 +46,18 @@ function as_hdr_es_actual($url, $asNavPagina) {
 }
 
 // Logo (imagen del CMS o recorte del logo combinado actual mientras se cargan los definitivos)
-function as_hdr_logo($clave, $img, $alt, $url) {
+function as_hdr_logo($clave, $img, $alt, $url, $variante = 'vertical') {
 	$alt = as_nav_txt($alt);
 	$href = htmlspecialchars(as_nav_href($url), ENT_QUOTES, 'UTF-8');
 	if ($img !== '') {
 		$cont = '<img src="' . htmlspecialchars($img, ENT_QUOTES, 'UTF-8') . '" alt="' . $alt . '" class="as-logo__img">';
 	} else {
 		// G05: logos definitivos de Ekon 7 (SVG blanco, 10 dic). Se pueden reemplazar desde Admin > Menú del sitio.
-		$asLogoSvg = array('fnfh' => '/assets/logos/logo-Fondo-vertical.svg', 'asohofrucol' => '/assets/logos/logo-asohofrucol-vertical.svg');
+		// Encabezado: versión horizontal (ajuste Ekon 7, 15 dic); footer: vertical.
+		$v = $variante === 'horizontal' ? 'horizontal' : 'vertical';
+		$asLogoSvg = array('fnfh' => '/assets/logos/logo-Fondo-' . $v . '.svg', 'asohofrucol' => '/assets/logos/logo-asohofrucol-' . $v . '.svg');
 		if (isset($asLogoSvg[$clave])) {
-			$cont = '<img src="' . $asLogoSvg[$clave] . '" alt="' . $alt . '" class="as-logo__img as-logo__img--' . $clave . '">';
+			$cont = '<img src="' . $asLogoSvg[$clave] . '" alt="' . $alt . '" class="as-logo__img as-logo__img--' . $clave . ' as-logo__img--' . $v . '">';
 		} else {
 			$cont = '<span class="as-logo__recorte as-logo__recorte--' . $clave . '"><img src="/assets/img/LOGOS - Blanco.png" alt="' . $alt . '"></span>';
 		}
@@ -99,8 +101,8 @@ $asPseAlt = 'PSE - Pago Seguro en Línea: pague aquí la Cuota de Fomento Hortif
 		<div class="as-hdr__banda-in">
 			<div class="as-hdr__logos">
 				<?php
-				echo as_hdr_logo($asEnt, $asDatos['logo1'], $asDatos['logo1_alt'], $asDatos['logo1_url']);
-				echo as_hdr_logo($asOtra, $asDatos['logo2'], $asDatos['logo2_alt'], $asDatos['logo2_url']);
+				echo as_hdr_logo($asEnt, $asDatos['logo1'], $asDatos['logo1_alt'], $asDatos['logo1_url'], 'horizontal');
+				echo as_hdr_logo($asOtra, $asDatos['logo2'], $asDatos['logo2_alt'], $asDatos['logo2_url'], 'horizontal');
 				?>
 			</div>
 			<div class="as-hdr__acciones">

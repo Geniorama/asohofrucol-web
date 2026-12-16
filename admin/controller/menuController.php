@@ -40,16 +40,28 @@ class menuController extends baseControl {
 	}
 
 	// Guarda una imagen subida en img/menu/ y devuelve su ruta pública, '' si no hay archivo o false si no es válida
+	private $msgImg = '';
 	private function subir($campo, $prefijo, $tipos){
-		if(!isset($_FILES[$campo]) || empty($_FILES[$campo]['tmp_name']) || $_FILES[$campo]['error'] !== UPLOAD_ERR_OK) return '';
+		if(!isset($_FILES[$campo]) || (isset($_FILES[$campo]['error']) && $_FILES[$campo]['error'] === UPLOAD_ERR_NO_FILE)) return '';
 		$f = $_FILES[$campo];
+		if($f['error'] !== UPLOAD_ERR_OK || empty($f['tmp_name'])){ $this->msgImg = ' ' . __("(un logo no se guardó: el servidor rechazó la subida, código") . ' ' . (int)$f['error'] . ')'; return false; }
 		$ext = strtolower(pathinfo($f['name'], PATHINFO_EXTENSION));
-		if(!in_array($ext, $tipos) || $f['size'] <= 0 || $f['size'] > 8 * 1024 * 1024) return false;
-		if($ext !== 'svg' && @getimagesize($f['tmp_name']) === false) return false;
-		$dir = '../img/menu/';
+		if(!in_array($ext, $tipos) || $f['size'] <= 0 || $f['size'] > 8 * 1024 * 1024){ $this->msgImg = ' ' . __("(un logo no se guardó: use PNG, SVG, JPG o WEBP de máximo 8 MB)"); return false; }
+		if($ext === 'svg'){
+			$svg = (string)@file_get_contents($f['tmp_name']);
+			if(preg_match('#<script|on[a-z]+\s*=|javascript:|<foreignObject#i', $svg)){ $this->msgImg = ' ' . __("(un logo no se guardó: el SVG tiene código no permitido)"); return false; }
+		}elseif(@getimagesize($f['tmp_name']) === false){ $this->msgImg = ' ' . __("(un logo no se guardó: el archivo no es una imagen válida)"); return false; }
+		// Ruta absoluta: la relativa dependía del directorio de trabajo de PHP en IIS
+		$dir = dirname(__DIR__, 2) . '/img/menu/';
 		if(!is_dir($dir)) @mkdir($dir, 0775, true);
-		$nombre = preg_replace('/[^a-z0-9\-]/', '', strtolower($prefijo)) . '-' . date('YmdHis') . '.' . $ext;
-		if(!move_uploaded_file($f['tmp_name'], $dir . $nombre)) return false;
+		if(!is_dir($dir)){ $this->msgImg = ' ' . __("(un logo no se guardó: PHP no encuentra la carpeta img/menu)"); return false; }
+		$nombre = preg_replace('/[^a-z0-9\-]/', '', strtolower($prefijo)) . '-' . date('YmdHis') . '-' . substr(md5(uniqid('', true)), 0, 4) . '.' . $ext;
+		if(!@move_uploaded_file($f['tmp_name'], $dir . $nombre)){
+			$e = error_get_last();
+			$det = $e ? preg_replace('/^.*\):\s*/', '', strip_tags($e['message'])) : '';
+			$this->msgImg = ' ' . __("(un logo no se guardó: no se pudo escribir en img/menu") . ($det !== '' ? ': ' . htmlspecialchars(substr(trim($det), 0, 160), ENT_QUOTES, 'UTF-8') : '') . ')';
+			return false;
+		}
 		return PATU . 'img/menu/' . $nombre;
 	}
 
@@ -194,7 +206,7 @@ class menuController extends baseControl {
 		foreach(array('logo1', 'logo2') as $campo){
 			if(!empty($_POST['quitar_' . $campo])) $entra[$campo] = '';
 			$img = $this->subir($campo, 'logo-' . $clave . '-' . $campo, array('png', 'svg', 'jpg', 'jpeg', 'webp', 'gif'));
-			if($img === false) $msg = ' ' . __("(un logo no se guardó: use PNG, SVG, JPG o WEBP de máximo 8 MB)");
+			if($img === false) $msg = $this->msgImg;
 			elseif($img !== '') $entra[$campo] = $img;
 		}
 		$ret = $this->obj->editandoEntidad($clave, $entra);
