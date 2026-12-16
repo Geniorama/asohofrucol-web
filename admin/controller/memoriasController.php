@@ -42,6 +42,13 @@ class memoriasController extends baseControl {
 		return $this->corta($v, 500);
 	}
 
+	// Uno o varios enlaces de video, uno por línea
+	private function videos($v){
+		$l = array();
+		foreach(preg_split('/[\r\n]+/', (string)$v) as $u){ $u = $this->url($u); if($u !== '') $l[] = $u; }
+		return $this->corta(implode("\n", $l), 500);
+	}
+
 	private function subirPdf($campo, $prefijo){
 		if(!isset($_FILES[$campo]) || empty($_FILES[$campo]['tmp_name'])) return '';
 		$f = $_FILES[$campo];
@@ -100,7 +107,7 @@ class memoriasController extends baseControl {
 			'titulo' => htmlentities($this->plano(isset($_POST['titulo']) ? $_POST['titulo'] : '', 300), ENT_QUOTES, 'UTF-8'),
 			'pdf_url' => $this->url(isset($_POST['pdf_url']) ? $_POST['pdf_url'] : ''),
 			'conferencias' => $conf ? json_encode($conf) : '',
-			'video_url' => $this->url(isset($_POST['video_url']) ? $_POST['video_url'] : ''),
+			'video_url' => $this->videos(isset($_POST['video_url']) ? $_POST['video_url'] : ''),
 			'estado' => !empty($_POST['estado']) ? 1 : 0,
 		);
 	}
@@ -114,7 +121,8 @@ class memoriasController extends baseControl {
 	}
 
 	private function avisoVideo($entra){
-		return ($entra['video_url'] !== '' && as_mem_youtube_id($entra['video_url']) === '') ? ' ' . __("(Ojo: el enlace del video no parece de YouTube; no se mostrará)") : '';
+		$n = $entra['video_url'] === '' ? 0 : count(preg_split('/\n/', $entra['video_url']));
+		return ($n > count(as_mem_videos($entra['video_url']))) ? ' ' . __("(Ojo: algún enlace de video no es de YouTube; no se mostrará)") : '';
 	}
 
 	public function agregando(){
