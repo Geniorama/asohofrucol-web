@@ -16,6 +16,16 @@ function as_mem_youtube_id($u) {
 	return '';
 }
 
+// Ids de YouTube de un campo con uno o varios enlaces (uno por línea)
+function as_mem_videos($v) {
+	$ids = array();
+	foreach (preg_split('/[\r\n]+/', html_entity_decode((string)$v, ENT_QUOTES, 'UTF-8')) as $l) {
+		$id = as_mem_youtube_id($l);
+		if ($id !== '' && !in_array($id, $ids, true)) $ids[] = $id;
+	}
+	return $ids;
+}
+
 function as_mem_t($t) {
 	return htmlspecialchars(html_entity_decode((string)$t, ENT_QUOTES, 'UTF-8'), ENT_QUOTES, 'UTF-8');
 }
@@ -62,7 +72,7 @@ function as_mem_componente($db, $param = 'paginamem', $porPagina = 4) {
 		$id = (int)$e['id'];
 		$pdf = as_mem_url($e['pdf_url']);
 		$conf = as_mem_conferencias($e['conferencias']);
-		$yt = as_mem_youtube_id($e['video_url']); ?>
+		$vids = as_mem_videos($e['video_url']); ?>
 		<article class="as-mem-card" aria-labelledby="as-mem-t<?php echo $id; ?>">
 			<?php if ((int)$e['anio']) { ?><p class="as-mem-anio"><?php echo (int)$e['anio']; ?></p><?php } ?>
 			<h3 class="as-mem-nombre" id="as-mem-t<?php echo $id; ?>"><?php echo as_mem_t($e['titulo']); ?></h3>
@@ -74,7 +84,7 @@ function as_mem_componente($db, $param = 'paginamem', $porPagina = 4) {
 				<span class="as-mem-sr">(se abre en una pestaña nueva)</span>
 			</a>
 			<?php } ?>
-			<?php if ($conf || $yt !== '') { ?>
+			<?php if ($conf || $vids) { ?>
 			<div class="as-mem-acordeon">
 				<?php if ($conf) { ?>
 				<details class="as-mem-item">
@@ -91,13 +101,15 @@ function as_mem_componente($db, $param = 'paginamem', $porPagina = 4) {
 					</div>
 				</details>
 				<?php } ?>
-				<?php if ($yt !== '') { ?>
+				<?php if ($vids) { ?>
 				<details class="as-mem-item as-mem-item-video">
-					<summary>Video del evento</summary>
+					<summary><?php echo count($vids) > 1 ? 'Videos del evento' : 'Video del evento'; ?></summary>
 					<div class="as-mem-cuerpo">
+						<?php foreach ($vids as $k => $yt) { ?>
 						<div class="as-mem-video">
-							<iframe data-src="https://www.youtube-nocookie.com/embed/<?php echo $yt; ?>" title="Video: <?php echo as_mem_t($e['titulo']); ?>" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+							<iframe data-src="https://www.youtube-nocookie.com/embed/<?php echo $yt; ?>" title="Video<?php echo count($vids) > 1 ? ' ' . ($k + 1) : ''; ?>: <?php echo as_mem_t($e['titulo']); ?>" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
 						</div>
+						<?php } ?>
 					</div>
 				</details>
 				<?php } ?>
@@ -117,8 +129,8 @@ function as_mem_componente($db, $param = 'paginamem', $porPagina = 4) {
 	// El iframe de YouTube se carga solo al abrir el acordeón del video
 	document.querySelectorAll('.as-mem-item-video').forEach(function (d) {
 		d.addEventListener('toggle', function () {
-			var f = d.querySelector('iframe[data-src]');
-			if (d.open && f) { f.src = f.getAttribute('data-src'); f.removeAttribute('data-src'); }
+			if (!d.open) return;
+			d.querySelectorAll('iframe[data-src]').forEach(function (f) { f.src = f.getAttribute('data-src'); f.removeAttribute('data-src'); });
 		});
 	});
 	</script>
