@@ -62,7 +62,7 @@ function as_mem_componente($db, $param = 'paginamem', $porPagina = 4) {
 	<div class="row align-items-center as-mem-titulo" id="memorias">
 		<div class="col-sm-8">
 			<div class="intitulo middle">
-				<img src="assets/img/biblioteca/iconblio2.png" class="img-fluid" alt="" />
+				<span class="as-mem-icono" aria-hidden="true"><img src="assets/img/biblioteca/iconblio2.png" class="img-fluid" alt="" /><svg viewBox="0 0 81 109" focusable="false"><rect x="31" y="50" width="22" height="25" fill="#ff0000"/><text x="41" y="69.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#fff">M</text></svg></span><!-- ícono de la Biblioteca con la letra M del diseño -->
 				<h2 class="rojo">Memorias de eventos</h2>
 			</div>
 		</div>
