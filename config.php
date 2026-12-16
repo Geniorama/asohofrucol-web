@@ -16,7 +16,10 @@ $base_url = str_replace($base_url, "", $_SERVER['REQUEST_URI']);
 
 $a = explode("?", $base_url);
 
-$current_uri = explode("/", $a[0]);
+// URLs /fnfh/... y /administrador-fondo (estructura aprobada, ver inc/as-rutas.php)
+include_once __DIR__ . '/inc/as-rutas.php';
+$asRutaInfo = as_rutas_analizar($a[0]);
+$current_uri = array('', $asRutaInfo['pagina'] === 'home' ? '' : $asRutaInfo['pagina']);
 
 if (empty($current_uri[1])) {
 

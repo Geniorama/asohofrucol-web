@@ -15,24 +15,43 @@
 
 $asNavClaves = array('fnfh', 'asohofrucol');
 
-// 'leyes#manual' -> 'leyes'; '/fnfh/recaudo' -> 'recaudo'; URL externa -> ''
+// Valor del CMS -> archivo de la página (sin .php). URL externa o ancla -> ''
+//   Relativo = nombre de archivo (como está guardado el menú): 'leyes#manual' -> 'leyes', 'fnfh' -> 'fnfh'
+//   Absoluto = URL pública: '/fnfh/quienes-somos' -> 'fnfh', '/administrador-fondo' -> 'quienes-somos'
 function as_nav_ruta($url) {
 	$u = trim(html_entity_decode((string)$url, ENT_QUOTES, 'UTF-8'));
 	if ($u === '' || preg_match('#^([a-z][a-z0-9+.-]*:|//)#i', $u)) return '';
 	if ($u[0] === '#') return '';
 	$u = preg_replace('/[#?].*$/', '', $u);
+	if ($u !== '' && $u[0] === '/') return strtolower(as_rutas_analizar($u)['pagina']);
 	$u = trim($u, '/');
-	if ($u === '' || strtolower($u) === 'index') return 'home';
+	if ($u === '' || in_array(strtolower($u), array('index', 'home'), true)) return 'home';
 	$partes = explode('/', $u);
 	return strtolower(end($partes));
 }
 
-// Valor guardado en el CMS -> href listo para imprimir (sin escapar)
-function as_nav_href($url) {
+// Archivo -> URL pública según el contexto (regla general del prefijo /fnfh/).
+// Las páginas exclusivas de una entidad siempre usan la URL de esa entidad.
+function as_nav_url($pagina, $entidad) {
+	global $asNavExclusivas;
+	$pagina = strtolower((string)$pagina);
+	if (isset($asNavExclusivas[$pagina])) $entidad = $asNavExclusivas[$pagina];
+	if ($pagina === 'home' || $pagina === '') return $entidad === 'fnfh' ? '/fnfh' : '/';
+	$slug = array_search($pagina, as_rutas_alias($entidad), true);
+	if ($slug === false) $slug = $pagina;
+	return ($entidad === 'fnfh' ? '/fnfh/' : '/') . $slug;
+}
+
+// Valor guardado en el CMS -> href listo para imprimir (sin escapar), en el contexto activo
+function as_nav_href($url, $entidad = null) {
+	global $asNavEntidad;
 	$u = trim(html_entity_decode((string)$url, ENT_QUOTES, 'UTF-8'));
 	if ($u === '') return '#';
-	if (preg_match('#^([a-z][a-z0-9+.-]*:|//|/|\#)#i', $u)) return $u;
-	return '/' . $u;
+	if (preg_match('#^([a-z][a-z0-9+.-]*:|//|\#)#i', $u)) return $u;
+	$pagina = as_nav_ruta($u);
+	if ($pagina === '') return $u[0] === '/' ? $u : '/' . $u;
+	$resto = preg_match('/[#?].*$/', $u, $m) ? $m[0] : '';
+	return as_nav_url($pagina, $entidad !== null ? $entidad : (isset($asNavEntidad) ? $asNavEntidad : 'asohofrucol')) . $resto;
 }
 
 // Texto guardado con entidades HTML -> texto seguro para imprimir
@@ -113,8 +132,8 @@ function as_nav_cargar($db, $claves) {
 
 function as_nav_entidades($db) {
 	$ent = array(
-		'fnfh' => array('clave' => 'fnfh', 'nombre' => 'FNFH', 'logo1' => '', 'logo1_alt' => 'Fondo Nacional de Fomento Hortifrutícola', 'logo1_url' => '/home?entidad=fnfh', 'logo2' => '', 'logo2_alt' => 'Asohofrucol', 'logo2_url' => '/home?entidad=asohofrucol'),
-		'asohofrucol' => array('clave' => 'asohofrucol', 'nombre' => 'ASOHOFRUCOL', 'logo1' => '', 'logo1_alt' => 'Asohofrucol', 'logo1_url' => '/home?entidad=asohofrucol', 'logo2' => '', 'logo2_alt' => 'Fondo Nacional de Fomento Hortifrutícola', 'logo2_url' => '/home?entidad=fnfh'),
+		'fnfh' => array('clave' => 'fnfh', 'nombre' => 'FNFH', 'logo1' => '', 'logo1_alt' => 'Fondo Nacional de Fomento Hortifrutícola', 'logo1_url' => '/fnfh', 'logo2' => '', 'logo2_alt' => 'Asohofrucol', 'logo2_url' => '/?entidad=asohofrucol'),
+		'asohofrucol' => array('clave' => 'asohofrucol', 'nombre' => 'ASOHOFRUCOL', 'logo1' => '', 'logo1_alt' => 'Asohofrucol', 'logo1_url' => '/?entidad=asohofrucol', 'logo2' => '', 'logo2_alt' => 'Fondo Nacional de Fomento Hortifrutícola', 'logo2_url' => '/fnfh'),
 	);
 	$rs = @$db->Execute("SELECT clave, nombre, logo1, logo1_alt, logo1_url, logo2, logo2_alt, logo2_url FROM menu_entidades WHERE estado=1 ORDER BY orden, id");
 	if ($rs) {
@@ -152,45 +171,71 @@ foreach ($asNavRutas as $asR => $asEnts) {
 	if (count($asEnts) === 1) $asNavExclusivas[$asR] = key($asEnts);
 }
 
+// Quiénes somos del Fondo y Administrador del Fondo tienen URL fija por entidad
+$asNavExclusivas['fnfh'] = 'fnfh';
+$asNavExclusivas['quienes-somos'] = 'asohofrucol';
+
 $asNavPagina = strtolower(CURRENT_PAGE);
 
-// 0. Rutas con barra final o con más de un segmento (/fnfh/, /fnfh/recaudo).
-//    (302 mientras se define la estructura final). El sitio enruta solo por el primer segmento y sus recursos usan rutas
-//    relativas: sin esto la página carga sin estilos ni scripts.
-//    /fnfh/<página> lleva a /<página> en contexto FNFH (interino mientras se
-//    valida con Ekon 7 la estructura de URL /fnfh/); el resto, al primer segmento.
+// ---------------------------------------------------------------- URLs /fnfh/ (aprobadas por Ekon 7, 14 dic)
+// Ver inc/as-rutas.php. El contexto sale de la URL: /fnfh/... = FNFH; sin prefijo = ASOHOFRUCOL,
+// salvo páginas compartidas visitadas con la cookie de FNFH (se mantiene el contexto al navegar).
 $asRuta = (string)strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
-if ($asRuta !== '/' && preg_match('#^/([A-Za-z0-9_-]+)(/.*)$#', $asRuta, $asM) && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
-	$asSegs = array_values(array_filter(explode('/', $asM[2]), 'strlen'));
-	$asDestino = '/' . $asM[1];
-	if (strtolower($asM[1]) === 'fnfh' && isset($asSegs[0]) && preg_match('/^[A-Za-z0-9_-]+$/', $asSegs[0]) && is_file(dirname(__DIR__) . '/' . $asSegs[0] . '.php')) {
-		$asDestino = '/' . $asSegs[0];
-		setcookie('as_entidad', 'fnfh', time() + 60 * 60 * 24 * 180, '/');
-	}
-	$asQsTxt = (string)parse_url($_SERVER['REQUEST_URI'], PHP_URL_QUERY);
-	header('Location: ' . $asDestino . ($asQsTxt !== '' ? '?' . $asQsTxt : ''), true, 302);
+$asRutaInfo = as_rutas_analizar($asRuta);
+$asQsTxt = (string)parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_QUERY);
+$asEsGet = in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', array('GET', 'HEAD'), true);
+$asExiste = $asNavPagina === 'home' || (preg_match('/^[a-z0-9_-]+$/i', $asNavPagina) && is_file(dirname(__DIR__) . '/' . $asNavPagina . '.php'));
+$asCookie = (isset($_COOKIE['as_entidad']) && in_array($_COOKIE['as_entidad'], $asNavClaves, true)) ? $_COOKIE['as_entidad'] : '';
+
+function as_nav_redirigir($destino, $qs, $codigo) {
+	header('Location: ' . $destino . ($qs !== '' ? '?' . $qs : ''), true, $codigo);
 	exit;
 }
 
-// 1. Selector "Estás en:" (?entidad=...)
-if (isset($_GET['entidad']) && in_array(strtolower($_GET['entidad']), $asNavClaves, true) && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
+// 1. Selector "Estás en:" (?entidad=...): misma página en el otro contexto, o su inicio si es exclusiva
+if (isset($_GET['entidad']) && in_array(strtolower($_GET['entidad']), $asNavClaves, true) && $asEsGet) {
 	$asNuevo = strtolower($_GET['entidad']);
 	setcookie('as_entidad', $asNuevo, time() + 60 * 60 * 24 * 180, '/');
 	$asQs = $_GET;
 	unset($asQs['entidad']);
-	$asDestino = strtok($_SERVER['REQUEST_URI'], '?') . (count($asQs) ? '?' . http_build_query($asQs) : '');
-	header('Location: ' . $asDestino, true, 302);
-	exit;
+	if (!$asExiste || (isset($asNavExclusivas[$asNavPagina]) && $asNavExclusivas[$asNavPagina] !== $asNuevo)) {
+		$asDestino = as_nav_url('home', $asNuevo);
+		$asQs = array();
+	} else {
+		$asDestino = as_nav_url($asNavPagina, $asNuevo);
+	}
+	as_nav_redirigir($asDestino, http_build_query($asQs), 302);
 }
 
-// 2-4. Página exclusiva, cookie o predeterminado
+// 2. Contexto activo
 if (isset($asNavExclusivas[$asNavPagina])) {
 	$asNavEntidad = $asNavExclusivas[$asNavPagina];
-	if (($_COOKIE['as_entidad'] ?? '') !== $asNavEntidad) setcookie('as_entidad', $asNavEntidad, time() + 60 * 60 * 24 * 180, '/');
-} elseif (isset($_COOKIE['as_entidad']) && in_array($_COOKIE['as_entidad'], $asNavClaves, true)) {
-	$asNavEntidad = $_COOKIE['as_entidad'];
-} else {
+} elseif ($asRutaInfo['fnfh']) {
+	$asNavEntidad = 'fnfh';
+} elseif ($asNavPagina === 'home' || $asCookie === '') {
+	// asohofrucol.com.co/ es la entrada de ASOHOFRUCOL
 	$asNavEntidad = 'asohofrucol';
+} else {
+	$asNavEntidad = $asCookie;
 }
+
+// 3. URL definitiva de la página. URL vieja (/recaudo, /quienes-somos, /fnfh/recaudo/) -> 301;
+//    página compartida sin prefijo con la cookie de FNFH -> 302 a /fnfh/<página>.
+if ($asEsGet && $asExiste) {
+	$asCanonica = as_nav_url($asNavPagina, $asNavEntidad);
+	if (strcasecmp($asRuta, $asCanonica) !== 0) {
+		$asPorCookie = !isset($asNavExclusivas[$asNavPagina]) && !$asRutaInfo['fnfh'] && $asNavEntidad === 'fnfh';
+		as_nav_redirigir($asCanonica, $asQsTxt, $asPorCookie ? 302 : 301);
+	}
+} elseif ($asEsGet && $asRutaInfo['segs'] > ($asRutaInfo['fnfh'] ? 2 : 1)) {
+	// Página inexistente con subcarpetas: al primer segmento (los recursos usan rutas relativas)
+	as_nav_redirigir($asRutaInfo['fnfh'] ? '/fnfh' : '/' . strtok(ltrim($asRuta, '/'), '/'), $asQsTxt, 302);
+}
+if ($asCookie !== $asNavEntidad) setcookie('as_entidad', $asNavEntidad, time() + 60 * 60 * 24 * 180, '/');
+
+// Para <head>: <base href="/"> en URLs con subcarpeta y canonical (las compartidas apuntan a la URL sin prefijo)
+$asNavBase = $asRutaInfo['segs'] > 1;
+$asNavCanonica = $asExiste ? as_nav_url($asNavPagina, 'asohofrucol') : '';
+if ($asNavPagina === 'home') $asNavCanonica = as_nav_url('home', $asNavEntidad);
 
 $asNavDatosEntidades = as_nav_entidades($db);

@@ -59,7 +59,7 @@ while (!$vinculos->EOF) {
 			</a>
 		</div>
 		<div class="col-box">
-			<a href="fnfh" class="box-menu-colores backnarj fn hover-effect4">
+			<a href="/fnfh/quienes-somos" class="box-menu-colores backnarj fn hover-effect4">
 				<img src="assets/img/menu/menu-4.svg" class="img-fluid">
 				<p class="text-center">FNFH</p>
 			</a>

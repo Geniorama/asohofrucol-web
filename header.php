@@ -23,16 +23,15 @@ $asDatos = $asNavDatosEntidades[$asEnt];
 $asColorEnt = ($asEnt === 'fnfh') ? '#008A00' : '#006C00';
 $asColorVar = '--as-color-entidad-' . $asEnt;
 
-// Selector "Estás en:": FNFH lleva a /fnfh. ASOHOFRUCOL: en páginas compartidas se queda
-// en la misma página; si la página es exclusiva de FNFH, lleva al inicio.
+// Selector "Estás en:": en páginas compartidas lleva a la misma página en el otro contexto
+// (/noticiasyeventos <-> /fnfh/noticiasyeventos); si la página es exclusiva, al inicio de la otra entidad.
+// La URL final la resuelve inc/as-navegacion.php al recibir ?entidad=.
 $asRutaActual = strtok($_SERVER['REQUEST_URI'], '?');
 $asQsActual = $_GET;
 unset($asQsActual['entidad']);
 function as_hdr_selector_url($clave, $asRutaActual, $asQsActual, $asNavExclusivas, $asNavPagina) {
-	// FNFH lleva a su página /fnfh (Angel, 10 dic) mientras se define con Ekon 7 la estructura de URL /fnfh/
-	if ($clave === 'fnfh') return '/fnfh?entidad=fnfh';
 	if (isset($asNavExclusivas[$asNavPagina]) && $asNavExclusivas[$asNavPagina] !== $clave) {
-		return '/home?entidad=' . $clave;
+		return as_nav_url('home', $clave) . ($clave === 'asohofrucol' ? '?entidad=asohofrucol' : '');
 	}
 	$qs = $asQsActual;
 	$qs['entidad'] = $clave;
@@ -48,7 +47,7 @@ function as_hdr_es_actual($url, $asNavPagina) {
 // Logo (imagen del CMS o recorte del logo combinado actual mientras se cargan los definitivos)
 function as_hdr_logo($clave, $img, $alt, $url) {
 	$alt = as_nav_txt($alt);
-	$href = htmlspecialchars(as_nav_href($url), ENT_QUOTES, 'UTF-8');
+	$href = htmlspecialchars(as_nav_href($url, $clave), ENT_QUOTES, 'UTF-8');
 	if ($img !== '') {
 		$cont = '<img src="' . htmlspecialchars($img, ENT_QUOTES, 'UTF-8') . '" alt="' . $alt . '" class="as-logo__img">';
 	} else {
@@ -190,7 +189,7 @@ if ($asNavPagina !== 'home' && $asNavPagina !== '') {
 			} elseif (as_hdr_es_actual($asMI['url'], $asNavPagina)) { $asMigaHallada = array(null, $asMI); break 2; }
 		}
 	}
-	$asMigas[] = array('titulo' => 'Inicio', 'url' => '/home');
+	$asMigas[] = array('titulo' => 'Inicio', 'url' => as_nav_url('home', $asEnt));
 	if ($asMigaHallada) {
 		if ($asMigaHallada[0]) $asMigas[] = array('titulo' => html_entity_decode($asMigaHallada[0]['titulo'], ENT_QUOTES, 'UTF-8'), 'url' => '');
 		$asMigas[] = array('titulo' => html_entity_decode($asMigaHallada[1]['titulo'], ENT_QUOTES, 'UTF-8'), 'url' => '');

@@ -69,6 +69,12 @@ if(CURRENT_FILE == 'mas_rurales.php'){include(CURRENT_FILE);exit;}
 <html lang="en">
 
 <head>
+<?php if (!empty($asNavBase)) { // URLs /fnfh/<página>: los recursos del sitio usan rutas relativas a la raíz ?>
+  <base href="/">
+<?php } ?>
+<?php if (!empty($asNavCanonica)) { $asCanQs = $_GET; unset($asCanQs['entidad'], $asCanQs['vista']); ?>
+  <link rel="canonical" href="https://www.asohofrucol.com.co<?php echo htmlspecialchars($asNavCanonica . ($asCanQs ? '?' . http_build_query($asCanQs) : ''), ENT_QUOTES, 'UTF-8'); ?>">
+<?php } ?>
   <!-- Required meta tags -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1116,6 +1122,19 @@ if(CURRENT_FILE == 'menu.php'){
 <script src="assets/js/main.js"></script>
 <script src="assets/js/new-main.js"></script>
 <script src="assets/js/megamenu.js?v=4"></script>
+<?php if (!empty($asNavBase)) { ?>
+<script>
+// Con <base href="/"> los enlaces "#ancla" apuntarían al inicio: se quedan en la página actual.
+document.addEventListener('click', function (e) {
+	if (e.defaultPrevented || !e.target.closest) return;
+	var a = e.target.closest('a[href^="#"]');
+	if (!a || (a.target && a.target !== '_self')) return;
+	e.preventDefault();
+	var h = a.getAttribute('href');
+	if (h.length > 1) location.hash = h;
+});
+</script>
+<?php } ?>
 <script>
 document.addEventListener("keyup", detectTabKey);
 
