@@ -23,11 +23,17 @@ function as_nav_ruta($url) {
 	if ($u === '' || preg_match('#^([a-z][a-z0-9+.-]*:|//)#i', $u)) return '';
 	if ($u[0] === '#') return '';
 	$u = preg_replace('/[#?].*$/', '', $u);
-	if ($u !== '' && $u[0] === '/') return strtolower(as_rutas_analizar($u)['pagina']);
+	// Archivos (/img/x.pdf) y rutas con subcarpetas no son páginas: se dejan como están
+	if (strpos($u, '.') !== false) return '';
+	if ($u !== '' && $u[0] === '/') {
+		$info = as_rutas_analizar($u);
+		if ($info['segs'] > ($info['fnfh'] ? 2 : 1)) return '';
+		return strtolower($info['pagina']);
+	}
 	$u = trim($u, '/');
 	if ($u === '' || in_array(strtolower($u), array('index', 'home'), true)) return 'home';
-	$partes = explode('/', $u);
-	return strtolower(end($partes));
+	if (strpos($u, '/') !== false) return '';
+	return strtolower($u);
 }
 
 // Archivo -> URL pública según el contexto (regla general del prefijo /fnfh/).
