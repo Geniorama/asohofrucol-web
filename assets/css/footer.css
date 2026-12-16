@@ -69,7 +69,7 @@
 /* Franja inferior */
 .as-ftr__legal { background: #fff; color: #676767; }
 .as-ftr__legal > .as-ftr__in { padding-top: 18px; padding-bottom: 26px; }
-.as-ftr__legal-lista {
+.as-ftr .as-ftr__legal-lista {   /* .as-ftr ul quitaba el padding */
 	display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px;
 	padding-bottom: 18px; border-bottom: 1px solid #E3E3E3;   /* enlaces centrados entre la franja verde y la línea (ajuste Ekon 7, 15 dic) */
 }
@@ -105,7 +105,7 @@
 	.as-ftr__titulo--linea { margin-bottom: 18px !important; }
 	.as-ftr__plat-lista { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
 	.as-ftr__plat-lista li { font-size: 14px; }
-	.as-ftr__legal-lista { display: block; }
+	.as-ftr .as-ftr__legal-lista { display: block; }
 	.as-ftr__legal-lista li { font-size: 12px; margin-bottom: 10px; }
 	.as-ftr__creditos { display: block; }
 	.as-ftr__creditos p { font-size: 12px; margin-bottom: 12px; }
