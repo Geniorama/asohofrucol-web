@@ -39,7 +39,7 @@ $memN = is_array($lista) ? count($lista) : 0;
 		<div><?php echo as_mem_t($e['titulo']); ?></div>
 		<div><?php echo trim((string)$e['pdf_url']) !== '' ? '<i class="fas fa-check text-success" title="'.__("Sí").'"></i>' : '—'; ?></div>
 		<div><?php echo count(as_mem_conferencias($e['conferencias'])); ?></div>
-		<div><?php echo as_mem_youtube_id($e['video_url']) !== '' ? '<i class="fas fa-check text-success" title="'.__("Sí").'"></i>' : (trim((string)$e['video_url']) !== '' ? '<span class="text-danger" title="'.__("Enlace no reconocido").'">!</span>' : '—'); ?></div>
+		<div><?php $nv = count(as_mem_videos($e['video_url'])); echo $nv ? $nv : (trim((string)$e['video_url']) !== '' ? '<span class="text-danger" title="'.__("Enlace no reconocido").'">!</span>' : '—'); ?></div>
 		<div><?php echo $vis ? __("Visible") : '<span class="text-danger">'.__("Oculto").'</span>'; ?></div>
 		<div class="mem-acc">
 			<a class="btn btn-default btn-sm" title="<?php echo __("Editar"); ?>" href="<?php echo PATO; ?>memorias/editar/<?php echo $id; ?>/"><i class="fas fa-edit"></i> <?php echo __("Editar"); ?></a>

@@ -1,5 +1,3 @@
-<?php include_once(__DIR__ . '/inc/as-plantilla-switch.php');
-if (as_pp_reemplazo('proyectos')) { $_GET['p'] = 'proyectos'; include(__DIR__ . '/proyecto-pagina.php'); return; } ?>
 <!-- Ajustes medianos 2026 (R07/R10): Chart.js 4 aislado como window.Chart4; window.Chart sigue siendo la v1 del sitio -->
 <script>window.__asChart1 = window.Chart;</script>
 <script src="assets/js/chart4/chart.umd.min.js"></script>

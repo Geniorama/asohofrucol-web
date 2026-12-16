@@ -49,10 +49,10 @@ if(!$conf) $conf[] = array('titulo' => '', 'conferencistas' => '');
 </div>
 
 <div class="form-group row">
-	<label for="video_url" class="col-3"><?php echo __("Video de YouTube"); ?></label>
+	<label for="video_url" class="col-3"><?php echo __("Video(s) de YouTube"); ?></label>
 	<div class="col-7">
-		<input id="video_url" name="video_url" type="text" maxlength="500" value="<?php echo as_mem_t($sale['video_url']); ?>" class="form-control" placeholder="https://www.youtube.com/watch?v=...">
-		<small class="form-text text-muted"><?php echo __("Pegue el enlace del video (youtube.com o youtu.be). Vacío = no se muestra el acordeón del video."); ?></small>
+		<textarea id="video_url" name="video_url" rows="2" maxlength="500" class="form-control" placeholder="https://www.youtube.com/watch?v=..."><?php echo as_mem_t($sale['video_url']); ?></textarea>
+		<small class="form-text text-muted"><?php echo __("Pegue el enlace del video (youtube.com o youtu.be). Si el evento tiene varios (por ejemplo, uno por día), uno por línea. Vacío = no se muestra el acordeón del video."); ?></small>
 	</div>
 </div>
 
