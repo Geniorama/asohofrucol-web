@@ -390,6 +390,12 @@
 			<p><?php echo __("Footer del sitio"); ?></p>
 		</a>
 	</li>
+	<li class="nav-item"><!-- A·AS-13 · AD01 -->
+		<a class="nav-link<?php if(MODULO == "memorias")echo ' active'; ?>" href="<?php echo PATO; ?>memorias/">
+			<i class="fas fa-book-open nav-icon"></i>
+			<p><?php echo __("Memorias de eventos"); ?></p>
+		</a>
+	</li>
 	<li class="nav-item"><!-- A·AS-8 · G13 -->
 		<a class="nav-link<?php if(MODULO == "convocatorias")echo ' active'; ?>" href="<?php echo PATO; ?>convocatorias/">
 			<i class="fas fa-bullhorn nav-icon"></i>
