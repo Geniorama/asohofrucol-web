@@ -2474,6 +2474,23 @@ $total_paginasgal = ceil($totalgalerias->fields["total"] / 9);
 
 <!--<div class="b-height30"></div>-->
 
+<?php
+// A·AS-13 · AD01 (R23, R24): Memorias de eventos administrable (Admin > Memorias de eventos)
+include_once(__DIR__ . '/inc/as-memorias.php');
+ob_start(); as_mem_componente($db); $asMemHtml = ob_get_clean();
+if ($asMemHtml !== '') { ?>
+<link href="assets/css/memorias.css?v=1" rel="stylesheet">
+<section class="as-mem-seccion">
+  <div class="container">
+    <div class="b-width80 box-center">
+      <div class="b-height30"></div>
+      <?php echo $asMemHtml; ?>
+      <div class="b-height60"></div>
+    </div>
+  </div>
+</section>
+<?php } ?>
+
 <?php while(!$rssqlnuevo->EOF){ ?>
   <div class="b-height30"></div>
 
