@@ -629,7 +629,7 @@ while (!$rssql->EOF) {
 						</div>
 						<p class="text-cir texnarj"><?php echo $datos[4]['titulo']; ?></p>
 						<div class="btn-arrow btn-arrow-right btn-arrow-mostaza">
-							<a href="fnfh">
+							<a href="/fnfh/quienes-somos">
 								<i class="icon i-arrow-large-right"></i>
 							</a>
 						</div>
@@ -676,7 +676,7 @@ while (!$rssql->EOF) {
 				</div>
 				<p class="text-cir texnarj"><?php echo $datos[4]['titulo']; ?></p>
 				<div class="btn-arrow btn-arrow-right btn-arrow-mostaza">
-					<a href="fnfh"><i class="icon i-arrow-large-right"></i></a>
+					<a href="/fnfh/quienes-somos"><i class="icon i-arrow-large-right"></i></a>
 				</div>
 				<div class="b-height30"></div>
 			</div>
@@ -717,7 +717,7 @@ while (!$rssql->EOF) {
 						</div>
 						<p class="text-cir texnarj"><?php echo $rssql->fields["titulo"]; ?></p>
 						<div class="btn-arrow btn-arrow-right btn-arrow-mostaza">
-							<a href="fnfh">
+							<a href="/fnfh/quienes-somos">
 								<i class="icon i-arrow-large-right"></i>
 							</a>
 						</div>
