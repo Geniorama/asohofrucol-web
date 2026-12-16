@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // ============================================================================
 // A·AS-7 · Footer administrable ASOHOFRUCOL / FNFH (G09, G10)
 // Datos: inc/as-footer.php (Admin > Footer del sitio). Estilos: assets/css/footer.css

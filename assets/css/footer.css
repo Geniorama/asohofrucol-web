@@ -68,10 +68,10 @@
 
 /* Franja inferior */
 .as-ftr__legal { background: #fff; color: #676767; }
-.as-ftr__legal > .as-ftr__in { padding-top: 22px; padding-bottom: 26px; }
+.as-ftr__legal > .as-ftr__in { padding-top: 18px; padding-bottom: 26px; }
 .as-ftr__legal-lista {
 	display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px;
-	padding-bottom: 16px; border-bottom: 1px solid #E3E3E3;
+	padding-bottom: 18px; border-bottom: 1px solid #E3E3E3;   /* enlaces centrados entre la franja verde y la línea (ajuste Ekon 7, 15 dic) */
 }
 .as-ftr__legal-lista li { font-size: 13px; font-weight: 700; text-transform: uppercase; line-height: 1.4; }
 .as-ftr__creditos { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; padding-top: 14px; }
@@ -115,3 +115,8 @@
 @media (pointer: coarse) {
 	.as-ftr__lista a, .as-ftr__plat-lista a, .as-ftr__legal-lista a { display: inline-block; min-height: 24px; padding: 2px 0; }
 }
+
+/* Banner de afiliación pegado a la franja amarilla del footer (ajuste Ekon 7, 15 dic) */
+section .imgfoot { padding-bottom: 0; }
+.imgfoot .back-imgboot { display: block; }
+body:has(.imgfoot) .as-ftr { margin-top: 0; }
