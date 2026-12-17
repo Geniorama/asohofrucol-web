@@ -574,7 +574,7 @@ if ($_POST["categoria"] > 1) {
 <?php $rssqlnuevo->MoveNext();
 } ?>
 <section>
-  <div class="b-height60">
+  <div class="b-height60"></div><?php // antes este espaciador quedaba sin cerrar y envolvía el banner de Afíliese: 30-60 px de margen alrededor (ajuste Ekon 7 footer 5) ?>
   <div class="container-fluid sinespa">
     <div class="b-height15"></div>
     <div class="imgfoot">
