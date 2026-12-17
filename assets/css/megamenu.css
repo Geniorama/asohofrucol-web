@@ -143,6 +143,9 @@
 	position: absolute; top: calc(100% + 1px); left: 0; z-index: 1001;
 	background: #fff; border-radius: 0 0 12px 12px; box-shadow: 0 10px 24px rgba(0,0,0,.14);
 	padding: 26px 30px; gap: 26px; max-width: calc(100vw - 32px);
+	/* Ajuste Ekon 7 menú 5: ancho propio. Sin esto, al correr el panel a la derecha en pantallas
+	   anchas el ancho disponible se reducía y las columnas (y sus flechas) se salían del recuadro. */
+	width: max-content;
 }
 .as-panel:not([hidden]) { display: flex; animation: as-panel-in .18s ease-out; }
 /* Sin deslizamiento lateral: buttons-style.css aplica "transition" a todo (*) y el panel se corría al reubicarse (ajuste Ekon 7, 15 dic) */
@@ -201,6 +204,8 @@
 	.as-hdr__selector { position: fixed; top: 0; left: 0; right: 0; z-index: 1002; }
 	.as-hdr__banda { position: fixed; top: 46px; left: 0; right: 0; z-index: 1001; }
 	.as-hdr__espacio--selector { margin-bottom: 72px; }
+	/* Ajuste Ekon 7 menú 7: línea blanca de 2 px bajo la franja fija al bajar (no se funde con el footer) */
+	.as-hdr--desplazado .as-hdr__banda { box-shadow: 0 2px 0 #fff; }
 	html { scroll-padding-top: 130px; }
 	.as-logo__recorte, .as-logo__recorte img { height: 48px; }
 	.as-logo__recorte--asohofrucol { width: 91px; }

@@ -157,7 +157,20 @@ if ($_POST["categoria"] > 1) {
 	 	  
      <div class="b-height15"></div>
       <div class="dbcont">
-        <img src="/img/contenido/2175.png" title="Organigrama del Fondo Nacional de Fomento Hortifrutícola, a la cabeza del Presidente Ejecutivo y de la Junta Directiva." alt="Organigrama del Fondo Nacional de Fomento Hortifrutícola, a la cabeza del Presidente Ejecutivo y de la Junta Directiva." class="img-fluid  box-center">
+        <?php
+        // R13: el organigrama sale del CMS (Contenido > "Organigrama FNFH…", el de id más alto con imagen).
+        // Antes la ruta estaba fija en /img/contenido/2175.png y lo que se subía en el CMS no se veía.
+        // Si no hay contenido con imagen se usa la ruta anterior. ?v= evita la imagen vieja en caché.
+        $asOrgImg = '/img/contenido/2175.png';
+        $asOrgRs = $db->Execute("SELECT id, img FROM contenidos WHERE titulo LIKE '%Organigrama%FNFH%' ORDER BY id DESC");
+        while ($asOrgRs && !$asOrgRs->EOF) {
+          if (trim((string)$asOrgRs->fields["img"]) !== '') { $asOrgImg = trim((string)$asOrgRs->fields["img"]); break; }
+          $asOrgRs->MoveNext();
+        }
+        $asOrgArch = __DIR__ . '/' . ltrim(strtok($asOrgImg, '?'), '/');
+        if (is_file($asOrgArch)) $asOrgImg .= (strpos($asOrgImg, '?') === false ? '?' : '&') . 'v=' . filemtime($asOrgArch);
+        ?>
+        <img src="<?php echo htmlspecialchars($asOrgImg, ENT_QUOTES, 'UTF-8'); ?>" title="Organigrama del Fondo Nacional de Fomento Hortifrutícola, a la cabeza del Presidente Ejecutivo y de la Junta Directiva." alt="Organigrama del Fondo Nacional de Fomento Hortifrutícola, a la cabeza del Presidente Ejecutivo y de la Junta Directiva." class="img-fluid  box-center">
       </div>
     </div>
   </div>

@@ -120,3 +120,18 @@
 section .imgfoot { padding-bottom: 0; }
 .imgfoot .back-imgboot { display: block; }
 body:has(.imgfoot) .as-ftr { margin-top: 0; }
+
+/* Celular (ajustes Ekon 7, 16 dic) */
+@media (max-width: 767.98px) {
+	/* Footer 4: la barra de accesibilidad fija (unos 60 px) tapaba derechos de autor y créditos */
+	.as-ftr__legal > .as-ftr__in { padding-bottom: 96px; }
+	/* Footer 5: imagen de Afíliese pegada a la franja amarilla, como en escritorio.
+	   Bootstrap 5 devolvía 12 px de margen lateral a .container-fluid.sinespa y st-767.css
+	   deja 1 px abajo; se quitan márgenes y espacios del bloque y del footer. */
+	.container-fluid.sinespa:has(> .imgfoot) { padding-left: 0; padding-right: 0; }
+	section .imgfoot, .imgfoot { padding-bottom: 0 !important; margin-bottom: 0 !important; }
+	.imgfoot .back-imgboot { display: block !important; margin: 0 !important; vertical-align: top; }
+	.imgfoot > a { display: block; line-height: 0; }
+	section:has(.imgfoot) { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+	body:has(.imgfoot) .as-ftr { margin-top: 0 !important; }
+}

@@ -152,8 +152,12 @@
 		raf = null;
 		if (!mqEsc.matches) {
 			hdr.classList.remove('as-hdr--fijo', 'as-hdr--fijo-nav');
+			// Celular (ajuste Ekon 7 menú 7): línea blanca bajo el encabezado fijo al bajar,
+			// para que no se funda con el footer (mismo color de fondo).
+			hdr.classList.toggle('as-hdr--desplazado', (window.pageYOffset || document.documentElement.scrollTop) > 0);
 			return;
 		}
+		hdr.classList.remove('as-hdr--desplazado');
 		// Distancia recorrida desde el inicio del encabezado: el selector queda fijo
 		// apenas empieza a salir y el menú justo cuando la franja de logos termina de pasar.
 		var recorrido = -hdr.getBoundingClientRect().top;
@@ -240,6 +244,25 @@
 	if (mqEsc.addEventListener) mqEsc.addEventListener('change', alCambiarTamano); else if (mqEsc.addListener) mqEsc.addListener(alCambiarTamano);
 	ubicarBuscador();
 	alDesplazar();
+
+	// Selector FNFH / ASOHOFRUCOL (ajuste Ekon 7 menú 6): las pestañas son enlaces que
+	// recargan la página y el foco volvía al inicio del documento. Si se activaron con
+	// teclado (Enter: click con detail 0), al cargar la nueva página el foco queda en la
+	// pestaña activa para seguir con Tab sin usar el mouse.
+	var CLAVE_FOCO = 'as-foco-selector';
+	[].slice.call(hdr.querySelectorAll('.as-selector__link')).forEach(function (a) {
+		a.addEventListener('click', function (e) {
+			if (e.detail !== 0) return;
+			try { sessionStorage.setItem(CLAVE_FOCO, '1'); } catch (err) {}
+		});
+	});
+	(function () {
+		var pedir = null;
+		try { pedir = sessionStorage.getItem(CLAVE_FOCO); sessionStorage.removeItem(CLAVE_FOCO); } catch (err) {}
+		if (!pedir) return;
+		var activa = hdr.querySelector('.as-selector__item.is-activa .as-selector__link');
+		if (activa) { try { activa.focus({ preventScroll: true }); } catch (err) { activa.focus(); } }
+	})();
 
 	// Ancla al entrar desde otra página: las imágenes cargan después del salto y la
 	// sección queda corrida; al terminar de cargar se vuelve a ubicar (respeta el encabezado fijo).
