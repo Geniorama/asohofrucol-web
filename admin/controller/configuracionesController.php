@@ -1,6 +1,9 @@
 <?php
 class configuracionesController extends baseControl
 {
+	// Ajuste Ekon 7 footer 3 (17 dic): la subida usaba ../img/... (depende del directorio actual) y guardaba
+	// el enlace aunque el archivo no se copiara; por eso el PDF daba 403. Ahora ruta absoluta y aviso si falla.
+	private $msgArch = '';
 
 	public $valor;
 	public $obj;
@@ -79,14 +82,18 @@ class configuracionesController extends baseControl
 		$fileTypes2 = array('pdf', 'doc', 'docx');
 		$fileParts2 = pathinfo($fileDataarchivo['name']);
 		if (in_array(strtolower($fileParts2['extension']), $fileTypes2) && filesize($tempFile2) > 0) {
-			move_uploaded_file($tempFile2, '../img/configuracionesFiles/' .  $ret->fields["id"] . $entra["nombre"] . '.' . $fileParts2['extension']);
-			$entra2['archivo'] = PATU . 'img/configuracionesFiles/' . $ret->fields["id"] . $entra["nombre"] . '.' . $fileParts2['extension'];
+			if (@move_uploaded_file($tempFile2, dirname(__DIR__, 2) . '/img/configuracionesFiles/' . $ret->fields["id"] . $entra["nombre"] . '.' . $fileParts2['extension'])) {
+				$entra2['archivo'] = PATU . 'img/configuracionesFiles/' . $ret->fields["id"] . $entra["nombre"] . '.' . $fileParts2['extension'];
+			} else {
+				$this->msgArch = ' ' . __("(el archivo no se guardó: revise el permiso de escritura de img/configuracionesFiles en el servidor)");
+			}
 		}
 
 
 
 		$reted = $this->obj->editando($ret->fields["id"], $entra2);
 		$_SESSION["alertas"] = ($ret->fields["id"]) ? iok() . __("Se agrego la informacion") : ierror() . __("Problema al agregar");
+		if ($this->msgArch !== '') $_SESSION["alertas"] .= ierror() . $this->msgArch;
 		header("Location: " . PATO . "configuraciones/");
 		exit;
 	}
@@ -110,8 +117,11 @@ class configuracionesController extends baseControl
 		$fileTypes = array('jpg', 'jpeg', 'gif', 'png', 'svg');
 		$fileParts = pathinfo($fileData['name']);
 		if (in_array(strtolower($fileParts['extension']), $fileTypes) && filesize($tempFile) > 0) {
-			move_uploaded_file($tempFile, '../img/configuraciones/' . $this->valor[0] . '.' . $fileParts['extension']);
-			$entra['img'] = PATU . 'img/configuraciones/' . $this->valor[0] . '.' . $fileParts['extension'];
+			if (@move_uploaded_file($tempFile, dirname(__DIR__, 2) . '/img/configuraciones/' . $this->valor[0] . '.' . $fileParts['extension'])) {
+				$entra['img'] = PATU . 'img/configuraciones/' . $this->valor[0] . '.' . $fileParts['extension'];
+			} else {
+				$this->msgArch = ' ' . __("(el archivo no se guardó: revise el permiso de escritura de img/configuraciones en el servidor)");
+			}
 		}
 
 
@@ -121,14 +131,18 @@ class configuracionesController extends baseControl
 		$fileTypes2 = array('pdf', 'doc', 'docx');
 		$fileParts2 = pathinfo($fileDataarchivo['name']);
 		if (in_array(strtolower($fileParts2['extension']), $fileTypes2) && filesize($tempFile2) > 0) {
-			move_uploaded_file($tempFile2, '../img/configuracionesFiles/' .  $this->valor[0] . $entra["nombre"] . '.' . $fileParts2['extension']);
-			$entra['archivo'] = PATU . 'img/configuracionesFiles/' . $this->valor[0] . $entra["nombre"] . '.' . $fileParts2['extension'];
+			if (@move_uploaded_file($tempFile2, dirname(__DIR__, 2) . '/img/configuracionesFiles/' . $this->valor[0] . $entra["nombre"] . '.' . $fileParts2['extension'])) {
+				$entra['archivo'] = PATU . 'img/configuracionesFiles/' . $this->valor[0] . $entra["nombre"] . '.' . $fileParts2['extension'];
+			} else {
+				$this->msgArch = ' ' . __("(el archivo no se guardó: revise el permiso de escritura de img/configuracionesFiles en el servidor)");
+			}
 		}
 
 
 
 		$ret = $this->obj->editando($this->valor[0], $entra);
 		$_SESSION["alertas"] = ($ret) ? iok() . __("Se actualizo la informacion") : ierror() . __("Problema al editar");
+		if ($this->msgArch !== '') $_SESSION["alertas"] .= ierror() . $this->msgArch;
 		header("Location: " . PATO . "configuraciones/");
 		exit;
 	}
