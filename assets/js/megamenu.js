@@ -251,17 +251,26 @@
 	// pestaña activa para seguir con Tab sin usar el mouse.
 	var CLAVE_FOCO = 'as-foco-selector';
 	[].slice.call(hdr.querySelectorAll('.as-selector__link')).forEach(function (a) {
+		function marcar() { try { sessionStorage.setItem(CLAVE_FOCO, '1'); } catch (err) {} }
+		a.addEventListener('keydown', function (e) {
+			if (e.key === 'Enter' || e.key === ' ') marcar();
+		});
 		a.addEventListener('click', function (e) {
-			if (e.detail !== 0) return;
-			try { sessionStorage.setItem(CLAVE_FOCO, '1'); } catch (err) {}
+			if (e.detail === 0) marcar();
 		});
 	});
 	(function () {
 		var pedir = null;
 		try { pedir = sessionStorage.getItem(CLAVE_FOCO); sessionStorage.removeItem(CLAVE_FOCO); } catch (err) {}
 		if (!pedir) return;
-		var activa = hdr.querySelector('.as-selector__item.is-activa .as-selector__link');
-		if (activa) { try { activa.focus({ preventScroll: true }); } catch (err) { activa.focus(); } }
+		function enfocar() {
+			var activa = hdr.querySelector('.as-selector__item.is-activa .as-selector__link');
+			if (!activa) return;
+			try { activa.focus({ preventScroll: true }); } catch (err) { activa.focus(); }
+		}
+		enfocar();
+		window.addEventListener('load', enfocar);
+		setTimeout(enfocar, 60);
 	})();
 
 	// Ancla al entrar desde otra página: las imágenes cargan después del salto y la
