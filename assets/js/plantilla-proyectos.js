@@ -121,6 +121,30 @@
 		});
 	};
 
+
+	var circular = function (canvas, g, tipo) {
+		var Chart4 = window.Chart4;
+		var colores = g.etiquetas.map(function (e, i) { return g.colores[i] || g.series[0].color || PALETA[i % PALETA.length]; });
+		var datos = g.series[0].datos;
+		var chartType = tipo === 'pastel' ? 'pie' : (tipo === 'polar' ? 'polarArea' : 'radar');
+		var opts = {
+			responsive: true,
+			maintainAspectRatio: false,
+			plugins: {
+				legend: { position: esMovil() ? 'bottom' : 'right', labels: { boxWidth: 12, boxHeight: 12, padding: 10, font: { size: 13 } } },
+				tooltip: { callbacks: { label: function (ctx) { return ' ' + ctx.label + ': ' + formato(ctx.raw); } } }
+			}
+		};
+		if (chartType === 'radar') {
+			opts.scales = { r: { beginAtZero: true, ticks: { callback: function (v) { return formato(v); } } } };
+		}
+		new Chart4(canvas, {
+			type: chartType,
+			data: { labels: g.etiquetas, datasets: [{ data: datos, backgroundColor: chartType === 'radar' ? (colores[0] + '33') : colores, borderColor: chartType === 'radar' ? colores[0] : colores, borderWidth: chartType === 'radar' ? 2 : 0, pointBackgroundColor: colores }] },
+			options: opts
+		});
+	};
+
 	var iniciar = function () {
 		if (!window.Chart4) return;
 		Array.prototype.forEach.call(document.querySelectorAll('script.pp-grafica-datos'), function (s) {
@@ -132,6 +156,7 @@
 			else if (g.tipo === 'linea') linea(canvas, g, false);
 			else if (g.tipo === 'area') linea(canvas, g, true);
 			else if (g.tipo === 'barras_apiladas') apiladas(canvas, g);
+			else if (g.tipo === 'radar' || g.tipo === 'polar' || g.tipo === 'pastel') circular(canvas, g, g.tipo);
 			else barras(canvas, g);
 		});
 	};
