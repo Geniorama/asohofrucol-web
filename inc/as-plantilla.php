@@ -1,7 +1,7 @@
 <?php
 // ============================================================================
 // A·AS-8 · G14 · Plantilla administrable de Proyectos: render de bloques.
-// Tipos: seccion | texto | imagen_texto | imagen | frase | grafica | powerbi | modulo
+// Tipos: seccion | texto | imagen_texto | imagen | frase | grafica | powerbi | modulo | mapa
 // Cada bloque tiene un ancho (completo, mitad, tercio): los bloques seguidos de
 // mitad o tercio se acomodan en una misma fila (distribución de 1, 2 o 3 columnas).
 // Un bloque sin contenido no se pinta (no deja espacios vacíos).
@@ -21,6 +21,7 @@ function as_pp_tipos() {
 		'grafica' => 'Gráfica',
 		'powerbi' => 'Tablero Power BI',
 		'modulo' => 'Módulo existente',
+		'mapa' => 'Mapa interactivo por departamento',
 	);
 }
 
@@ -166,6 +167,13 @@ function as_pp_bloque($b, $pagina, $db = null) {
 			if (!$items) return '';
 			$o = ($titulo !== '' ? '<h3 class="pp-titulo">' . as_pp_e($titulo) . '</h3>' : '') . ($hayCont ? '<div class="pp-texto">' . $cont . '</div>' : '') . implode('', $items);
 			break;
+		case 'mapa':
+			include_once(__DIR__ . '/as-mapa-mujeres.php');
+			ob_start();
+			as_mapa_proyecto('pp-mapa-' . (int)$b['id'], $titulo, $d);
+			$o = trim(ob_get_clean());
+			if ($o === '') return '';
+			break;
 		case 'modulo':
 			$m = isset($d['modulo']) ? (string)$d['modulo'] : '';
 			$mods = as_pp_modulos();
@@ -250,7 +258,7 @@ function as_pp_render($bloques, $pagina, $db = null) {
 		if ($h === '') continue;
 		$ancho = in_array(trim((string)$b['ancho']), array('mitad', 'tercio'), true) ? trim($b['ancho']) : 'completo';
 		$tipo = trim((string)$b['tipo']);
-		if ($tipo === 'seccion' || $tipo === 'frase' || $tipo === 'modulo') $ancho = 'completo';
+		if ($tipo === 'seccion' || $tipo === 'frase' || $tipo === 'modulo' || $tipo === 'mapa') $ancho = 'completo';
 		$ancla = (int)$b['en_menu'] === 1 ? ' id="' . as_pp_ancla($b) . '"' : '';
 		$item = '<section class="pp-col pp-col--' . $ancho . ' pp-b pp-b--' . $tipo . '"' . $ancla . '>' . $h . '</section>';
 		if ($ancho === 'completo') { $cerrar(); $html .= $item; continue; }
