@@ -285,3 +285,24 @@
 		margin-bottom: 4px;
 	}
 }
+
+/* A·AS-5 · PNFH mapa interactivo (directorio de oficinas):
+   en celular la tarjeta va debajo del mapa, como el de Mujeres. */
+@media (max-width: 767px) {
+	.mapa-interac .box-mapa {
+		position: static !important;
+		width: auto !important;
+		margin: 12px 16px 0 !important;
+		padding: 16px 12px !important;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+		float: none !important;
+		left: auto !important;
+		top: auto !important;
+	}
+	.mapa-interac #map,
+	.mapa-interac .as-mapa-m__mapa {
+		height: auto !important;
+		aspect-ratio: 4 / 5;
+		max-height: 560px;
+	}
+}
