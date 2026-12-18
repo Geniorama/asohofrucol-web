@@ -14,7 +14,7 @@ $rssqlnuevo = $db->Execute("SELECT * FROM contenidos WHERE seccion=10 AND estado
         .iframe-container {
             position: relative;
             width: 90%; /* Ajusta el ancho si es necesario */
-            height: 1300px; /* el formulario cabe sin dejar el hueco de 250vh */
+            height: calc(250vh - 60px); /* Ajusta según la altura de tu menú */
             margin: 0 auto; /* Centra el contenedor horizontalmente */
             display: flex;
             justify-content: center;
@@ -23,9 +23,6 @@ $rssqlnuevo = $db->Execute("SELECT * FROM contenidos WHERE seccion=10 AND estado
             width: 100%;
             height: 100%;
             border: none;
-        }
-        @media (max-width: 767px) {
-            .iframe-container { height: 2100px; }
         }
         .accordion-button {
             cursor: pointer;
