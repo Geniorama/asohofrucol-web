@@ -279,7 +279,7 @@ class plantillaproyectosController extends baseControl {
 				$d['cargo'] = $this->plano(isset($_POST['cargo']) ? $_POST['cargo'] : '', 200);
 				break;
 			case 'grafica':
-				$d['tipo'] = isset($_POST['g_tipo']) && in_array($_POST['g_tipo'], array('dona', 'barras', 'barras_h', 'linea', 'area', 'barras_apiladas'), true) ? $_POST['g_tipo'] : 'barras';
+				$d['tipo'] = isset($_POST['g_tipo']) && in_array($_POST['g_tipo'], array('dona', 'barras', 'barras_h', 'linea', 'area', 'barras_apiladas', 'radar', 'polar', 'pastel'), true) ? $_POST['g_tipo'] : 'barras';
 				$d['series'] = array();
 				for($k = 0; $k < 3; $k++){
 					$d['series'][] = array(
