@@ -354,3 +354,21 @@ a.itemR3 {
 	font-size: 16px !important;
 	line-height: 1.5 !important;
 }
+
+/* A·AS-5 · R11: espaciado de textos en /fnfh/quienes-somos en celular.
+   Reduce el hueco grande entre título y párrafo descriptivo. */
+@media (max-width: 767px) {
+	.pagina-fnfh h2 + h3,
+	.pagina-fnfh .mt-4 {
+		margin-top: 8px !important;
+	}
+	.pagina-fnfh .header-controls,
+	.pagina-fnfh .translate-tooltip-mtz {
+		margin-top: 12px !important;
+		margin-bottom: 16px !important;
+	}
+	.pagina-fnfh .textparrafo {
+		margin-top: 12px !important;
+		margin-bottom: 20px !important;
+	}
+}
