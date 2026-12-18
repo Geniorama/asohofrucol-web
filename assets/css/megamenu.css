@@ -167,8 +167,9 @@
 	display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 6px 0;
 	font-size: 15px; line-height: 1.25; color: var(--as-texto) !important;
 }
-.as-panel__link-txt { flex: 1; }
-.as-panel__link .as-ico--flecha { width: 18px; height: 18px; color: #111; opacity: 0; transform: translateX(-4px); transition: opacity .15s, transform .15s; }
+.as-panel__link-txt { flex: 1 1 auto; min-width: 0; }
+/* A·AS-6 menú 5: el texto largo (Formulario de contacto / PQRSD) no empuja la flecha fuera del recuadro */
+.as-panel__link .as-ico--flecha { flex: none; width: 18px; height: 18px; color: #111; opacity: 0; transform: translateX(-4px); transition: opacity .15s, transform .15s; }
 .as-panel__link:hover, .as-panel__link:focus-visible, .as-panel__link.is-actual { color: #000 !important; font-weight: 600; }
 .as-panel__link:hover .as-ico--flecha, .as-panel__link:focus-visible .as-ico--flecha, .as-panel__link.is-actual .as-ico--flecha { opacity: 1; transform: none; }
 
