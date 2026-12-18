@@ -51,6 +51,18 @@ function as_blq_ico($k) {
 	return isset($i[$k]) ? $i[$k] : '';
 }
 
+// URL absoluta del sitio para visores externos (Google Docs Viewer en celular)
+function as_blq_abs_url($u) {
+	$u = as_blq_url($u);
+	if ($u === '') return '';
+	if (preg_match('#^https?://#i', $u)) return $u;
+	$host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '';
+	if ($host === '') return $u;
+	$scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+	if ($u[0] !== '/') $u = '/' . $u;
+	return $scheme . '://' . $host . $u;
+}
+
 // Pinta un bloque. Devuelve '' si el bloque no tiene contenido (no deja espacios vacíos).
 function as_blq_render($b) {
 	$tipo = isset($b['tipo']) ? trim($b['tipo']) : '';
@@ -79,8 +91,13 @@ function as_blq_render($b) {
 			if ($archivo === '') return '';
 			$nombre = $titulo !== '' ? $titulo : 'Documento';
 			$u = htmlspecialchars($archivo, ENT_QUOTES, 'UTF-8');
+			$abs = as_blq_abs_url($archivo);
+			// Escritorio: <object>. Celular: iframe con Google Docs Viewer (muchos móviles no renderizan object/pdf).
+			$gview = $abs !== '' ? 'https://docs.google.com/gview?embedded=1&url=' . rawurlencode($abs) : '';
 			$o = ($hayCont ? '<div class="as-blq__texto">' . $cont . '</div>' : '')
-				. '<div class="as-blq__pdf"><object data="' . $u . '#view=FitH" type="application/pdf" aria-label="' . htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8') . '">'
+				. '<div class="as-blq__pdf">'
+				. '<object class="as-blq__pdf-object" data="' . $u . '#view=FitH" type="application/pdf" aria-label="' . htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8') . '">'
+				. ($gview !== '' ? '<iframe class="as-blq__pdf-iframe" src="' . htmlspecialchars($gview, ENT_QUOTES, 'UTF-8') . '" title="' . htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8') . '" loading="lazy"></iframe>' : '')
 				. '<p class="as-blq__pdf-alt">Su navegador no puede mostrar el documento aquí.</p></object></div>'
 				. '<p class="as-blq__pdf-enlace"><a href="' . $u . '" target="_blank" rel="noopener">' . htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8') . ' (PDF)<span class="as-sr"> (abre en una pestaña nueva)</span> ' . as_blq_ico('externo') . '</a></p>';
 			break;

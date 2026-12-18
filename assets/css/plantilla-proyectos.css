@@ -3,6 +3,7 @@
    Arte: Zeplin "Página-Plantilla para Proyectos" (escritorio y celular).
    --pp-color (principal) y --pp-color2 (acento) salen del CMS por página;
    un bloque puede traer su propio --pp-color.
+   Ajustes Patricia 17 dic: frase max-height, espacio móvil, Power BI fluido
    ============================================================================ */
 .pp { --pp-color: #00A0A6; --pp-color2: #FFE200; --pp-texto: #1d1d1b; color: var(--pp-texto); }
 .pp a:focus-visible { outline: 3px solid #ffe200; outline-offset: 2px; }
@@ -64,7 +65,8 @@
 /* Frase destacada */
 .pp-frase { display: grid; grid-template-columns: 1fr; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
 .pp-frase--img { grid-template-columns: 1fr 1fr; }
-.pp-frase__img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; display: block; }
+/* Patricia: limitar altura máxima de la imagen en pantallas grandes, conservar proporciones */
+.pp-frase__img { width: 100%; height: 100%; min-height: 260px; max-height: 480px; object-fit: cover; object-position: center; display: block; }
 .pp-frase__caja { margin: 0; background: var(--pp-color); color: #fff; padding: 48px 8vw 48px 48px; display: flex; flex-direction: column; justify-content: center; }
 .pp-frase:not(.pp-frase--img) .pp-frase__caja { padding: 48px max(20px, calc(50vw - 550px)); }
 .pp-frase blockquote { margin: 0 0 12px; }
@@ -79,10 +81,10 @@
 .pp-nota { font-size: 13px; color: #666; margin-top: 8px; }
 .pp-fila .pp-b--grafica, .pp-col--completo.pp-b--grafica { border-top: 1px solid #333; padding-top: 16px; }
 
-/* Power BI */
+/* Power BI — proporción fluida (como Estadísticas del sector); sin altura fija rígida */
 .pp-pbi + .pp-pbi { margin-top: 28px; }
 .pp-pbi__titulo { font-size: 16px; font-weight: 700; margin: 0 0 10px; }
-.pp-pbi__marco { position: relative; padding-top: 59%; background: #eee; }
+.pp-pbi__marco { position: relative; width: 100%; padding-top: 56.25%; background: #eee; /* 16:9 */ }
 .pp-pbi__marco iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .pp-pbi__enlace { margin: 8px 0 0; font-size: 14px; }
 .pp-pbi__enlace a { color: var(--pp-color); font-weight: 600; }
@@ -108,10 +110,17 @@
 	.pp-seccion--foto, .pp-tarjeta--izquierda, .pp-tarjeta--derecha, .pp-frase--img { grid-template-columns: minmax(0, 1fr); }
 	.pp-seccion--foto .pp-seccion__foto { grid-column: 1; grid-row: auto; }
 	.pp-tarjeta--derecha .pp-tarjeta__img { order: 0; }
-	.pp-frase__img { min-height: 200px; max-height: 260px; }
+	/* Patricia: más separación vertical texto–imagen al apilar columnas en celular */
+	.pp-tarjeta--izquierda .pp-tarjeta__img,
+	.pp-tarjeta--derecha .pp-tarjeta__img { margin-bottom: 20px; }
+	.pp-tarjeta--izquierda .pp-tarjeta__cuerpo,
+	.pp-tarjeta--derecha .pp-tarjeta__cuerpo { margin-top: 4px; }
+	.pp-seccion--foto .pp-seccion__foto { margin-top: 16px; }
+	.pp-frase__img { min-height: 200px; max-height: 280px; }
 	.pp-frase__caja, .pp-frase:not(.pp-frase--img) .pp-frase__caja { padding: 32px 20px; }
 	.pp-frase blockquote p { font-size: 20px; }
-	.pp-pbi__marco { padding-top: 0; height: 70vh; max-height: 560px; }
+	/* Power BI en celular: proporción al ancho, sin altura fija excesiva */
+	.pp-pbi__marco { padding-top: 0; height: 0; padding-bottom: 75%; /* 4:3 más usable en móvil */ }
 }
 
 /* Módulos heredados (estadísticas, informes, PNFH) dentro de la plantilla */
