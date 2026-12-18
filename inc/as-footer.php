@@ -115,7 +115,14 @@ function as_ftr_icono_red($clave) {
 
 // Atributos de un enlace (href, pestaña nueva)
 function as_ftr_attrs($it) {
-	$a = ' href="' . htmlspecialchars(as_nav_href($it['url']), ENT_QUOTES, 'UTF-8') . '"';
+	$href = as_nav_href($it['url']);
+		// A·AS-7: encode path so IIS doesn't 403 on spaces/accents in PDF filenames
+		if (strpos($href, ' ') !== false || preg_match('/[áéíóúÁÉÍÓÚñÑ]/', $href)) {
+			$parts = parse_url($href);
+			$path = isset($parts['path']) ? implode('/', array_map('rawurlencode', explode('/', $parts['path']))) : $href;
+			$href = (isset($parts['scheme']) ? $parts['scheme'].'://'.$parts['host'] : '') . $path . (isset($parts['query']) ? '?'.$parts['query'] : '');
+		}
+		$a = ' href="' . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '"';
 	if (!empty($it['nueva_ventana'])) $a .= ' target="_blank" rel="noopener"';
 	return $a;
 }
