@@ -115,7 +115,7 @@ $colorBloque = as_pp_color($sale['color']);
 	<label for="g_tipo" class="col-3"><?php echo __("Tipo de gráfica"); ?></label>
 	<div class="col-4">
 		<select id="g_tipo" name="g_tipo" class="form-control">
-			<?php foreach(array('barras' => __("Barras verticales"), 'barras_h' => __("Barras horizontales"), 'barras_apiladas' => __("Barras apiladas"), 'linea' => __("Línea"), 'area' => __("Área"), 'dona' => __("Dona (usa solo la serie 1)")) as $k => $n){ ?>
+			<?php foreach(array('barras' => __("Barras verticales"), 'barras_h' => __("Barras horizontales"), 'barras_apiladas' => __("Barras apiladas"), 'linea' => __("Línea"), 'area' => __("Área"), 'radar' => __("Radar"), 'polar' => __("Área polar"), 'pastel' => __("Pastel"), 'dona' => __("Dona (usa solo la serie 1)")) as $k => $n){ ?>
 			<option value="<?php echo $k; ?>"<?php if($gt === $k) echo ' selected'; ?>><?php echo $n; ?></option>
 			<?php } ?>
 		</select>
