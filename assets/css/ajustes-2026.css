@@ -389,12 +389,35 @@ a.itemR3 {
 	-webkit-mask: url(/assets/img/proyectos/flechita-azul.png) center / contain no-repeat;
 	mask: url(/assets/img/proyectos/flechita-azul.png) center / contain no-repeat;
 }
+/* Círculos de descarga y de expandir: borde, ícono y barras del +/− */
 .btn-circulo-azul a,
-.btn-circulo-azul button {
+.btn-circulo-azul button,
+.btn-circulo-azul a i,
+.btn-circulo-azul button i,
+.btn-circulo-azul a i:before,
+.btn-circulo-azul button i:before {
 	border-color: var(--as-color-proyectos-principal, #01D9BE) !important;
 	color: var(--as-color-proyectos-principal, #01D9BE) !important;
 }
 .btn-circulo-azul button:before,
 .btn-circulo-azul button:after {
 	background-color: var(--as-color-proyectos-principal, #01D9BE) !important;
+}
+.btn-circulo-azul a:hover,
+.btn-circulo-azul button:hover,
+.btn-circulo-azul button.open {
+	background-color: var(--as-color-proyectos-principal, #01D9BE) !important;
+	border-color: var(--as-color-proyectos-principal, #01D9BE) !important;
+	color: #fff !important;
+}
+.btn-circulo-azul a:hover i,
+.btn-circulo-azul button:hover i,
+.btn-circulo-azul a:hover i:before,
+.btn-circulo-azul button:hover i:before {
+	color: #fff !important;
+}
+/* Botón Filtrar de la página de proyectos */
+.btn-rectangulo-azul a {
+	background-color: var(--as-color-proyectos-principal, #01D9BE) !important;
+	border-color: var(--as-color-proyectos-principal, #01D9BE) !important;
 }
