@@ -271,3 +271,17 @@
     }
     .as-mapa-m .btextmap { margin-left: 48px; }
 }
+
+/* A·AS-5 · Filtros: separación vertical uniforme en escritorio
+   (en celular ya estaba). Aplica a Proyectos, Líneas Productivas y Caracterización. */
+@media (min-width: 768px) {
+	.form-int .col-sm-4,
+	.form-int .col-sm-3,
+	.form-int .col-md-4,
+	.form-int .col-md-3 {
+		margin-bottom: 12px;
+	}
+	.form-int .select2-container {
+		margin-bottom: 4px;
+	}
+}
