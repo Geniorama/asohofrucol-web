@@ -14,7 +14,7 @@ $anosemestral = $db->Execute("SELECT DISTINCT ano FROM informeproyectos WHERE es
 		  <div class="row sinespa">
 			<div class="col-sm-2 align-self-center sinespa">
 			  <div class="middle" style="padding: 0:">
-				<img src="assets/img/proyectos/flechita-azul.png" class="img-fluid">
+				<span class="as-flecha-informe" aria-hidden="true"></span>
 				<h2 class="numeroa"><?php echo $informeanual->fields["ano"]; ?></h2>
 			  </div>
 			</div>
@@ -58,7 +58,7 @@ $anosemestral = $db->Execute("SELECT DISTINCT ano FROM informeproyectos WHERE es
 		<div class="c-coll collTnt">
 		  <div class="row sinespa">
 			<div class="col-sm-2 sinespa">
-			  <span style="bottom: 9px; position: relative; display: inline-block;"><img src="assets/img/proyectos/flechita-azul.png" class="img-fluid"></span>
+			  <span style="bottom: 9px; position: relative; display: inline-block;"><span class="as-flecha-informe" aria-hidden="true"></span></span>
 			  <span class="td1-tb1"><?php echo $anosemestral->fields["ano"]; ?></span>
 			</div>
 			<div class="col-sm-9">
