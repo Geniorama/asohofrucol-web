@@ -225,6 +225,11 @@ class plantillaproyectosController extends baseControl {
 		$modulos = as_pp_modulos();
 		$tipo = trim($sale['tipo']);
 		$d = as_blq_json($sale['datos']);
+		$departamentos = array();
+		if ($tipo === 'mapa') {
+			$rs = @$this->obj->db->Execute("SELECT codigo, departamento FROM departamentos WHERE estado=1 AND codigo IS NOT NULL AND LTRIM(RTRIM(codigo))<>'' ORDER BY departamento");
+			while ($rs && !$rs->EOF) { $departamentos[] = $rs->fields; $rs->MoveNext(); }
+		}
 		include("view/_header.php");
 		include("view/plantillaproyectos_bloque_form.php");
 		include("view/_footer.php");
@@ -246,7 +251,7 @@ class plantillaproyectosController extends baseControl {
 		$ancho = isset($_POST['ancho']) && in_array($_POST['ancho'], array('completo', 'mitad', 'tercio'), true) ? $_POST['ancho'] : 'completo';
 		$entra = array(
 			'tipo' => $tipo,
-			'ancho' => in_array($tipo, array('seccion', 'frase', 'modulo'), true) ? 'completo' : $ancho,
+			'ancho' => in_array($tipo, array('seccion', 'frase', 'modulo', 'mapa'), true) ? 'completo' : $ancho,
 			'titulo' => $this->txt(isset($_POST['titulo']) ? $_POST['titulo'] : '', 300),
 			'contenido' => in_array($tipo, array('seccion', 'texto', 'imagen_texto', 'grafica', 'powerbi'), true) ? trim(as_blq_html(isset($_POST['contenido']) ? $_POST['contenido'] : '')) : '',
 			'alt' => $this->txt(isset($_POST['alt']) ? $_POST['alt'] : '', 300),
@@ -304,7 +309,22 @@ class plantillaproyectosController extends baseControl {
 					$d['enlaces'][] = array('titulo' => $this->plano(isset($_POST['pbi_titulo'][$i]) ? $_POST['pbi_titulo'][$i] : '', 150), 'url' => $u);
 				}
 				break;
-			case 'modulo':
+			case 'mapa':
+			$d['etiqueta'] = $this->plano(isset($_POST['mapa_etiqueta']) ? $_POST['mapa_etiqueta'] : '', 80);
+			if ($d['etiqueta'] === '') $d['etiqueta'] = 'Dato';
+			$d['color_default'] = as_pp_color(isset($_POST['mapa_color_default']) ? $_POST['mapa_color_default'] : '', '#00A0A6');
+			$d['departamentos'] = array();
+			$codigos = isset($_POST['mapa_codigo']) && is_array($_POST['mapa_codigo']) ? $_POST['mapa_codigo'] : array();
+			foreach ($codigos as $i => $cod) {
+				$cod = preg_replace('/[^A-Za-z0-9\-]/', '', (string)$cod);
+				if ($cod === '') continue;
+				$val = $this->plano(isset($_POST['mapa_valor'][$i]) ? $_POST['mapa_valor'][$i] : '', 60);
+				if ($val === '') continue;
+				$col = !empty($_POST['mapa_usar_color'][$i]) ? as_pp_color(isset($_POST['mapa_color'][$i]) ? $_POST['mapa_color'][$i] : '') : '';
+				$d['departamentos'][] = array('codigo' => $cod, 'valor' => $val, 'color' => $col);
+			}
+			break;
+		case 'modulo':
 				$mods = as_pp_modulos();
 				$d['modulo'] = isset($_POST['modulo']) && isset($mods[$_POST['modulo']]) ? $_POST['modulo'] : '';
 				break;
