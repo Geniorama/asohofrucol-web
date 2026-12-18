@@ -135,3 +135,24 @@ body:has(.imgfoot) .as-ftr { margin-top: 0; }
 	section:has(.imgfoot) { margin-bottom: 0 !important; padding-bottom: 0 !important; }
 	body:has(.imgfoot) .as-ftr { margin-top: 0 !important; }
 }
+
+/* A·AS-7 · Patricia 16 dic
+   4. Espacio inferior para que la barra de accesibilidad no tape los créditos en celular.
+   5. Quitar espacio blanco entre imagen Afíliese y franja amarilla en celular. */
+@media (max-width: 767px) {
+	.as-ftr {
+		padding-bottom: 70px; /* altura aprox. de la barra de accesibilidad */
+	}
+	.as-ftr__legal > .as-ftr__in {
+		padding-bottom: 40px;
+	}
+	/* Afíliese: quitar margen inferior que genera el hueco blanco */
+	.afiliese, .box-afiliese, .as-afiliese,
+	[class*="afiliese"] img {
+		margin-bottom: 0 !important;
+		display: block;
+	}
+	.as-ftr__franja {
+		margin-top: 0;
+	}
+}
