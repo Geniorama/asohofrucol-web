@@ -453,15 +453,27 @@ $asCompTit = trim(strip_tags(html_entity_decode((string)$eventos->fields["titulo
             <div class="row">
               <div class="col-4 gris">
                 <div class="contenedor text-center">
-                  <div class="mes">
-                    May
-                  </div>
-                  <div class="dia">
-                    09
-                  </div>
-                  <div class="anio">
-                    2021
-                  </div>
+                  <?php
+                    $fechaTxt = trim(html_entity_decode((string)$eventosmas->fields["fecha1"], ENT_QUOTES, "UTF-8"));
+                    $mesC = $diaC = $anioC = "";
+                    $mesesAbr = array(
+                      "enero"=>"Ene","febrero"=>"Feb","marzo"=>"Mar","abril"=>"Abr","mayo"=>"May","junio"=>"Jun",
+                      "julio"=>"Jul","agosto"=>"Ago","septiembre"=>"Sep","octubre"=>"Oct","noviembre"=>"Nov","diciembre"=>"Dic"
+                    );
+                    if (preg_match("/(\d{1,2})\s+de\s+([A-Za-záéíóúñÁÉÍÓÚÑ]+)\s+de\s+(\d{4})/u", $fechaTxt, $fm)) {
+                      $diaC = $fm[1];
+                      $anioC = $fm[3];
+                      $clave = strtr(mb_strtolower($fm[2], "UTF-8"), array("á"=>"a","é"=>"e","í"=>"i","ó"=>"o","ú"=>"u","ñ"=>"n"));
+                      $mesC = isset($mesesAbr[$clave]) ? $mesesAbr[$clave] : ucfirst($fm[2]);
+                    }
+                  ?>
+                  <?php if ($diaC !== "") { ?>
+                  <div class="mes"><?php echo htmlspecialchars($mesC, ENT_QUOTES, "UTF-8"); ?></div>
+                  <div class="dia"><?php echo htmlspecialchars($diaC, ENT_QUOTES, "UTF-8"); ?></div>
+                  <div class="anio"><?php echo htmlspecialchars($anioC, ENT_QUOTES, "UTF-8"); ?></div>
+                  <?php } else { ?>
+                  <div class="mes"><strong><?php echo htmlspecialchars($fechaTxt, ENT_QUOTES, "UTF-8"); ?></strong></div>
+                  <?php } ?>
                 </div>
               </div>
               <div class="col-8 fondoAzul">
