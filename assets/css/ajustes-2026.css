@@ -329,3 +329,9 @@
 		margin-bottom: 0;
 	}
 }
+
+/* A·AS-5 · R21: más padding superior en título e ícono de Documentos para ejecutores */
+.itemR3.submenuint,
+a.itemR3 {
+	padding-top: 16px !important;
+}
