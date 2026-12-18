@@ -1,6 +1,7 @@
 /* ============================================================================
    A·AS-8 · G13 · Convocatorias (repositorio y detalle) + bloques de contenido
    Arte: Zeplin "Página Convocatorias - repositorio / Detalle" (escritorio y celular)
+   Ajustes Patricia 17 dic: bullets, ancho 650px, espacio imágenes, PDF móvil
    ============================================================================ */
 .as-conv { --as-conv-verde: var(--as-entidad, #1b8a1b); --as-conv-texto: #1d1d1b; color: var(--as-conv-texto); }
 .as-conv a:focus-visible, .as-conv button:focus-visible, .as-conv select:focus-visible, .as-conv input:focus-visible { outline: 3px solid #ffe200; outline-offset: 2px; }
@@ -62,14 +63,14 @@
 .as-conv__dcab-in { max-width: 840px; margin: 0 auto; padding: 32px 20px 36px; }
 .as-conv__dcab-fila { display: grid; grid-template-columns: 76px 1fr; gap: 28px; margin-top: 36px; align-items: start; }
 .as-conv__dcab .as-conv__meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.as-conv__dtitulo { font-size: 26px; font-weight: 700; line-height: 1.3; margin: 6px 0 0; max-width: 520px; }
+.as-conv__dtitulo { font-size: 26px; font-weight: 700; line-height: 1.3; margin: 6px 0 0; max-width: 650px; }
 .as-conv__volver { display: inline-flex; align-items: center; gap: 12px; color: var(--as-conv-texto); text-decoration: none; font-size: 15px; }
 .as-conv__volver:hover { text-decoration: underline; }
 .as-conv__volver-ico { display: inline-flex; width: 36px; justify-content: flex-start; transform: scaleX(-1); }
 .as-conv__volver-ico svg { width: 30px; height: 22px; }
 .as-conv__dcuerpo { padding-top: 28px; }
-.as-conv__dcuerpo > .as-conv__desc, .as-conv__bloques { max-width: 560px; }
-.as-conv__pie { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 40px; max-width: 560px; }
+.as-conv__dcuerpo > .as-conv__desc, .as-conv__bloques { max-width: 650px; }
+.as-conv__pie { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 40px; max-width: 650px; }
 .as-conv__compartir { display: inline-flex; align-items: center; gap: 8px; color: var(--as-conv-verde); font-weight: 600; text-decoration: none; }
 .as-conv__noexiste { min-height: 40vh; }
 
@@ -77,13 +78,18 @@
 .as-blq { margin: 0 0 28px; font-size: 14px; line-height: 1.55; }
 .as-blq__titulo { font-size: 15px; font-weight: 700; margin: 0 0 12px; }
 .as-blq__texto > :last-child { margin-bottom: 0; }
-.as-blq__texto ul, .as-blq__texto ol { padding-left: 20px; }
+/* Patricia: viñetas visibles en escritorio y celular */
+.as-blq__texto ul { list-style: disc outside; padding-left: 1.4em; margin: 0.6em 0; }
+.as-blq__texto ol { list-style: decimal outside; padding-left: 1.4em; margin: 0.6em 0; }
+.as-blq__texto li { margin: 0.25em 0; display: list-item; }
+.as-blq__texto li::marker { color: var(--as-conv-texto); }
 .as-blq__texto a { color: var(--as-conv-verde, #1b8a1b); text-decoration: underline; }
 .as-blq__figura { margin: 0; }
 .as-blq__figura img { display: block; width: 100%; height: auto; }
 .as-blq__figura figcaption { font-size: 13px; color: #666; margin-top: 6px; }
 .as-blq__pdf { background: #3a3a3a; padding: 6px; }
-.as-blq__pdf object { display: block; width: 100%; height: 560px; background: #808080; }
+.as-blq__pdf object,
+.as-blq__pdf iframe { display: block; width: 100%; height: 560px; background: #808080; border: 0; }
 .as-blq__pdf-alt { color: #fff; padding: 16px; margin: 0; }
 .as-blq__pdf-enlace { margin: 8px 0 0; }
 .as-blq__pdf-enlace a { display: inline-flex; align-items: center; gap: 6px; color: var(--as-conv-verde, #1b8a1b); font-weight: 600; }
@@ -113,7 +119,11 @@
 	.as-conv__meta-fila { flex-direction: column-reverse; gap: 6px; }
 	.as-conv__titulo { font-size: 16px; }
 	.as-conv__dtitulo { font-size: 21px; }
-	/* Los navegadores móviles no muestran PDF embebidos: queda solo el enlace */
-	.as-blq__pdf { display: none; }
-	.as-blq__pdf-enlace { margin-top: 0; }
+	/* Patricia: más espacio superior de imágenes respecto al texto precedente */
+	.as-blq__figura { margin-top: 18px; }
+	.as-blq + .as-blq--imagen { margin-top: 8px; }
+	/* Visor PDF en celular: se muestra; el enlace sigue disponible debajo */
+	.as-blq__pdf { display: block; }
+	.as-blq__pdf object,
+	.as-blq__pdf iframe { height: 70vh; min-height: 320px; max-height: 640px; }
 }
