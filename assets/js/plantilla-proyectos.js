@@ -63,6 +63,64 @@
 		window.asBarChart(canvas.id, { labels: g.etiquetas, datasets: datasets }, { horizontal: g.tipo === 'barras_h', sinLeyenda: unaSerie && !g.series[0].nombre });
 	};
 
+
+	var linea = function (canvas, g, relleno) {
+		var Chart4 = window.Chart4;
+		var datasets = g.series.map(function (s, k) {
+			var col = s.color || PALETA[k % PALETA.length];
+			return {
+				label: s.nombre || ('Serie ' + (k + 1)),
+				data: s.datos,
+				borderColor: col,
+				backgroundColor: relleno ? col + '33' : col,
+				fill: !!relleno,
+				tension: 0.3,
+				pointRadius: 3,
+				borderWidth: 2
+			};
+		});
+		new Chart4(canvas, {
+			type: 'line',
+			data: { labels: g.etiquetas, datasets: datasets },
+			options: {
+				responsive: true,
+				maintainAspectRatio: false,
+				plugins: {
+					legend: { position: esMovil() ? 'bottom' : 'top', labels: { boxWidth: 12, padding: 10, font: { size: 13 } } },
+					tooltip: { callbacks: { label: function (ctx) { return ' ' + (ctx.dataset.label ? ctx.dataset.label + ': ' : '') + formato(ctx.raw); } } }
+				},
+				scales: {
+					y: { beginAtZero: true, ticks: { callback: function (v) { return formato(v); } } },
+					x: { ticks: { maxRotation: esMovil() ? 45 : 0, autoSkip: true } }
+				}
+			}
+		});
+	};
+
+	var apiladas = function (canvas, g) {
+		var Chart4 = window.Chart4;
+		var datasets = g.series.map(function (s, k) {
+			var col = s.color || PALETA[k % PALETA.length];
+			return { label: s.nombre || ('Serie ' + (k + 1)), data: s.datos, backgroundColor: col, borderWidth: 0 };
+		});
+		new Chart4(canvas, {
+			type: 'bar',
+			data: { labels: g.etiquetas, datasets: datasets },
+			options: {
+				responsive: true,
+				maintainAspectRatio: false,
+				plugins: {
+					legend: { position: esMovil() ? 'bottom' : 'top', labels: { boxWidth: 12, padding: 10, font: { size: 13 } } },
+					tooltip: { callbacks: { label: function (ctx) { return ' ' + (ctx.dataset.label ? ctx.dataset.label + ': ' : '') + formato(ctx.raw); } } }
+				},
+				scales: {
+					x: { stacked: true, ticks: { maxRotation: esMovil() ? 45 : 0, autoSkip: true } },
+					y: { stacked: true, beginAtZero: true, ticks: { callback: function (v) { return formato(v); } } }
+				}
+			}
+		});
+	};
+
 	var iniciar = function () {
 		if (!window.Chart4) return;
 		Array.prototype.forEach.call(document.querySelectorAll('script.pp-grafica-datos'), function (s) {
@@ -70,7 +128,11 @@
 			var g;
 			try { g = JSON.parse(s.textContent); } catch (e) { return; }
 			if (!canvas || !g || !g.series || !g.series.length) return;
-			if (g.tipo === 'dona') dona(canvas, g); else barras(canvas, g);
+			if (g.tipo === 'dona') dona(canvas, g);
+			else if (g.tipo === 'linea') linea(canvas, g, false);
+			else if (g.tipo === 'area') linea(canvas, g, true);
+			else if (g.tipo === 'barras_apiladas') apiladas(canvas, g);
+			else barras(canvas, g);
 		});
 	};
 

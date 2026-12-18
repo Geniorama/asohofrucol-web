@@ -197,7 +197,7 @@ function as_pp_bloque($b, $pagina, $db = null) {
 
 // Normaliza los datos de una gráfica; false si no tiene valores
 function as_pp_grafica_datos($d) {
-	$tipo = isset($d['tipo']) && in_array($d['tipo'], array('dona', 'barras', 'barras_h'), true) ? $d['tipo'] : 'barras';
+	$tipo = isset($d['tipo']) && in_array($d['tipo'], array('dona', 'barras', 'barras_h', 'linea', 'area', 'barras_apiladas'), true) ? $d['tipo'] : 'barras';
 	$etiquetas = array();
 	$valores = array();
 	$series = array();
