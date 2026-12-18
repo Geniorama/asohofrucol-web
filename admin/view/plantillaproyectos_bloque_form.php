@@ -7,7 +7,7 @@ $pid = (int)$pagina['id'];
 $tipoNombre = isset($tipos[$tipo]) ? $tipos[$tipo] : $tipo;
 $conImagen = in_array($tipo, array('seccion', 'imagen_texto', 'imagen', 'frase'), true);
 $conContenido = in_array($tipo, array('seccion', 'texto', 'imagen_texto', 'grafica', 'powerbi'), true);
-$conAncho = !in_array($tipo, array('seccion', 'frase', 'modulo'), true);
+$conAncho = !in_array($tipo, array('seccion', 'frase', 'modulo', 'mapa'), true);
 $colorBloque = as_pp_color($sale['color']);
 ?>
 <h4><?php echo ($esNuevo ? __("Nuevo componente") : __("Editar componente")) . ': ' . pp_v($tipoNombre); ?></h4>
