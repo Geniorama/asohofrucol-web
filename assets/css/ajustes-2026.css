@@ -412,3 +412,15 @@ a.itemR3 {
 .btn-circulo-idioma-azul button.active i:before {
 	color: #fff !important;
 }
+
+/* A·AS-3 · G06: botones Esp/Eng sobre fondo oscuro (blanco2).
+   El activo es círculo blanco; el texto/ícono toma el color del CMS. */
+.btn-circulo-idioma-blanco2 button:hover,
+.btn-circulo-idioma-blanco2 button.active {
+	color: var(--as-color-proyectos-principal, #01D9BE) !important;
+}
+.btn-circulo-idioma-blanco2 button:hover i,
+.btn-circulo-idioma-blanco2 button.active i,
+.btn-circulo-idioma-blanco2 button.active i:before {
+	color: var(--as-color-proyectos-principal, #01D9BE) !important;
+}
