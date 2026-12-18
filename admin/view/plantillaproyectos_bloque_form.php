@@ -173,6 +173,58 @@ $colorBloque = as_pp_color($sale['color']);
 </div>
 <?php } ?>
 
+<?php if($tipo === 'mapa'){
+	$etiqueta = pp_d($d, 'etiqueta', 'Dato');
+	$colorDef = as_pp_color(pp_d($d, 'color_default'), '#00A0A6');
+	$guardados = array();
+	if (isset($d['departamentos']) && is_array($d['departamentos'])) {
+		foreach ($d['departamentos'] as $dd) {
+			$cc = trim(isset($dd['codigo']) ? $dd['codigo'] : '');
+			if ($cc !== '') $guardados[$cc] = $dd;
+		}
+	}
+?>
+<div class="form-group row">
+	<label for="mapa_etiqueta" class="col-3"><?php echo __("Etiqueta de la métrica"); ?></label>
+	<div class="col-5"><input id="mapa_etiqueta" name="mapa_etiqueta" type="text" maxlength="80" value="<?php echo pp_v($etiqueta); ?>" class="form-control" placeholder="<?php echo __("Ej.: Productores atendidos"); ?>"></div>
+	<div class="col-4"><small class="form-text text-muted"><?php echo __("Texto que aparece bajo el valor en la tarjeta del departamento."); ?></small></div>
+</div>
+<div class="form-group row">
+	<label for="mapa_color_default" class="col-3"><?php echo __("Color por defecto"); ?></label>
+	<div class="col-3"><input id="mapa_color_default" name="mapa_color_default" type="color" value="<?php echo pp_v($colorDef); ?>" class="form-control" style="height:40px"></div>
+	<div class="col-6"><small class="form-text text-muted"><?php echo __("Se usa en departamentos que no tengan color propio."); ?></small></div>
+</div>
+<div class="form-group row">
+	<label class="col-3"><?php echo __("Datos por departamento"); ?></label>
+	<div class="col-9">
+		<div class="form-row small text-muted mb-1">
+			<div class="col-4"><?php echo __("Departamento"); ?></div>
+			<div class="col-3"><?php echo __("Valor"); ?></div>
+			<div class="col-2"><?php echo __("Color propio"); ?></div>
+			<div class="col-3"><?php echo __("Color"); ?></div>
+		</div>
+		<?php
+		$lista = isset($departamentos) && is_array($departamentos) ? $departamentos : array();
+		if (!$lista) echo '<p class="text-warning">' . __("No se encontraron departamentos activos con código. Verifique la tabla departamentos.") . '</p>';
+		foreach ($lista as $i => $dep) {
+			$cod = trim((string)$dep['codigo']);
+			$nom = trim(html_entity_decode((string)$dep['departamento'], ENT_QUOTES, 'UTF-8'));
+			$g = isset($guardados[$cod]) ? $guardados[$cod] : array();
+			$val = isset($g['valor']) ? $g['valor'] : '';
+			$col = as_pp_color(isset($g['color']) ? $g['color'] : '');
+		?>
+		<div class="form-row mb-1 align-items-center">
+			<div class="col-4"><strong><?php echo pp_v($nom); ?></strong><input type="hidden" name="mapa_codigo[<?php echo $i; ?>]" value="<?php echo pp_v($cod); ?>"></div>
+			<div class="col-3"><input name="mapa_valor[<?php echo $i; ?>]" type="text" maxlength="60" value="<?php echo pp_v($val); ?>" class="form-control form-control-sm" placeholder="<?php echo __("vacío = no se pinta"); ?>"></div>
+			<div class="col-2"><div class="custom-control custom-checkbox"><input type="checkbox" class="custom-control-input" id="mapa_usar_<?php echo $i; ?>" name="mapa_usar_color[<?php echo $i; ?>]" value="1"<?php if($col !== '') echo ' checked'; ?>><label class="custom-control-label" for="mapa_usar_<?php echo $i; ?>"><span class="sr-only"><?php echo __("Color propio"); ?></span></label></div></div>
+			<div class="col-3"><input name="mapa_color[<?php echo $i; ?>]" type="color" value="<?php echo pp_v($col !== '' ? $col : $colorDef); ?>" class="form-control form-control-sm" style="height:32px"></div>
+		</div>
+		<?php } ?>
+		<small class="form-text text-muted"><?php echo __("Solo se muestran en el mapa los departamentos con valor. El color propio es opcional."); ?></small>
+	</div>
+</div>
+<?php } ?>
+
 <?php if($tipo === 'modulo'){ $mod = pp_d($d, 'modulo'); ?>
 <div class="form-group row">
 	<label for="modulo" class="col-3"><?php echo __("Módulo"); ?></label>
