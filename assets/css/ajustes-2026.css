@@ -424,3 +424,9 @@ a.itemR3 {
 .btn-circulo-idioma-blanco2 button.active i:before {
 	color: var(--as-color-proyectos-principal, #01D9BE) !important;
 }
+
+/* A·AS-6: mapa del sitio generado desde el menú */
+.as-mapa-sitio__grupo h2 { margin-bottom: 16px; }
+.as-mapa-sitio__grupo h2 a { text-decoration: none; }
+.as-mapa-sitio__grupo .bullet-point { margin-bottom: 12px; }
+.as-mapa-sitio__grupo .bullet-point h5 { margin: 0; }
