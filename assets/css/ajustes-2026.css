@@ -389,13 +389,8 @@ a.itemR3 {
 	-webkit-mask: url(/assets/img/proyectos/flechita-azul.png) center / contain no-repeat;
 	mask: url(/assets/img/proyectos/flechita-azul.png) center / contain no-repeat;
 }
-/* Círculos de descarga y de expandir: borde, ícono y barras del +/− */
 .btn-circulo-azul a,
-.btn-circulo-azul button,
-.btn-circulo-azul a i,
-.btn-circulo-azul button i,
-.btn-circulo-azul a i:before,
-.btn-circulo-azul button i:before {
+.btn-circulo-azul button {
 	border-color: var(--as-color-proyectos-principal, #01D9BE) !important;
 	color: var(--as-color-proyectos-principal, #01D9BE) !important;
 }
@@ -403,21 +398,17 @@ a.itemR3 {
 .btn-circulo-azul button:after {
 	background-color: var(--as-color-proyectos-principal, #01D9BE) !important;
 }
-.btn-circulo-azul a:hover,
-.btn-circulo-azul button:hover,
-.btn-circulo-azul button.open {
+
+/* A·AS-3 · G06: botones de idioma (Esp/Eng) de Proyectos */
+.btn-circulo-idioma-azul button:hover,
+.btn-circulo-idioma-azul button.active,
+.proycidioma .btn-circulo-idioma-azul button.active {
 	background-color: var(--as-color-proyectos-principal, #01D9BE) !important;
 	border-color: var(--as-color-proyectos-principal, #01D9BE) !important;
 	color: #fff !important;
 }
-.btn-circulo-azul a:hover i,
-.btn-circulo-azul button:hover i,
-.btn-circulo-azul a:hover i:before,
-.btn-circulo-azul button:hover i:before {
+.btn-circulo-idioma-azul button:hover i,
+.btn-circulo-idioma-azul button.active i,
+.btn-circulo-idioma-azul button.active i:before {
 	color: #fff !important;
-}
-/* Botón Filtrar de la página de proyectos */
-.btn-rectangulo-azul a {
-	background-color: var(--as-color-proyectos-principal, #01D9BE) !important;
-	border-color: var(--as-color-proyectos-principal, #01D9BE) !important;
 }
