@@ -1077,7 +1077,7 @@ a {text-decoration : none !important;}
     }
 </style>
 <!-- Ajustes medianos 2026: va al final para ganar sobre Bootstrap 5 del CDN -->
-<link href="assets/css/ajustes-medianos.css?v=9" rel="stylesheet">
+<link href="assets/css/ajustes-medianos.css?v=10" rel="stylesheet">
 <!-- A·AS-6: encabezado y megamenú diferenciado -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

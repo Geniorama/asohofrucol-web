@@ -484,3 +484,15 @@
 		line-height: 1.2;
 	}
 }
+
+/* Leyes: la barra de pestañas se queda fija al hacer scroll */
+.menuInt { position: sticky; top: 0; z-index: 100; background: #fff; }
+
+/* Leyes: la pestaña activa se invierte y lleva borde inferior propio */
+.menuInt .menumorado:hover,
+.menuInt .menumorado:focus,
+.menuInt .activeMenumorado {
+	background-color: #fff !important;
+	color: #8C6DFF !important;
+	border-bottom: 4px solid #8C6DFF;
+}
