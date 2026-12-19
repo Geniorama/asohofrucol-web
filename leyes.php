@@ -619,5 +619,28 @@ if ($_POST["categoria"] > 1) {
   }
   window.addEventListener('scroll', alScroll, {passive:true});
   alScroll();
+  // La barra se fija: el body tiene overflow:hidden y anula position:sticky
+  var barra=document.querySelector('.menuInt');
+  if(barra){
+    var ancla=document.createElement('div');
+    barra.parentNode.insertBefore(ancla, barra);
+    function fijar(){
+      var top=ancla.getBoundingClientRect().top;
+      if(top<=0){
+        barra.style.position='fixed';
+        barra.style.top='0';
+        barra.style.left='0';
+        barra.style.right='0';
+        barra.style.zIndex='100';
+        ancla.style.height=barra.offsetHeight+'px';
+      } else {
+        barra.style.position='';
+        barra.style.top='';
+        ancla.style.height='0';
+      }
+    }
+    window.addEventListener('scroll', fijar, {passive:true});
+    fijar();
+  }
 })();
 </script>
