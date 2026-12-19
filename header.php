@@ -108,7 +108,7 @@ $asPseAlt = 'PSE - Pago Seguro en Línea: pague aquí la Cuota de Fomento Hortif
 				<div class="as-hdr__slot-buscador" id="as-slot-buscador-escritorio">
 					<div class="as-buscador" id="as-buscador">
 						<script async src="https://cse.google.com/cse.js?cx=51b2a43163da74718"></script>
-						<div class="gcse-search"></div>
+						<div class="gcse-searchbox-only"></div>
 					</div>
 				</div>
 				<a class="as-btn as-btn--intranet" href="<?php echo htmlspecialchars($vinculologuin, ENT_QUOTES, 'UTF-8'); ?>"><?php echo $asIco['intranet']; ?><span>Intranet</span></a>
