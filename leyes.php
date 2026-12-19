@@ -596,3 +596,26 @@ if ($_POST["categoria"] > 1) {
   </div>
 </section>
 <div class="clearfix"></div>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.menuInt .menumorado');
+  if(!tabs.length) return;
+  function activar(id){
+    tabs.forEach(function(t){
+      t.classList.toggle('activeMenumorado', t.getAttribute('href')==='#'+id);
+    });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ activar(t.getAttribute('href').slice(1)); });
+  });
+  var secs=['reporte','informacion','manual'].map(function(id){return document.getElementById(id);}).filter(Boolean);
+  function alScroll(){
+    var y=window.scrollY+120;
+    var actual=secs[0]&&secs[0].id;
+    secs.forEach(function(s){ if(s.offsetTop<=y) actual=s.id; });
+    if(actual) activar(actual);
+  }
+  window.addEventListener('scroll', alScroll, {passive:true});
+  alScroll();
+})();
+</script>
