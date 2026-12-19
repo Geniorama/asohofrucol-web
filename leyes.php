@@ -610,9 +610,11 @@ if ($_POST["categoria"] > 1) {
   });
   var secs=['reporte','informacion','manual'].map(function(id){return document.getElementById(id);}).filter(Boolean);
   function alScroll(){
-    var y=window.scrollY+120;
+    var linea=window.innerHeight*0.35;
     var actual=secs[0]&&secs[0].id;
-    secs.forEach(function(s){ if(s.offsetTop<=y) actual=s.id; });
+    secs.forEach(function(s){
+      if(s.getBoundingClientRect().top<=linea) actual=s.id;
+    });
     if(actual) activar(actual);
   }
   window.addEventListener('scroll', alScroll, {passive:true});
