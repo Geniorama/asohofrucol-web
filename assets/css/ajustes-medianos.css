@@ -463,3 +463,24 @@
 .pagina-proyecto .box-yellow {
 	background-color: var(--as-color-proyectos-destacado, #FFE200);
 }
+
+/* A·AS-5 · R02: los tres bloques destacados del home se desalineaban
+   cerca de 1300px (alturas distintas). Se estiran a la misma altura. */
+.pillsHome { align-items: stretch; }
+.pillsHome > .nav-item { display: flex; }
+.pillsHome .box-bnnr { flex: 1 1 auto; width: 100%; display: flex; flex-direction: column; }
+.pillsHome .box-bnnr p { flex: 1 1 auto; }
+
+/* A·AS-5 · R21: en celular el texto de «Documentos para ejecutores»
+   (y el resto de pestañas) queda centrado verticalmente. */
+@media (max-width: 767px) {
+	.submenuint {
+		height: auto;
+		min-height: 60px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 12px 8px;
+		line-height: 1.2;
+	}
+}
