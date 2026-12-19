@@ -241,8 +241,6 @@ if ($_POST["categoria"] > 1) {
   <div class="b-height15"></div>
   <div class="container">
     <div class="b-width80 box-center">
-      <h2 class="treport"></h2>
-
       <?php
 
       while (!$contractuals->EOF) {  ?>
