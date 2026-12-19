@@ -211,9 +211,9 @@ while (!$rssql->EOF) {
 				<p class="publi"><?php echo $bannershomenuevos1->fields["titulo"]; ?></p>
 				<a target="_blank" href="<?php echo $bannershomenuevos1->fields["vinculo"]; ?>">
 					<picture>
-						<source media="(max-width: 767px)" srcset="<?php echo $bannershomenuevos1->fields["imgmobil"]; ?>">
+						<source media="(max-width: 767px)" srcset="<?php echo trim($bannershomenuevos1->fields["imgmobil"]); ?>">
 						</source>
-						<img alt="<?php echo $bannershomenuevos1->fields["alt1"]; ?>" title="<?php echo $bannershomenuevos1->fields["alt1"]; ?>" src="<?php echo $bannershomenuevos1->fields["img"]; ?>" class="img-fluid" />
+						<img alt="<?php echo $bannershomenuevos1->fields["alt1"]; ?>" title="<?php echo $bannershomenuevos1->fields["alt1"]; ?>" src="<?php echo trim($bannershomenuevos1->fields["img"]); ?>" class="img-fluid" />
 					</picture>
 				</a>
 			</div>
