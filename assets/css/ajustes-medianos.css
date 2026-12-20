@@ -38,7 +38,7 @@
    En móvil la fila de escritorio quedaba visible (Bootstrap 5 .row gana a .pc)
    y se veía como lista vertical. Se oculta y queda solo el carrusel.
    -------------------------------------------------------------------------- */
-@media screen and (max-width: 800px) {
+@media screen and (max-width: 767.98px) {
 	.as-frutas-pc {
 		display: none !important;
 	}

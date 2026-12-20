@@ -623,7 +623,7 @@ if ($_POST["categoria"] > 1) {
   if(barra){
     var ancla=document.createElement('div');
     barra.parentNode.insertBefore(ancla, barra);
-    var ALTO_HEADER=96;
+    var ALTO_HEADER=window.innerWidth<1200?118:96;
     function fijar(){
       if(ancla.getBoundingClientRect().top<=ALTO_HEADER){
         barra.style.position='fixed';

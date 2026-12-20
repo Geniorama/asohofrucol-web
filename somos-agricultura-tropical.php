@@ -3,7 +3,7 @@ $banners = $db->Execute("SELECT * FROM bannersHome WHERE seccion=6");
 $rssql = $db->Execute("SELECT * FROM contenidos WHERE id=79" );
 $contenidos = $db->Execute("SELECT * FROM contenidos WHERE seccion=50");
 $archivosBioinsumos = $db->Execute("SELECT * FROM archivosAgricultura WHERE seccion='bioinsumos'");
-$base_url = "/"; // relativo: funciona en demo y producción
+$base_url = ""; // las rutas de la BD ya traen la barra inicial
 
 $intro = [];
 $seccion_1 = [];
@@ -124,7 +124,7 @@ while (!$contenidos->EOF) {
         transform: translateY(-50%);
         width: 24px;
         height: 24px;
-        background-image: url('http://localhost/web_asohofrucol/assets/img/somos-agricultura/path-4894@2x.png');
+        background-image: url('/assets/img/somos-agricultura/path-4894@2x.png');
         background-size: contain;
         background-repeat: no-repeat;
         

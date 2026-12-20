@@ -182,7 +182,7 @@ while (!$rssql->EOF) {
 		$clasesCaja = array('verde1 as-bloque-home-1', 'mg amarillo1 as-bloque-home-2', 'naranja1 as-bloque-home-3');
 		foreach ($arrsmob as $k => $imgMob) {
 			if (empty($imgMob)) continue;
-			$c = $k % 3;
+			$c = $k;
 		?>
 			<div class="sinespa">
 				<div class="as-banner-mob">
@@ -190,9 +190,9 @@ while (!$rssql->EOF) {
 				</div>
 				<div class="box-bnnr <?php echo $clasesCaja[$c]; ?>">
 					<img src="assets/img/iconHoja.svg" class="hoja img-fluid" />
-					<h2><?php echo $arrsn[$c]; ?></h2>
-					<p><?php echo $arrsd[$c]; ?> <span class="line"></span></p>
-					<div class="btn-arrow btn-arrow-right btn-arrow-blanco"><a href="<?php echo $arrsv[$c]; ?>"><i class="icon i-arrow-large-right"></i></a></div>
+					<h2><?php echo isset($arrsn[$c])?$arrsn[$c]:""; ?></h2>
+					<p><?php echo isset($arrsd[$c])?$arrsd[$c]:""; ?> <span class="line"></span></p>
+					<div class="btn-arrow btn-arrow-right btn-arrow-blanco"><a href="<?php echo isset($arrsv[$c])?$arrsv[$c]:"#"; ?>"><i class="icon i-arrow-large-right"></i></a></div>
 				</div>
 			</div>
 		<?php } ?>

@@ -2,7 +2,7 @@
 $banners = $db->Execute("SELECT * FROM bannersHome WHERE seccion=6");
 $rssql = $db->Execute("SELECT * FROM contenidos WHERE id=79" );
 $contenidos = $db->Execute("SELECT * FROM contenidos WHERE seccion=40");
-$base_url = "/"; // relativo: funciona en demo y producción
+$base_url = ""; // las rutas de la BD ya traen la barra inicial
 
 #Separar por secciones
 $intro = [];
