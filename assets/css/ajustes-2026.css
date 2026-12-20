@@ -231,9 +231,9 @@
 .ir-arriba.is-visible {
     display: block !important;
 }
-@media (max-width: 767px) {
+@media (max-width: 1199.98px) {
     .ir-arriba {
-        bottom: 80px !important;
+        bottom: 150px !important;
         right: 12px !important;
         z-index: 9998;
     }
@@ -337,9 +337,11 @@ a.itemR3 {
 }
 
 /* A·AS-5 · R09: textos descriptivos de programas (ADI, Desarrollo, Mercadeo)
-   quedaron dentro de .translator-hidden y no se veían. */
-.translator-hidden .header-controls,
-.translate-tooltip-mtz.translator-hidden {
+   quedaron dentro de .translator-hidden y no se veían. Solo en esas páginas. */
+.pagina-proyecto .translator-hidden .header-controls,
+.pagina-proyecto .translate-tooltip-mtz.translator-hidden,
+.pagina-fnfh .translator-hidden .header-controls,
+.pagina-fnfh .translate-tooltip-mtz.translator-hidden {
 	display: block !important;
 	position: static !important;
 	visibility: visible !important;
