@@ -28,7 +28,7 @@
 
 /* Cuerpo y filas */
 .pp-cuerpo { padding-top: 48px; padding-bottom: 64px; }
-.pp-col { margin-bottom: 40px; scroll-margin-top: 70px; }
+.pp-col { margin-bottom: 40px; scroll-margin-top: 150px; }
 .pp-fila { display: grid; gap: 32px; margin-bottom: 40px; }
 .pp-fila--mitad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pp-fila--tercio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -63,7 +63,7 @@
 .pp-figura figcaption { font-size: 13px; color: #666; margin-top: 6px; }
 
 /* Frase destacada */
-.pp-frase { display: grid; grid-template-columns: 1fr; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+.pp-frase { display: grid; grid-template-columns: 1fr; width: 100vw; margin-left: calc(50% - 50vw); }
 .pp-frase--img { grid-template-columns: 1fr 1fr; }
 /* Patricia: limitar altura máxima de la imagen en pantallas grandes, conservar proporciones */
 .pp-frase__img { width: 100%; height: 100%; min-height: 260px; max-height: 480px; object-fit: cover; object-position: center; display: block; }
@@ -138,3 +138,8 @@
 /* Imágenes dentro del texto enriquecido y tarjetas: nunca más anchas que su columna */
 .pp-col, .pp-tarjeta, .pp-tarjeta__cuerpo { min-width: 0; }
 .pp-tarjeta__img, .pp-texto img { max-width: 100%; height: auto; }
+
+@media (max-width: 991px) {
+	.pp-fila--tercio { grid-template-columns: 1fr 1fr; }
+	.pp-frase--img { grid-template-columns: 1fr; }
+}
