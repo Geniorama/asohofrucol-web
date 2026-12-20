@@ -619,5 +619,28 @@ if ($_POST["categoria"] > 1) {
   }
   window.addEventListener('scroll', alScroll, {passive:true});
   alScroll();
+  var barra=document.querySelector('.menuInt');
+  if(barra){
+    var ancla=document.createElement('div');
+    barra.parentNode.insertBefore(ancla, barra);
+    var ALTO_HEADER=96;
+    function fijar(){
+      if(ancla.getBoundingClientRect().top<=ALTO_HEADER){
+        barra.style.position='fixed';
+        barra.style.top=ALTO_HEADER+'px';
+        barra.style.left='0';
+        barra.style.right='0';
+        barra.style.zIndex='100';
+        barra.style.background='#fff';
+        ancla.style.height=barra.offsetHeight+'px';
+      } else {
+        barra.style.position='';
+        barra.style.top='';
+        ancla.style.height='0';
+      }
+    }
+    window.addEventListener('scroll', fijar, {passive:true});
+    fijar();
+  }
 })();
 </script>
