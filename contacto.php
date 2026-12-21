@@ -113,7 +113,7 @@ $rssqlnuevo = $db->Execute("SELECT * FROM contenidos WHERE seccion=10 AND estado
 </section>
 <!--<div class="b-height60"></div>
 
-<a id="donde"></a> ====Inicio Seccion mapa de oficinas oculto=====
+====Inicio Seccion mapa de oficinas oculto=====
 <section>
 	<div class="container">
 		<div class="b-width80 box-center">
@@ -179,6 +179,7 @@ $rssqlnuevo = $db->Execute("SELECT * FROM contenidos WHERE seccion=10 AND estado
 </section> ====Fin Seccion mapa de oficinas oculto===== -->
 <div class="b-height45"></div>
 
+<a id="donde"></a>
 <a id="oficina"></a>
 <section>
 	<div class="container">
