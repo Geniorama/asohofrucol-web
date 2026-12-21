@@ -12,8 +12,9 @@ include("inc/as-navegacion.php");
 if (!preg_match('/(^|\.)asohofrucol\.com\.co$/i', $_SERVER['HTTP_HOST'] ?? '')) {
 	// A·AS-14: el demo queda público para la revisión del cliente; que no lo indexen.
 	header('X-Robots-Tag: noindex, nofollow');
+	// El patrón absorbe barras repetidas (hay rutas "dominio//<salto>/img/..." en la BD).
 	ob_start(function ($html) {
-		return preg_replace('#https?://(www\.)?asohofrucol\.com\.co/?#i', '/', $html);
+		return preg_replace('#https?://(www\.)?asohofrucol\.com\.co(?:\s*/)*#i', '/', $html);
 	});
 }
 
