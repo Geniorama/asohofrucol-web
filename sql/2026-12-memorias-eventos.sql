@@ -6,8 +6,10 @@
 -- ============================================================================
 
 -- 1. Eventos con memorias
---    conferencias: JSON [{"titulo":"...","conferencistas":"Nombre - Cargo\nNombre - Cargo"}]
---    orden: menor = primero. estado: 1 visible, 0 oculto.
+--    conferencias: JSON {"v":2,"enlace":"https://...","dias":[{"nombre":"Día 1","conferencias":
+--      [{"titulo":"...","conferencistas":"HTML mínimo"}],"videos":"un enlace por línea"}]}
+--      Formato anterior, aún válido: [{"titulo":"...","conferencistas":"texto"}] con videos en video_url.
+--    orden: menor = primero dentro del mismo año. estado: 1 visible, 0 oculto.
 IF OBJECT_ID('dbo.memorias_eventos', 'U') IS NULL
 BEGIN
 	CREATE TABLE dbo.memorias_eventos (

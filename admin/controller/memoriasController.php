@@ -1,8 +1,8 @@
 <?php
 // ============================================================================
 // A·AS-13 · AD01 · Memorias de eventos (final de la página Biblioteca)
-// Cada evento: año, título, PDF de memorias (carga o enlace), conferencias con
-// sus conferencistas y video de YouTube. Se crean, editan, ordenan y ocultan.
+// Cada evento: año, título, PDF y/o enlace de memorias, y uno o varios días con sus
+// conferencias, conferencistas y videos de YouTube. Se crean, editan, ordenan y ocultan.
 // Tabla: sql/2026-12-memorias-eventos.sql
 // ============================================================================
 include_once(__DIR__ . '/../../inc/as-memorias.php');
@@ -46,7 +46,7 @@ class memoriasController extends baseControl {
 	private function videos($v){
 		$l = array();
 		foreach(preg_split('/[\r\n]+/', (string)$v) as $u){ $u = $this->url($u); if($u !== '') $l[] = $u; }
-		return $this->corta(implode("\n", $l), 500);
+		return implode("\n", array_slice($l, 0, 30));
 	}
 
 	private function subirPdf($campo, $prefijo){
@@ -91,23 +91,38 @@ class memoriasController extends baseControl {
 		include("view/_footer.php");
 	}
 
-	private function datosFormulario(){
-		$conf = array();
-		if(isset($_POST['conf_titulo']) && is_array($_POST['conf_titulo'])){
-			foreach($_POST['conf_titulo'] as $i => $t){
-				$t = $this->plano($t, 400);
-				$p = $this->plano(isset($_POST['conf_personas'][$i]) ? $_POST['conf_personas'][$i] : '', 1500, true);
+	// Días del formulario: dia[i][nombre], dia[i][videos], dia[i][conf][j][titulo|personas]
+	private function dias(){
+		$dias = array();
+		foreach(isset($_POST['dia']) && is_array($_POST['dia']) ? $_POST['dia'] : array() as $d){
+			if(!is_array($d)) continue;
+			$conf = array();
+			foreach(isset($d['conf']) && is_array($d['conf']) ? $d['conf'] : array() as $c){
+				$t = $this->plano(isset($c['titulo']) ? $c['titulo'] : '', 400);
+				$p = as_mem_html(isset($c['personas']) ? $c['personas'] : '');
 				if($t !== '' || $p !== '') $conf[] = array('titulo' => $t, 'conferencistas' => $p);
 			}
+			$videos = $this->videos(isset($d['videos']) ? $d['videos'] : '');
+			if($conf || $videos !== '') $dias[] = array('nombre' => $this->plano(isset($d['nombre']) ? $d['nombre'] : '', 150), 'conferencias' => $conf, 'videos' => $videos);
 		}
+		// Con varios días, todos llevan nombre: es el título de su acordeón
+		if(count($dias) > 1) foreach($dias as $i => $d){ if($d['nombre'] === '') $dias[$i]['nombre'] = 'Día ' . ($i + 1); }
+		return $dias;
+	}
+
+	private function datosFormulario(){
+		$dias = $this->dias();
+		$enlace = $this->url(isset($_POST['enlace']) ? $_POST['enlace'] : '');
+		if(preg_match('#^[a-z0-9\-]+(\.[a-z0-9\-]+)+(/|$)#i', $enlace)) $enlace = 'https://' . $enlace; // dominio sin https://
+		$enlace = as_mem_url($enlace);
 		$anio = isset($_POST['anio']) ? (int)$_POST['anio'] : 0;
-		// JSON con \u escapado: solo ASCII, sin problemas de codificación en ODBC
 		return array(
 			'anio' => ($anio >= 1900 && $anio <= 2100) ? $anio : null,
 			'titulo' => htmlentities($this->plano(isset($_POST['titulo']) ? $_POST['titulo'] : '', 300), ENT_QUOTES, 'UTF-8'),
 			'pdf_url' => $this->url(isset($_POST['pdf_url']) ? $_POST['pdf_url'] : ''),
-			'conferencias' => $conf ? json_encode($conf) : '',
-			'video_url' => $this->videos(isset($_POST['video_url']) ? $_POST['video_url'] : ''),
+			// Solo ASCII y sin < > & ': no lo alteran ni ODBC ni la decodificación de entidades
+			'conferencias' => ($dias || $enlace !== '') ? json_encode(array('v' => 2, 'enlace' => $enlace, 'dias' => $dias), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) : '',
+			'video_url' => '', // desde la versión 2 los videos van dentro de cada día
 			'estado' => !empty($_POST['estado']) ? 1 : 0,
 		);
 	}
@@ -121,8 +136,11 @@ class memoriasController extends baseControl {
 	}
 
 	private function avisoVideo($entra){
-		$n = $entra['video_url'] === '' ? 0 : count(preg_split('/\n/', $entra['video_url']));
-		return ($n > count(as_mem_videos($entra['video_url']))) ? ' ' . __("(Ojo: algún enlace de video no es de YouTube; no se mostrará)") : '';
+		foreach(as_mem_contenido($entra)['dias'] as $d){
+			$n = $d['videos'] === '' ? 0 : count(array_unique(explode("\n", $d['videos'])));
+			if($n > count(as_mem_videos($d['videos']))) return ' ' . __("(Ojo: algún enlace de video no es de YouTube; no se mostrará)");
+		}
+		return '';
 	}
 
 	public function agregando(){

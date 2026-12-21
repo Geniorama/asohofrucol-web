@@ -2479,7 +2479,7 @@ $total_paginasgal = ceil($totalgalerias->fields["total"] / 9);
 include_once(__DIR__ . '/inc/as-memorias.php');
 ob_start(); as_mem_componente($db); $asMemHtml = ob_get_clean();
 if ($asMemHtml !== '') { ?>
-<link href="assets/css/memorias.css?v=3" rel="stylesheet">
+<link href="assets/css/memorias.css?v=4" rel="stylesheet">
 <section class="as-mem-seccion">
   <div class="container">
     <div class="b-width80 box-center">
