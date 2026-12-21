@@ -21,9 +21,10 @@ class memoriasModel {
 		return $sale;
 	}
 
-	// Todos (visibles u ocultos) en el orden del sitio, o false si la tabla no existe
+	// Todos (visibles u ocultos) en el orden del sitio: año más reciente primero y, dentro
+	// del año, el orden manual. false si la tabla no existe
 	public function todos(){
-		return $this->filas("SELECT * FROM memorias_eventos ORDER BY orden, anio DESC, id DESC");
+		return $this->filas("SELECT * FROM memorias_eventos ORDER BY anio DESC, orden, id DESC");
 	}
 
 	public function uno($id){
@@ -31,7 +32,7 @@ class memoriasModel {
 		return ($rs && !$rs->EOF) ? $rs->fields : false;
 	}
 
-	// Los eventos nuevos quedan de primeros
+	// Los eventos nuevos quedan de primeros en su año
 	public function ordenInicial(){
 		$rs = $this->db->Execute("SELECT MIN(orden) AS m FROM memorias_eventos");
 		return ($rs && !$rs->EOF && $rs->fields['m'] !== null) ? ((int)$rs->fields['m'] - 1) : 1;
@@ -55,14 +56,14 @@ class memoriasModel {
 		return $this->db->Execute("UPDATE memorias_eventos SET estado=" . ($estado ? 1 : 0) . ", editado=GETDATE() WHERE id=" . (int)$id);
 	}
 
-	// Intercambia con el vecino y renumera 1..n
+	// Intercambia con el vecino del mismo año y renumera 1..n
 	public function mover($id, $dir){
-		$ids = array();
-		foreach((array)$this->todos() as $f) $ids[] = (int)$f['id'];
+		$ids = array(); $anios = array();
+		foreach((array)$this->todos() as $f){ $ids[] = (int)$f['id']; $anios[] = (int)$f['anio']; }
 		$i = array_search((int)$id, $ids, true);
 		if($i === false) return false;
 		$j = ($dir === 'subir') ? $i - 1 : $i + 1;
-		if($j >= 0 && $j < count($ids)){ $tmp = $ids[$i]; $ids[$i] = $ids[$j]; $ids[$j] = $tmp; }
+		if($j >= 0 && $j < count($ids) && $anios[$i] === $anios[$j]){ $tmp = $ids[$i]; $ids[$i] = $ids[$j]; $ids[$j] = $tmp; }
 		foreach($ids as $n => $iid){ $this->db->Execute("UPDATE memorias_eventos SET orden=" . ($n + 1) . " WHERE id=" . $iid); }
 		return true;
 	}
