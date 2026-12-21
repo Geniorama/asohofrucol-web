@@ -120,7 +120,7 @@
 			<?php if (isset($_SESSION["alertas"])) { ?>alerta1('<?php echo $_SESSION["alertas"]; ?>');
 		<?php unset($_SESSION["alertas"]);
 			} ?>
-			$('textarea').ckeditor({
+			$('textarea').not('.sin-editor').ckeditor({
            
 	allowedContent: true,
 				toolbarGroups: [
