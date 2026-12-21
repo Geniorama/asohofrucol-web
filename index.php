@@ -68,7 +68,7 @@ if(CURRENT_FILE == 'mas_rurales.php'){include(CURRENT_FILE);exit;}
 
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
 <?php if (!empty($asNavBase)) { // URLs /fnfh/<página>: los recursos del sitio usan rutas relativas a la raíz ?>
