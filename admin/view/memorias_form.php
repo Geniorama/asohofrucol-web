@@ -20,6 +20,8 @@ $pintarDia = function($i, $d) use ($pintarConf, $confVacia){ ?>
 		<div class="card mb-3 mem-dia" data-i="<?php echo $i; ?>">
 			<div class="card-header d-flex p-2">
 				<input name="dia[<?php echo $i; ?>][nombre]" type="text" maxlength="150" value="<?php echo as_mem_t($d['nombre']); ?>" class="form-control mem-dia-nombre" placeholder="<?php echo __("Nombre del día, por ejemplo «Día 1» (opcional si el evento es de un solo día)"); ?>" aria-label="<?php echo __("Nombre del día"); ?>">
+				<button type="button" class="btn btn-default btn-sm ml-1 mem-mover-dia" data-dir="subir" title="<?php echo __("Subir día"); ?>" aria-label="<?php echo __("Subir día"); ?>"><i class="fas fa-arrow-up"></i></button>
+				<button type="button" class="btn btn-default btn-sm ml-1 mem-mover-dia" data-dir="bajar" title="<?php echo __("Bajar día"); ?>" aria-label="<?php echo __("Bajar día"); ?>"><i class="fas fa-arrow-down"></i></button>
 				<button type="button" class="btn btn-default btn-sm ml-1 mem-quitar-dia" title="<?php echo __("Quitar día"); ?>"><i class="fas fa-trash"></i></button>
 			</div>
 			<div class="card-body p-2">
@@ -112,12 +114,24 @@ $(function(){
 			});
 		});
 	}
-	function quitar(cont){
+	// Desmonta los editores; al destruirlos, el texto escrito vuelve a su caja
+	function desmontar(cont){
 		cont.find("textarea.mem-rico").each(function(){
 			var e = CKEDITOR.instances[this.name];
-			if(e) e.destroy(true);
+			if(e) e.destroy();
 		});
+	}
+	function quitar(cont){
+		desmontar(cont);
 		cont.remove();
+	}
+	// Las flechas solo se ven si hay a dónde mover
+	function flechas(){
+		var d = $("#mem-dias .mem-dia");
+		d.each(function(k){
+			$(this).find(".mem-mover-dia[data-dir=subir]").toggle(k > 0);
+			$(this).find(".mem-mover-dia[data-dir=bajar]").toggle(k < d.length - 1);
+		});
 	}
 	function agregarConf(dia){
 		var n = crear("#mem-tpl-conf", dia.data("i"));
@@ -129,10 +143,12 @@ $(function(){
 		var n = crear("#mem-tpl-dia", sig++);
 		$("#mem-dias").append(n);
 		editor(n);
+		flechas();
 		return n;
 	}
 
 	editor($("#mem-dias"));
+	flechas();
 
 	$("#mem-dias").on("click", ".mem-agregar", function(){
 		agregarConf($(this).closest(".mem-dia")).find("input").trigger("focus");
@@ -148,10 +164,21 @@ $(function(){
 		var n = agregarDia();
 		n.find(".mem-dia-nombre").val("Día " + $("#mem-dias .mem-dia").length).trigger("focus");
 	});
+	// El iframe del editor se pierde al mover su caja: se desmonta antes y se monta después
+	$("#mem-dias").on("click", ".mem-mover-dia", function(){
+		var subir = $(this).data("dir") === "subir", dia = $(this).closest(".mem-dia");
+		var otro = subir ? dia.prev(".mem-dia") : dia.next(".mem-dia");
+		if(!otro.length) return;
+		desmontar(dia);
+		if(subir) dia.insertBefore(otro); else dia.insertAfter(otro);
+		editor(dia);
+		flechas();
+	});
 	$("#mem-dias").on("click", ".mem-quitar-dia", function(){
 		if(!confirm("<?php echo __("¿Quitar este día con sus conferencias y videos?"); ?>")) return;
 		quitar($(this).closest(".mem-dia"));
 		if(!$("#mem-dias .mem-dia").length) agregarDia();
+		flechas();
 	});
 });
 </script>
