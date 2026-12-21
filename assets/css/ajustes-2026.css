@@ -180,9 +180,6 @@
     .bakrojo .texbiblio {
         padding: 20px 16px 0;
     }
-    .bakrojo .tbton {
-        padding-bottom: 20px;
-    }
     .datosboletines,
     .datoslibro {
         margin-bottom: 20px;
@@ -330,11 +327,6 @@
 	}
 }
 
-/* A·AS-5 · R21: más padding superior en título e ícono de Documentos para ejecutores */
-.itemR3.submenuint,
-a.itemR3 {
-	padding-top: 16px !important;
-}
 
 /* A·AS-5 · R09: textos descriptivos de programas (ADI, Desarrollo, Mercadeo)
    quedaron dentro de .translator-hidden y no se veían. Solo en esas páginas. */
@@ -432,3 +424,39 @@ a.itemR3 {
 .as-mapa-sitio__grupo h2 a { text-decoration: none; }
 .as-mapa-sitio__grupo .bullet-point { margin-bottom: 12px; }
 .as-mapa-sitio__grupo .bullet-point h5 { margin: 0; }
+
+/* A·AS-5 · R20 (21 dic): botón «Documentos para ejecutores» de la franja
+   roja de Biblioteca. El padding era 0 arriba y 20px abajo, y el h2 traía
+   margen inferior: el texto quedaba arriba. Padding simétrico y sin margen. */
+.bakrojo .tbton {
+    padding: 12px 25px;
+}
+.bakrojo .tbton h2 {
+    margin: 0;
+}
+.bakrojo .tbton .btn-arrow {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+/* A·AS-5 · R21 (21 dic): el título «Documentos para ejecutores» y su ícono
+   quedaban pegados al borde superior del bloque gris. */
+#ejecutores > .cont-int {
+    padding-top: 50px;
+}
+@media (max-width: 767px) {
+    #ejecutores > .cont-int {
+        padding-top: 32px;
+    }
+}
+
+/* A·AS-5 (21 dic): imagen a todo el ancho de /fnfh/quienes-somos. El banner
+   del CMS es vertical (767x805) y en escritorio se estiraba a ~1900x2000 px.
+   Se limita el alto y se recorta centrado; en celular sigue igual. */
+@media (min-width: 768px) {
+    .pagina-fnfh .c-image-full img {
+        max-height: 640px;
+        object-fit: cover;
+        object-position: center 35%;
+    }
+}
