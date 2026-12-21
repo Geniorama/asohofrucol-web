@@ -40,7 +40,7 @@ if(!$conf) $conf[] = array('titulo' => '', 'conferencistas' => '');
 					<input name="conf_titulo[]" type="text" maxlength="400" value="<?php echo as_mem_t(isset($c['titulo']) ? $c['titulo'] : ''); ?>" class="form-control form-control-sm" placeholder="<?php echo __("Conferencia 1: Título de la conferencia"); ?>" aria-label="<?php echo __("Título de la conferencia"); ?>">
 					<button type="button" class="btn btn-default btn-sm ml-1 mem-quitar" title="<?php echo __("Quitar conferencia"); ?>"><i class="fas fa-times"></i></button>
 				</div>
-				<textarea name="conf_personas[]" rows="2" class="form-control form-control-sm" placeholder="<?php echo __("Nombre – Cargo (uno por línea)"); ?>" aria-label="<?php echo __("Conferencistas"); ?>"><?php echo as_mem_t(isset($c['conferencistas']) ? $c['conferencistas'] : ''); ?></textarea>
+				<textarea name="conf_personas[]" rows="3" class="form-control form-control-sm sin-editor" placeholder="<?php echo __("Nombre – Cargo (uno por línea)"); ?>" aria-label="<?php echo __("Conferencistas"); ?>"><?php echo as_mem_t(isset($c['conferencistas']) ? $c['conferencistas'] : ''); ?></textarea>
 			</div>
 		<?php } ?>
 		</div>
@@ -51,7 +51,7 @@ if(!$conf) $conf[] = array('titulo' => '', 'conferencistas' => '');
 <div class="form-group row">
 	<label for="video_url" class="col-3"><?php echo __("Video(s) de YouTube"); ?></label>
 	<div class="col-7">
-		<textarea id="video_url" name="video_url" rows="2" maxlength="500" class="form-control" placeholder="https://www.youtube.com/watch?v=..."><?php echo as_mem_t($sale['video_url']); ?></textarea>
+		<textarea id="video_url" name="video_url" rows="3" maxlength="500" class="form-control sin-editor" placeholder="https://www.youtube.com/watch?v=..."><?php echo as_mem_t($sale['video_url']); ?></textarea>
 		<small class="form-text text-muted"><?php echo __("Pegue el enlace del video (youtube.com o youtu.be). Si el evento tiene varios (por ejemplo, uno por día), uno por línea. Vacío = no se muestra el acordeón del video."); ?></small>
 	</div>
 </div>
