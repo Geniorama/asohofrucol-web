@@ -396,7 +396,7 @@ while (!$rssql->EOF) {
 				<p class="noti-text1"><?php echo $titulo1; ?></p>
 				<p class="noti-text2"><?php echo $subtitulo1; ?></p>
 				<div class="btn-arrow btn-arrow-right btn-arrow-amarillo">
-					<a href="noticias?id=<?php echo $id1; ?>"><i class="icon i-arrow-large-right"></i></a>
+					<a href="noticia?id=<?php echo $id1; ?>"><i class="icon i-arrow-large-right"></i></a>
 				</div>
 			</div>
 			<div class="b-height15"></div>
@@ -407,7 +407,7 @@ while (!$rssql->EOF) {
 				<span><?php echo $etiqueta2; ?></span>
 				<p class="noti-text3"><?php echo $titulo2; ?></p>
 				<div class="btn-arrow btn-arrow-right btn-arrow-amarillo">
-					<a href="noticias?id=<?php echo $id2; ?>"><i class="icon i-arrow-large-right"></i></a>
+					<a href="noticia?id=<?php echo $id2; ?>"><i class="icon i-arrow-large-right"></i></a>
 				</div>
 			</div>
 			<div class="b-height15"></div>
@@ -417,7 +417,7 @@ while (!$rssql->EOF) {
 				<p class="noti-text3"><?php echo $titulo3; ?></p>
 				<p class="noti-text2"><?php echo $subtitulo3; ?></p>
 				<div class="btn-arrow btn-arrow-right btn-arrow-amarillo">
-					<a href="noticias?id=<?php echo $id3; ?>"><i class="icon i-arrow-large-right"></i></a>
+					<a href="noticia?id=<?php echo $id3; ?>"><i class="icon i-arrow-large-right"></i></a>
 				</div>
 			</div>
 			<div class="b-height15"></div>
@@ -425,7 +425,7 @@ while (!$rssql->EOF) {
 				<span> <?php echo $etiqueta4; ?></span>
 				<p class="t2"><?php echo $titulo4; ?></p>
 				<div class="btn-arrow btn-arrow-right btn-arrow-blanco">
-					<a href="noticias?id=<?php echo $id4; ?>"><i class="icon i-arrow-large-right"></i></a>
+					<a href="noticia?id=<?php echo $id4; ?>"><i class="icon i-arrow-large-right"></i></a>
 				</div>
 				<div class="clearfix"></div>
 			</div>
@@ -434,7 +434,7 @@ while (!$rssql->EOF) {
 				<span> <?php echo $etiqueta5; ?></span>
 				<p class="t2"><?php echo $titulo5; ?></p>
 				<div class="btn-arrow btn-arrow-right btn-arrow-blanco">
-					<a href="noticias?id=<?php echo $id5; ?>"><i class="icon i-arrow-large-right"></i></a>
+					<a href="noticia?id=<?php echo $id5; ?>"><i class="icon i-arrow-large-right"></i></a>
 				</div>
 				<div class="clearfix"></div>
 			</div>
