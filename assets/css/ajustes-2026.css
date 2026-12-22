@@ -223,19 +223,21 @@
    Existía pero quedaba detrás de la barra de accesibilidad (fija abajo,
    60px, z-index 9999). Se sube por encima de la barra. La visibilidad
    ahora la controla la clase .is-visible (assets/js/main.js).
-   Supuesto: si se agrega un botón flotante de PSE en móvil, subir
-   "bottom" para que este botón quede encima de él. */
+   Va encima del botón flotante de PSE (.as-pse-flotante en megamenu.css:
+   52px, bottom 80px, right 12px). Si cambia uno, ajustar el otro.
+   El PNG (84x101) trae hoja y borde blanco: a 60px de ancho el círculo
+   verde mide 52px, igual que PSE, centrado con él y a 14px de distancia. */
 .ir-arriba.is-visible {
     display: block !important;
 }
 @media (max-width: 1199.98px) {
     .ir-arriba {
-        bottom: 150px !important;
-        right: 12px !important;
+        bottom: 142px !important;
+        right: 8px !important;
         z-index: 9998;
     }
     .ir-arriba img {
-        width: 44px !important;
+        width: 60px !important;
     }
 }
 
