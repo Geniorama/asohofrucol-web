@@ -193,6 +193,11 @@
 .translate-tooltip-mtz {
     display: none !important;
 }
+/* Inicio: la fecha límite del traslado de la cuota está escrita dentro de
+   ese mismo bloque del traductor; debe seguir visible. */
+.pagina-home .box-couta .translate-tooltip-mtz {
+    display: block !important;
+}
 @media (max-width: 767px) {
     /* Restos del traductor en el texto del CMS: un <p> con un <audio>
        oculto y un <p>&nbsp;</p> final. Lo ideal es limpiarlos en el CMS. */
@@ -331,11 +336,14 @@
 
 
 /* A·AS-5 · R09: textos descriptivos de programas (ADI, Desarrollo, Mercadeo)
-   quedaron dentro de .translator-hidden y no se veían. Solo en esas páginas. */
+   quedaron dentro de .translator-hidden y no se veían. Solo en esas páginas.
+   A·AS-8 (22 dic): lo mismo en PNFH (Mapa ECOS y Componente Técnico). */
 .pagina-proyecto .translator-hidden .header-controls,
 .pagina-proyecto .translate-tooltip-mtz.translator-hidden,
 .pagina-fnfh .translator-hidden .header-controls,
-.pagina-fnfh .translate-tooltip-mtz.translator-hidden {
+.pagina-fnfh .translate-tooltip-mtz.translator-hidden,
+.pagina-pnfh .translator-hidden .header-controls,
+.pagina-pnfh .translate-tooltip-mtz.translator-hidden {
 	display: block !important;
 	position: static !important;
 	visibility: visible !important;

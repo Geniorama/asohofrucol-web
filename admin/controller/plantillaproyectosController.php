@@ -313,6 +313,8 @@ class plantillaproyectosController extends baseControl {
 			$d['etiqueta'] = $this->plano(isset($_POST['mapa_etiqueta']) ? $_POST['mapa_etiqueta'] : '', 80);
 			if ($d['etiqueta'] === '') $d['etiqueta'] = 'Dato';
 			$d['color_default'] = as_pp_color(isset($_POST['mapa_color_default']) ? $_POST['mapa_color_default'] : '', '#00A0A6');
+			$d['color_fondo'] = as_pp_color(isset($_POST['mapa_color_fondo']) ? $_POST['mapa_color_fondo'] : '', '#05C9CF');
+			$d['color_tarjeta'] = as_pp_color(isset($_POST['mapa_color_tarjeta']) ? $_POST['mapa_color_tarjeta'] : '', '#8C6DFF');
 			$d['departamentos'] = array();
 			$codigos = isset($_POST['mapa_codigo']) && is_array($_POST['mapa_codigo']) ? $_POST['mapa_codigo'] : array();
 			foreach ($codigos as $i => $cod) {

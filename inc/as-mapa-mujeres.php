@@ -63,12 +63,16 @@ $(function () {
 }
 
 // Mapa con datos propios del bloque de plantilla (JSON embebido, sin AJAX a Mujeres).
-// $datos: array('etiqueta' => string, 'color_default' => '#HEX', 'departamentos' => array(array('codigo'=>, 'valor'=>, 'color'=>)))
+// $datos: array('etiqueta' => string, 'color_default' => '#HEX', 'color_fondo' => '#HEX', 'color_tarjeta' => '#HEX',
+// 'departamentos' => array(array('codigo'=>, 'valor'=>, 'color'=>)))
 function as_mapa_proyecto($id, $titulo, $datos) {
 	$id = preg_replace('/[^a-zA-Z0-9_\-]/', '', (string)$id);
 	$etiqueta = trim(isset($datos['etiqueta']) ? (string)$datos['etiqueta'] : 'Dato');
 	if ($etiqueta === '') $etiqueta = 'Dato';
 	$colorDef = preg_match('/^#[0-9a-fA-F]{6}$/', isset($datos['color_default']) ? $datos['color_default'] : '') ? strtoupper($datos['color_default']) : '#00A0A6';
+	// Fondo del mapa y tarjeta (título del departamento + línea superior, mismo tono)
+	$colorFondo = preg_match('/^#[0-9a-fA-F]{6}$/', isset($datos['color_fondo']) ? $datos['color_fondo'] : '') ? strtoupper($datos['color_fondo']) : '#05C9CF';
+	$colorTarjeta = preg_match('/^#[0-9a-fA-F]{6}$/', isset($datos['color_tarjeta']) ? $datos['color_tarjeta'] : '') ? strtoupper($datos['color_tarjeta']) : '#8C6DFF';
 	$deptos = isset($datos['departamentos']) && is_array($datos['departamentos']) ? $datos['departamentos'] : array();
 
 	$colores = array();
@@ -88,7 +92,7 @@ function as_mapa_proyecto($id, $titulo, $datos) {
 	$jsonValores = json_encode($valores, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
 	$jsonColores = json_encode((object)$colores);
 	?>
-<div class="as-mapa-m as-mapa-m--proyecto" data-mapa="<?php echo $id; ?>">
+<div class="as-mapa-m as-mapa-m--proyecto" data-mapa="<?php echo $id; ?>" style="--mapa-fondo:<?php echo $colorFondo; ?>;--mapa-tarjeta:<?php echo $colorTarjeta; ?>">
 	<?php if ($t !== '') { ?><h3 class="as-mapa-m__titulo"><?php echo htmlspecialchars($t, ENT_QUOTES, 'UTF-8'); ?></h3><?php } ?>
 	<div class="mapa-interac as-mapa-m__cont">
 		<p class="as-mapa-m__ayuda">Toque o haga clic en un departamento para ver el dato.</p>

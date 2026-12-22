@@ -176,6 +176,8 @@ $colorBloque = as_pp_color($sale['color']);
 <?php if($tipo === 'mapa'){
 	$etiqueta = pp_d($d, 'etiqueta', 'Dato');
 	$colorDef = as_pp_color(pp_d($d, 'color_default'), '#00A0A6');
+	$colorFondo = as_pp_color(pp_d($d, 'color_fondo'), $colorBloque !== '' ? $colorBloque : '#05C9CF');
+	$colorTarjeta = as_pp_color(pp_d($d, 'color_tarjeta'), '#8C6DFF');
 	$guardados = array();
 	if (isset($d['departamentos']) && is_array($d['departamentos'])) {
 		foreach ($d['departamentos'] as $dd) {
@@ -190,7 +192,17 @@ $colorBloque = as_pp_color($sale['color']);
 	<div class="col-4"><small class="form-text text-muted"><?php echo __("Texto que aparece bajo el valor en la tarjeta del departamento."); ?></small></div>
 </div>
 <div class="form-group row">
-	<label for="mapa_color_default" class="col-3"><?php echo __("Color por defecto"); ?></label>
+	<label for="mapa_color_fondo" class="col-3"><?php echo __("Color de fondo del mapa"); ?></label>
+	<div class="col-3"><input id="mapa_color_fondo" name="mapa_color_fondo" type="color" value="<?php echo pp_v($colorFondo); ?>" class="form-control" style="height:40px"></div>
+	<div class="col-6"><small class="form-text text-muted"><?php echo __("Color detrás del mapa."); ?></small></div>
+</div>
+<div class="form-group row">
+	<label for="mapa_color_tarjeta" class="col-3"><?php echo __("Color de la tarjeta informativa"); ?></label>
+	<div class="col-3"><input id="mapa_color_tarjeta" name="mapa_color_tarjeta" type="color" value="<?php echo pp_v($colorTarjeta); ?>" class="form-control" style="height:40px"></div>
+	<div class="col-6"><small class="form-text text-muted"><?php echo __("Cambia a la vez el título del departamento y la línea superior de la tarjeta."); ?></small></div>
+</div>
+<div class="form-group row">
+	<label for="mapa_color_default" class="col-3"><?php echo __("Color por defecto de los departamentos"); ?></label>
 	<div class="col-3"><input id="mapa_color_default" name="mapa_color_default" type="color" value="<?php echo pp_v($colorDef); ?>" class="form-control" style="height:40px"></div>
 	<div class="col-6"><small class="form-text text-muted"><?php echo __("Se usa en departamentos que no tengan color propio."); ?></small></div>
 </div>
@@ -245,7 +257,7 @@ $colorBloque = as_pp_color($sale['color']);
 </div>
 <?php } ?>
 
-<?php if($tipo !== 'modulo'){ ?>
+<?php if($tipo !== 'modulo' && $tipo !== 'mapa'){ // el mapa tiene sus propios colores ?>
 <div class="form-group row">
 	<label for="color" class="col-3"><?php echo __("Color del componente"); ?></label>
 	<div class="col-7"><div class="form-row align-items-center">
