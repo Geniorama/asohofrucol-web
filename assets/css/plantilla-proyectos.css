@@ -92,6 +92,12 @@
 
 .pp-noexiste { padding: 60px 20px; }
 
+/* Tableta: va antes de Celular para no pisar su columna única */
+@media (max-width: 991px) {
+	.pp-fila--tercio { grid-template-columns: 1fr 1fr; }
+	.pp-frase--img { grid-template-columns: 1fr; }
+}
+
 /* Celular */
 @media (max-width: 767px) {
 	.pp-cab__in { grid-template-columns: 1fr; padding-top: 28px; padding-bottom: 28px; gap: 18px; }
@@ -138,8 +144,3 @@
 /* Imágenes dentro del texto enriquecido y tarjetas: nunca más anchas que su columna */
 .pp-col, .pp-tarjeta, .pp-tarjeta__cuerpo { min-width: 0; }
 .pp-tarjeta__img, .pp-texto img { max-width: 100%; height: auto; }
-
-@media (max-width: 991px) {
-	.pp-fila--tercio { grid-template-columns: 1fr 1fr; }
-	.pp-frase--img { grid-template-columns: 1fr; }
-}
