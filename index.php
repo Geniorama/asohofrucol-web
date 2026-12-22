@@ -104,7 +104,7 @@ if(CURRENT_FILE == 'mas_rurales.php'){include(CURRENT_FILE);exit;}
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://getbootstrap.com/docs/5.2/assets/css/docs.css" rel="stylesheet">
   <!-- Ajustes 2026 (va después de Bootstrap 5 para que no lo pise) -->
-  <link href="assets/css/ajustes-2026.css?v=10" rel="stylesheet">
+  <link href="assets/css/ajustes-2026.css?v=11" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
 
   <script src="assets/js/jquery-3.4.1.min.js"></script>
@@ -1083,7 +1083,7 @@ a {text-decoration : none !important;}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link href="assets/css/megamenu.css?v=9" rel="stylesheet">
+<link href="assets/css/megamenu.css?v=10" rel="stylesheet">
 <link href="assets/css/footer.css?v=4" rel="stylesheet">
 <?php
 // G08: colores editables desde el CMS (tabla "colores", ver sql/2026-12-colores-cms.sql).
