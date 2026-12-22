@@ -193,6 +193,11 @@
 .translate-tooltip-mtz {
     display: none !important;
 }
+/* Inicio: la fecha límite del traslado de la cuota está escrita dentro de
+   ese mismo bloque del traductor; debe seguir visible. */
+.pagina-home .box-couta .translate-tooltip-mtz {
+    display: block !important;
+}
 @media (max-width: 767px) {
     /* Restos del traductor en el texto del CMS: un <p> con un <audio>
        oculto y un <p>&nbsp;</p> final. Lo ideal es limpiarlos en el CMS. */
