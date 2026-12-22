@@ -3,6 +3,8 @@ $idevento = (int) $_GET["id"]; // entero: evita inyección SQL por el parámetro
 $eventos = $db->Execute("SELECT * FROM eventos WHERE id=" . $idevento);
 // G07 · Eventos relacionados: los 2 más recientes publicados, sin el evento actual.
 $eventosmas = $db->Execute("SELECT TOP 2 * FROM eventos WHERE estado=1 AND id<>" . $idevento . " ORDER BY fecha DESC, id DESC");
+include_once("inc/as-encabezado.php");
+$asEnc = as_encabezado_color($eventos->fields["color_encabezado"] ?? ''); // AD03: color propio de la publicación
 $host = $_SERVER["HTTP_HOST"];
 $url = $_SERVER["REQUEST_URI"];
 ?>
@@ -12,8 +14,8 @@ $url = $_SERVER["REQUEST_URI"];
   <div class="b-height30"></div>
 
   <div class="b-width80 box-center noticia-area">
-    <div class="contenedorTop">
-      <div class="contenedorAzul"></div>
+    <div class="contenedorTop<?php echo $asEnc["clase"]; ?>">
+      <div class="contenedorAzul"<?php echo $asEnc["estilo"]; ?>></div>
       <div class="contenedorB">
         <div class="regresar">
           <!-- boton flecha regresar amarillo -->

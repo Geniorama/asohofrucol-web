@@ -1,6 +1,9 @@
 <?php
-$noticias = $db->Execute("SELECT * FROM noticias WHERE id=" . $_GET["id"]);
-$noticiasmas = $db->Execute("SELECT top 2* FROM noticias WHERE id!=" . $_GET["id"]);
+$idnoticia = (int) $_GET["id"]; // entero: evita inyección SQL por el parámetro id
+$noticias = $db->Execute("SELECT * FROM noticias WHERE id=" . $idnoticia);
+$noticiasmas = $db->Execute("SELECT top 2* FROM noticias WHERE id!=" . $idnoticia);
+include_once("inc/as-encabezado.php");
+$asEnc = as_encabezado_color($noticias->fields["color_encabezado"] ?? ''); // AD03: color propio de la publicación
 $host = $_SERVER["HTTP_HOST"];
 $url = $_SERVER["REQUEST_URI"];
 ?>
@@ -11,8 +14,8 @@ $url = $_SERVER["REQUEST_URI"];
     <div class="b-height30"></div>
 
     <div class="b-width60 box-center noticia-area">
-        <div class="contenedorTop">
-            <div class="contenedorAmarillo"></div>
+        <div class="contenedorTop<?php echo $asEnc["clase"]; ?>">
+            <div class="contenedorAmarillo"<?php echo $asEnc["estilo"]; ?>></div>
             <div class="contenedorB">
                 <div class="regresar">
                     <!-- boton flecha regresar amarillo -->

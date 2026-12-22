@@ -382,8 +382,7 @@
 .as-eventos .fondoAzul,
 .pagina-evento .fondoAzul,
 .pagina-evento .bg-event,
-.pagina-evento .contenedorAzul,
-.pagina-evento .etiquetasE span {
+.pagina-evento .contenedorAzul {
 	background-color: var(--as-color-eventos, #6C60EA) !important;
 }
 .as-eventos .baGris p::-webkit-scrollbar-thumb {
@@ -496,3 +495,71 @@
 	color: #8C6DFF !important;
 	border-bottom: 4px solid #8C6DFF;
 }
+
+/* --------------------------------------------------------------------------
+   A·AS-17 (AD03) · Detalle de noticia y de evento
+   -------------------------------------------------------------------------- */
+/* Íconos a la derecha y etiquetas a su izquierda, sin floats: la fila crece con
+   las etiquetas y nunca se superpone con los íconos ni con el texto. */
+.pagina-noticia .contenedorTop .contenedorB .redesNoticia,
+.pagina-evento .contenedorTop .contenedorB .redesNoticia {
+	float: none;
+	width: 100%;
+	display: flex;
+	flex-flow: row-reverse wrap;
+	align-items: flex-start;
+}
+.pagina-noticia .redesNoticia > div,
+.pagina-evento .redesNoticia > div { flex: 0 0 auto; }
+/* Fondo blanco en los íconos: se leen sobre cualquier color de encabezado */
+.pagina-noticia .redesNoticia .btn-circulo a,
+.pagina-evento .redesNoticia .btn-circulo a { background-color: #fff; }
+.pagina-noticia .redesNoticia .btn-circulo a:hover,
+.pagina-evento .redesNoticia .btn-circulo a:hover { background-color: #000; }
+
+.pagina-noticia .contenedorTop .contenedorB .redesNoticia .etiquetasN,
+.pagina-evento .contenedorTop .contenedorB .redesNoticia .etiquetasE {
+	float: none;
+	flex: 1 1 0;
+	min-width: 0;
+	margin: 8px 12px 0 0;
+	text-align: right;
+}
+.pagina-noticia .contenedorTop .contenedorB .redesNoticia .etiquetasN span,
+.pagina-evento .contenedorTop .contenedorB .redesNoticia .etiquetasE span {
+	display: inline-block;
+	max-width: 100%;
+	padding: 6px 12px;
+	border: 1px solid #D9D9D9;
+	border-radius: 4px;
+	background-color: #F2F2F2;
+	color: #000;
+	font-size: 15px;
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+}
+/* Antes 130px porque la fila flotaba; ahora la fila ocupa su propio alto */
+.pagina-noticia .contenedorTop .contenedorB .textoNoticia,
+.pagina-evento .contenedorTop .contenedorB .textoNoticia { margin-top: 60px; }
+
+@media (max-width: 767px) {
+	.pagina-noticia .contenedorTop .contenedorB .redesNoticia .etiquetasN,
+	.pagina-evento .contenedorTop .contenedorB .redesNoticia .etiquetasE {
+		flex-basis: 100%;
+		margin: 12px 0 0;
+	}
+}
+
+/* Con color propio, título, línea y «Regresar» en negro o blanco según contraste */
+.as-encabezado--claro .regresar .texto,
+.as-encabezado--claro .titulo,
+.as-encabezado--claro .titulo2 { color: #000 !important; }
+.as-encabezado--oscuro .regresar .texto,
+.as-encabezado--oscuro .titulo,
+.as-encabezado--oscuro .titulo2 { color: #fff !important; }
+.as-encabezado .c-subtitle-white:before { background-color: currentColor; }
+.as-encabezado--oscuro .regresar .btn-arrow a,
+.as-encabezado--oscuro .regresar .btn-arrow a .icon { color: #fff !important; }
+.as-encabezado--oscuro .regresar .btn-arrow a:before { background-color: rgba(255, 255, 255, .25) !important; }
+/* El crédito de la foto puede quedar sobre el borde del encabezado */
+.as-encabezado .pieFoto { background-color: #fff; color: #000; }
