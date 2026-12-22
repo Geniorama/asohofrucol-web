@@ -170,6 +170,8 @@ function as_pp_bloque($b, $pagina, $db = null) {
 		case 'mapa':
 			include_once(__DIR__ . '/as-mapa-mujeres.php');
 			ob_start();
+			// Mapas guardados antes de tener color de fondo propio: usan el color del componente
+			if (empty($d['color_fondo']) && $color !== '') $d['color_fondo'] = $color;
 			as_mapa_proyecto('pp-mapa-' . (int)$b['id'], $titulo, $d);
 			$o = trim(ob_get_clean());
 			if ($o === '') return '';
