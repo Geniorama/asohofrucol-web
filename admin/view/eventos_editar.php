@@ -41,6 +41,8 @@
 				<div class="col-7"><input id="alt1" name="alt1" type="text" value="<?php echo $sale->fields["alt1"]; ?>" class="form-control" data-placement="right" data-original-title="<?php echo __("Dato requerido"); ?>" data-content="<?php echo __("Por favor escriba la Etiqueta"); ?>" required /></div>
 			</div>
 
+<?php $asColorDefecto = "#6C60EA"; include("view/_color_encabezado.php"); ?>
+
 <div class="form-group row">
 <label for="texto" class="col-3"><?php echo __("Texto"); ?></label>
 <div class="col-7"><textarea id="texto" name="texto" class="form-control" data-placement="right" data-original-title="<?php echo __("Dato requerido"); ?>" data-content="<?php echo __("Por favor escriba el Texto"); ?>"><?php echo $sale->fields["texto"]; ?></textarea></div>

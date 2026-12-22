@@ -48,6 +48,7 @@ class noticiasController extends baseControl {
 	public function agregando(){
 
 		$entra = limpia2($_POST);
+		$entra["color_encabezado"] = $this->colorEncabezado();
         		$entra["creado"]=date("Y-m-d H:i:s");
 		$ret = $this->obj->agregando($entra);
         $fileData = $_FILES['img'];
@@ -66,6 +67,12 @@ class noticiasController extends baseControl {
 		header("Location: ".PATO."noticias/");exit;
 	}
 
+	// AD03: color de fondo del encabezado; vacío = color por defecto de la sección.
+	private function colorEncabezado(){
+		$c = strtoupper(trim((string)($_POST["color_encabezado"] ?? "")));
+		return preg_match('/^#[0-9A-F]{6}$/', $c) ? $c : "";
+	}
+
 	public function editar(){
 		$adminsobj = new adminsModel();$admins = $adminsobj->listar();
 		$sale = $this->obj->editar($this->valor[0]);
@@ -77,6 +84,7 @@ class noticiasController extends baseControl {
 	public function editando(){
 $fileData = $_FILES['img'];
 		$entra = limpia2($_POST);
+		$entra["color_encabezado"] = $this->colorEncabezado();
 		$entra["editado"]=date("Y-m-d H:i:s");
             	$tempFile = $fileData['tmp_name'];
 		$fileTypes = array('jpg', 'jpeg', 'gif', 'png', 'svg');

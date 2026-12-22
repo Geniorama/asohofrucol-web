@@ -47,6 +47,8 @@
 			</div>
 
 
+<?php $asColorDefecto = "#FFCE00"; include("view/_color_encabezado.php"); ?>
+
 			<div class="form-group row">
 				<label for="texto" class="col-2"><?php echo __("Texto"); ?></label>
 				<div class="col-7"><textarea id="texto" name="texto" class="form-control" data-placement="right" data-original-title="<?php echo __("Dato requerido"); ?>" data-content="<?php echo __("Por favor escriba el Texto"); ?>"></textarea></div>
