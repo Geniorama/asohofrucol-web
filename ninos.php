@@ -319,7 +319,7 @@ $(function(){
 						<div class="card h-100">
 							<img src="<?php echo $recetas->fields["img"]; ?>" class="card-img-top" alt="<?php echo $recetas->fields["titulo"]; ?>" />
 							<div class="card-body bg-rojito">
-								<p class="card-text fw-bold text-amarillo"><img src="img/tiempo.svg" class="img-fluid maxw-25 mt-m4" alt="" /> <?php echo $recetas->fields["minutos"]; ?> mins</p>
+								<p class="card-text fw-bold text-amarillo"><img src="assets/logos/tiempo.svg" class="img-fluid maxw-25 mt-m4" alt="" /> <?php echo $recetas->fields["minutos"]; ?> mins</p>
 								<h4 class="card-title fw-bold text-white"><?php echo $recetas->fields["titulo"]; ?></h4>
 								<p class="card-text btn-arrow btn-arrow-right btn-arrow-verde">
 									<a href="/receta-divertida?id=<?php echo $recetas->fields["id"]; ?>"><i class="icon i-arrow-large-right"></i></a>
@@ -332,7 +332,7 @@ $(function(){
 					<div class="col">
 						<div class="card h-100">
 							<div class="card-body bg-rojito">
-								<p class="card-text fw-bold text-amarillo"><img src="img/tiempo.svg" class="img-fluid maxw-25 mt-m4" alt="" /> <?php echo $recetas->fields["minutos"]; ?> mins</p>
+								<p class="card-text fw-bold text-amarillo"><img src="assets/logos/tiempo.svg" class="img-fluid maxw-25 mt-m4" alt="" /> <?php echo $recetas->fields["minutos"]; ?> mins</p>
 								<h4 class="card-title fw-bold text-white"><?php echo $recetas->fields["titulo"]; ?></h4>
 								<p class="card-text btn-arrow btn-arrow-right btn-arrow-verde">
 									<a href="/receta-divertida?id=<?php echo $recetas->fields["id"]; ?>"><i class="icon i-arrow-large-right"></i></a>

@@ -1704,7 +1704,6 @@ Departamentales">
        </ul>-->
         <div class="tab-content" id="myTabContent">
           <div class="tab-pane fade show active" id="mapa1" role="tabpanel" aria-labelledby="mapa1-tab">
-            <img src="assets/img/quieneSomos/icon_mano.png" class="img-fluid mobil box-center">
             <div class="dbcont" style="overflow-y: visible !important;">
               <img src="<?php $rssql->MoveNext();
                         echo $rssql->fields["img"]; ?>" title="<?php echo $rssql->fields["alt1"];  ?>" alt="<?php echo $rssql->fields["alt1"];  ?>">

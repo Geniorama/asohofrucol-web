@@ -136,7 +136,6 @@ $rssqlnuevo = $db->Execute("SELECT * FROM contenidos WHERE seccion=10 AND estado
 
  <section>
 	<div class="mapa-interac" style="position: relative;">
-		<img src="assets/img/quieneSomos/icon_mano.png" class="img-fluid mobil box-center">
 		<div class="b-height15 mobil"></div>
 		<div style="width: 100%; height: 600px" id="map">
 
