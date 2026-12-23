@@ -30,7 +30,8 @@ $qNorm = as_conv_norm($fQ);
 $asConvLista = array();
 foreach ($asConvTodas as $c) {
 	if ($fAnio && (int)substr($c['fecha'], 0, 4) !== $fAnio) continue;
-	if ($fEstado !== '' && $c['estado'] !== $fEstado) continue;
+	// Sin estado = noticia reciente sin fecha de cierre: puede seguir abierta, sale con las vigentes
+	if ($fEstado !== '' && ($c['estado'] === '' ? 'vigente' : $c['estado']) !== $fEstado) continue;
 	if ($fTipo && $c['tipo_id'] !== $fTipo) continue;
 	if ($qNorm !== '') {
 		$heno = as_conv_norm($c['numero'] . ' ' . $c['titulo'] . ' ' . $c['descripcion'] . ' ' . $c['tipo'] . ' ' . implode(' ', $c['actualizaciones']));
@@ -124,7 +125,7 @@ $e = function ($t) { return htmlspecialchars((string)$t, ENT_QUOTES, 'UTF-8'); }
 				<div class="as-conv__info">
 					<div class="as-conv__meta-fila">
 						<p class="as-conv__meta"><?php echo $e(implode(' · ', array_filter($meta))); ?></p>
-						<span class="as-conv__estado as-conv__estado--<?php echo $c['estado']; ?>"><?php echo $c['estado'] === 'vigente' ? 'Vigente' : 'Cerrada'; ?></span>
+						<?php if ($c['estado'] !== '') { ?><span class="as-conv__estado as-conv__estado--<?php echo $c['estado']; ?>"><?php echo $c['estado'] === 'vigente' ? 'Vigente' : 'Cerrada'; ?></span><?php } ?>
 					</div>
 					<h2 class="as-conv__titulo"><a href="<?php echo $e($href); ?>"<?php if ($esPdf) echo ' target="_blank" rel="noopener"'; ?>><?php echo $e(as_conv_titulo_completo($c)); ?></a></h2>
 					<?php if ($c['descripcion'] !== '') { ?><p class="as-conv__desc"><?php echo $e($c['descripcion']); ?></p><?php } ?>

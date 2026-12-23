@@ -31,6 +31,12 @@ function as_conv_estado($c, $ahora = null) {
 	return ($ahora === null ? time() : $ahora) <= $t ? 'vigente' : 'cerrada';
 }
 
+// Noticia-convocatoria publicada en los últimos 30 días
+function as_conv_noticia_reciente($fecha, $ahora = null) {
+	$t = strtotime((string)$fecha);
+	return $t && $t >= ($ahora === null ? time() : $ahora) - 30 * 86400;
+}
+
 // Fecha y hora legibles: "15 de diciembre de 2026, 5:00 p. m." (sin hora si es 00:00)
 function as_conv_fecha_hora($f) {
 	$t = strtotime((string)$f);
@@ -114,9 +120,11 @@ function as_conv_todas($db) {
 	$act = as_conv_actualizaciones($db, $ids);
 	foreach ($lista as $k => $c) if (isset($act[$c['id']])) $lista[$k]['actualizaciones'] = $act[$c['id']];
 
-	// Históricas: convocatorias publicadas antes como noticias (tipo=2). Siempre Cerradas.
+	// Convocatorias publicadas como noticias (tipo=2). No tienen fecha de cierre:
+	// las recientes van sin estado, porque pueden seguir abiertas; las demás, Cerradas.
 	$rs = @$db->Execute("SELECT id, titulo, fecha FROM noticias WHERE estado=1 AND tipo=2");
 	while ($rs && !$rs->EOF) {
+		$reciente = as_conv_noticia_reciente($rs->fields['fecha']);
 		$lista[] = array(
 			'clave' => 'h' . (int)$rs->fields['id'],
 			'id' => (int)$rs->fields['id'],
@@ -125,9 +133,9 @@ function as_conv_todas($db) {
 			'titulo' => trim(html_entity_decode(strip_tags((string)$rs->fields['titulo']), ENT_QUOTES, 'UTF-8')),
 			'descripcion' => '',
 			'tipo_id' => 0,
-			'tipo' => 'Histórica',
+			'tipo' => $reciente ? '' : 'Histórica',
 			'fecha' => (string)$rs->fields['fecha'],
-			'estado' => 'cerrada',
+			'estado' => $reciente ? '' : 'cerrada',
 			'campos' => array(),
 			'destino' => 'detalle',
 			'pdf_url' => '',
