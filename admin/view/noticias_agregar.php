@@ -15,7 +15,6 @@
 				<div class="col-7">
 					<select name="tipo" id="tipo" class="custom-select">
 						<option value="0" selected="selected"><?php echo __("Noticia"); ?></option>
-						<option value="2"><?php echo __("Convocatoria"); ?></option>
 						<option value="5"><?php echo __("Niños"); ?></option>
 						<option value="6"><?php echo __("Mujeres"); ?></option>
 					</select>

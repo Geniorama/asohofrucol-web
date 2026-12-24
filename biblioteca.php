@@ -2491,7 +2491,17 @@ if ($asMemHtml !== '') { ?>
 </section>
 <?php } ?>
 
-<?php while(!$rssqlnuevo->EOF){ ?>
+<?php
+// Memorias antiguas (bloques de Contenidos): ya están en el componente de arriba.
+// No se borran; para volver a mostrarlas, cambiar a false. Si el componente
+// no tiene eventos, se muestran igual para no dejar la página sin memorias.
+$asOcultarMemoriasAntiguas = true;
+while(!$rssqlnuevo->EOF){
+  if ($asOcultarMemoriasAntiguas && $asMemHtml !== '' && preg_match('/memorias|seminario/i', (string)$rssqlnuevo->fields["titulo"])) {
+    $rssqlnuevo->MoveNext();
+    continue;
+  }
+?>
   <div class="b-height30"></div>
 
   <section class="cont-int">
