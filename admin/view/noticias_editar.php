@@ -15,7 +15,8 @@
 				<div class="col-7">
 					<select name="tipo" id="tipo" class="custom-select">
 						<option value="0" <?php if($sale->fields["tipo"] == 0){ ?> selected="selected" <?php } ?>><?php echo __("Noticia"); ?></option>
-						<option value="2" <?php if($sale->fields["tipo"] == 2){ ?> selected="selected" <?php } ?>><?php echo __("Convocatoria"); ?></option>
+						<?php // Las convocatorias nuevas van en su módulo; aquí solo la conservan las que ya eran de este tipo.
+						if($sale->fields["tipo"] == 2){ ?><option value="2" selected="selected"><?php echo __("Convocatoria"); ?></option><?php } ?>
 						<option value="5" <?php if($sale->fields["tipo"] == 5){ ?> selected="selected" <?php } ?>><?php echo __("Niños"); ?></option>
 						<option value="6" <?php if($sale->fields["tipo"] == 6){ ?> selected="selected" <?php } ?>><?php echo __("Mujeres"); ?></option>
 					</select>
