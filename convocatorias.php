@@ -58,7 +58,7 @@ function as_conv_qs($cambios) {
 }
 $e = function ($t) { return htmlspecialchars((string)$t, ENT_QUOTES, 'UTF-8'); };
 ?>
-<link href="/assets/css/convocatorias.css?v=1" rel="stylesheet">
+<link href="/assets/css/convocatorias.css?v=2" rel="stylesheet">
 <main class="as-conv" id="contenido">
 	<header class="as-conv__cab">
 		<div class="as-conv__cab-in">

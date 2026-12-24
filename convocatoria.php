@@ -11,7 +11,7 @@ $asConvRs = $asConvId ? @$db->Execute("SELECT * FROM convocatorias WHERE publica
 $asConv = ($asConvRs && !$asConvRs->EOF) ? $asConvRs->fields : null;
 $e = function ($t) { return htmlspecialchars((string)$t, ENT_QUOTES, 'UTF-8'); };
 ?>
-<link href="/assets/css/convocatorias.css?v=1" rel="stylesheet">
+<link href="/assets/css/convocatorias.css?v=2" rel="stylesheet">
 <main class="as-conv as-conv--detalle" id="contenido">
 <?php if (!$asConv) { ?>
 	<div class="as-conv__cuerpo as-conv__noexiste">
@@ -83,3 +83,4 @@ $e = function ($t) { return htmlspecialchars((string)$t, ENT_QUOTES, 'UTF-8'); }
 	</div>
 <?php } ?>
 </main>
+<script src="/assets/js/visor-pdf.js?v=1" defer></script>

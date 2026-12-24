@@ -89,7 +89,12 @@
 .as-blq__figura figcaption { font-size: 13px; color: #666; margin-top: 6px; }
 .as-blq__pdf { background: #3a3a3a; padding: 6px; }
 .as-blq__pdf object,
-.as-blq__pdf iframe { display: block; width: 100%; height: 560px; background: #808080; border: 0; }
+.as-blq__pdf-paginas { display: block; width: 100%; height: 560px; background: #808080; border: 0; }
+.as-blq__pdf-paginas { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.as-blq__pdf-pagina { background: #fff; }
+.as-blq__pdf-pagina + .as-blq__pdf-pagina { margin-top: 8px; }
+.as-blq__pdf-pagina canvas { display: block; width: 100%; height: auto; }
+.as-blq__pdf-abrir { margin: 0 16px 16px; }
 .as-blq__pdf-alt { color: #fff; padding: 16px; margin: 0; }
 .as-blq__pdf-enlace { margin: 8px 0 0; }
 .as-blq__pdf-enlace a { display: inline-flex; align-items: center; gap: 6px; color: var(--as-conv-verde, #1b8a1b); font-weight: 600; }
@@ -123,7 +128,6 @@
 	.as-blq__figura { margin-top: 18px; }
 	.as-blq + .as-blq--imagen { margin-top: 8px; }
 	/* Visor PDF en celular: se muestra; el enlace sigue disponible debajo */
-	.as-blq__pdf { display: block; }
 	.as-blq__pdf object,
-	.as-blq__pdf iframe { height: 70vh; min-height: 320px; max-height: 640px; }
+	.as-blq__pdf-paginas { height: 70vh; min-height: 320px; max-height: 640px; }
 }
